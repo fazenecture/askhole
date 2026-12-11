@@ -14,7 +14,7 @@ Reference prototype: the "Askhole prototype" artifact on claude.ai (single HTML 
 | --- | --- |
 | Frontend | Next.js (App Router), mobile friendly web app, installable to home screen |
 | Backend | Node.js + TypeScript API (Express), in `apps/api` |
-| Database | Postgres (managed, Vercel compatible such as Neon) with the `pgvector` extension |
+| Database | Supabase Postgres (project in ap-south-1, Mumbai) with the `vector` extension. RLS on for every table, no public policies; only our server connects |
 | LLM | Anthropic Claude, small fast model, behind an adapter so the provider can change |
 | Hosting | Vercel for web and API, managed Postgres |
 | Launch | Private beta of 20 to 30 people before any public launch |

@@ -108,3 +108,16 @@ CREATE TABLE classifier_cache (
   created_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
   PRIMARY KEY (case_id, norm_text)
 );
+
+-- Supabase exposes the public schema through its REST API. The app talks to Postgres
+-- only from our server, so lock every table: RLS on, no policies, no public access.
+ALTER TABLE cases              ENABLE ROW LEVEL SECURITY;
+ALTER TABLE case_facts         ENABLE ROW LEVEL SECURITY;
+ALTER TABLE fact_phrasings     ENABLE ROW LEVEL SECURITY;
+ALTER TABLE daily_cases        ENABLE ROW LEVEL SECURITY;
+ALTER TABLE users              ENABLE ROW LEVEL SECURITY;
+ALTER TABLE case_sessions      ENABLE ROW LEVEL SECURITY;
+ALTER TABLE session_questions  ENABLE ROW LEVEL SECURITY;
+ALTER TABLE session_hunches    ENABLE ROW LEVEL SECURITY;
+ALTER TABLE answer_flags       ENABLE ROW LEVEL SECURITY;
+ALTER TABLE classifier_cache   ENABLE ROW LEVEL SECURITY;

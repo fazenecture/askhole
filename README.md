@@ -8,7 +8,7 @@ Phase 1 done: schema, case file format, case loader, case read API. Two cases (`
 
 ## Setup
 
-1. Create a Postgres database (Neon or Vercel Postgres) and enable `pgvector`.
+1. Use the Supabase project `askhole`. Copy its Postgres connection string (Session pooler) into `DATABASE_URL`.
 2. Copy `.env.example` to `.env` and fill in `DATABASE_URL`.
 3. Install and migrate:
 
