@@ -1,0 +1,269 @@
+{
+  "id": "delhidip",
+  "title": "The Delhi dip",
+  "category": "product",
+  "difficulty": "medium",
+  "par": 6,
+  "observation": "Orders on a food delivery app in Delhi dropped 18% last week. Mumbai, Bengaluru and Pune are flat.",
+  "roleLine": "You're the PM. You can ask the team anything: data, releases, support tickets, operations.",
+  "shortLabel": "Orders down 18% in Delhi",
+  "hiddenCause": "Android v8.4 (30 Nov) moved cash on delivery into a collapsed More payment options section that fails to open on many low end phones. Delhi pays cash on 40% of orders, so it is hit hardest.",
+  "rubric": {
+    "solve": [
+      [
+        "cash",
+        "cod"
+      ],
+      [
+        "android",
+        "screen",
+        "release",
+        "update",
+        "8.4",
+        "checkout",
+        "option",
+        "hidden",
+        "collapsed",
+        "bug",
+        "app"
+      ]
+    ],
+    "partial": [
+      [
+        "android",
+        "release",
+        "update",
+        "8.4",
+        "screen"
+      ]
+    ],
+    "partialMessage": "Close. You've found what changed, but not why it hits Delhi hardest."
+  },
+  "hints": [
+    "Think about who exactly is affected. Split the users before you guess.",
+    "Look at how people in Delhi pay, and at the newest version of the app.",
+    "Ask what happens on the new Android payment screen for someone who pays cash."
+  ],
+  "idealPath": [
+    "Did fewer people open the app, or did the same people order less?",
+    "Where in the order flow do people drop off?",
+    "Is the drop the same on Android, iOS and web?",
+    "What changed on Android just before 1 December?",
+    "How do people in Delhi pay, compared with other cities?",
+    "What happens on the new screen when someone wants to pay cash?"
+  ],
+  "published": true,
+  "facts": [
+    {
+      "id": "cashUi",
+      "description": "What the new Android payment screen does to cash on delivery",
+      "answer": "On the new Android screen, cash on delivery sits inside a collapsed \"More payment options\" section that doesn't open on many low end phones.",
+      "shortFact": "Cash option hidden on new Android screen",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "find",
+        "option",
+        "easy",
+        "checkout",
+        "works the same",
+        "payment"
+      ],
+      "phrasings": [
+        "What happens on the new screen when someone wants to pay cash?",
+        "Can users find cash on delivery on the new checkout?",
+        "Is the COD option visible on the new Android payment screen?",
+        "What does a cash user see when they tap pay?"
+      ]
+    },
+    {
+      "id": "release",
+      "description": "Recent app releases and what they changed",
+      "answer": "Android v8.4 shipped on 30 Nov with a redesigned checkout and payment screen. iOS gets it in January.",
+      "shortFact": "Android v8.4: new payment screen, 30 Nov",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "app",
+        "release",
+        "update",
+        "works the same"
+      ],
+      "phrasings": [
+        "Was there a new app release recently?",
+        "What changed on Android just before the drop?",
+        "Did we ship any update last week?",
+        "Did anything change in the app?"
+      ]
+    },
+    {
+      "id": "support",
+      "description": "Support tickets since the drop",
+      "answer": "140 tickets since 1 Dec say \"COD option missing\", mostly from Android users.",
+      "shortFact": "Tickets: COD option missing",
+      "isLead": true,
+      "isKey": false,
+      "tests": [],
+      "phrasings": [
+        "What are support tickets saying?",
+        "Any customer complaints since the drop?",
+        "Has customer care seen anything unusual?"
+      ]
+    },
+    {
+      "id": "devices",
+      "description": "Which phones Delhi users have",
+      "answer": "55% of Delhi Android users are on phones under ₹10,000.",
+      "shortFact": "Many Delhi users on budget phones",
+      "isLead": true,
+      "isKey": false,
+      "tests": [],
+      "phrasings": [
+        "What kind of phones do Delhi users have?",
+        "Are Delhi users on cheaper phones?",
+        "Which phone models do people use here?"
+      ]
+    },
+    {
+      "id": "funnel",
+      "description": "Where in the order flow people drop off",
+      "answer": "Carts are started as usual. People drop off at the payment step.",
+      "shortFact": "They drop at payment",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "checkout",
+        "payment",
+        "cart"
+      ],
+      "phrasings": [
+        "Where in the order flow do people drop off?",
+        "At which step do people stop?",
+        "Are carts still being started?",
+        "Is the drop at checkout?"
+      ]
+    },
+    {
+      "id": "payMix",
+      "description": "How people in Delhi pay compared with other cities",
+      "answer": "In Delhi 40% of orders are cash on delivery. In Mumbai, Bengaluru and Pune it is 12 to 15%.",
+      "shortFact": "40% of Delhi pays cash",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "pay",
+        "same way",
+        "cash"
+      ],
+      "phrasings": [
+        "How do people in Delhi pay?",
+        "What payment methods do Delhi users prefer?",
+        "Is cash on delivery more common in Delhi?",
+        "Do Delhi users pay differently from other cities?"
+      ]
+    },
+    {
+      "id": "platform",
+      "description": "Which platforms are affected",
+      "answer": "Android orders are down 25%, iOS 2%, web is flat.",
+      "shortFact": "Only Android is down",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "platform",
+        "all users",
+        "everyone",
+        "all platforms"
+      ],
+      "phrasings": [
+        "Is the drop the same on every platform?",
+        "Is it Android, iOS or web?",
+        "Which platform is dropping?",
+        "Is the drop only on one app?"
+      ]
+    },
+    {
+      "id": "when",
+      "description": "When the drop started",
+      "answer": "The drop began on 1 Dec. The week before was normal.",
+      "shortFact": "Started 1 Dec",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "gradual",
+        "slow",
+        "season"
+      ],
+      "phrasings": [
+        "When did the drop start?",
+        "Was it sudden or gradual?",
+        "Since when are orders down?",
+        "What time of year is it?"
+      ]
+    },
+    {
+      "id": "weather",
+      "description": "Weather and pollution",
+      "answer": "Nothing unusual. Pollution and weather were similar in November, when orders were normal.",
+      "shortFact": "Weather and pollution: no change",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "weather",
+        "pollution",
+        "cold",
+        "winter"
+      ],
+      "phrasings": [
+        "Was there bad weather or pollution?",
+        "Did the cold or smog change anything?",
+        "Was it raining a lot in Delhi?"
+      ]
+    },
+    {
+      "id": "market",
+      "description": "Competitors, prices and delivery times",
+      "answer": "No new competitor offers. Prices and delivery times are unchanged.",
+      "shortFact": "No change in prices, rivals or delivery",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "price",
+        "competitor",
+        "delivery",
+        "restaurant",
+        "offer"
+      ],
+      "phrasings": [
+        "Did a competitor run a big discount?",
+        "Did our prices change?",
+        "Are deliveries slower than usual?",
+        "Did restaurants go offline?"
+      ]
+    },
+    {
+      "id": "traffic",
+      "description": "Whether people still open the app",
+      "answer": "App opens are down only 2%. People are still browsing.",
+      "shortFact": "People still open the app",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "left",
+        "town",
+        "travel",
+        "holiday",
+        "vacation",
+        "demand",
+        "fewer people",
+        "hungry"
+      ],
+      "phrasings": [
+        "Are fewer people opening the app?",
+        "Did traffic to the app drop?",
+        "Are people still browsing menus?",
+        "Did fewer people visit?"
+      ]
+    }
+  ]
+}

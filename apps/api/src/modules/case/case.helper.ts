@@ -1,0 +1,70 @@
+import { z } from 'zod';
+import { CaseDb } from './case.db.js';
+import {
+  CaseCategoryTypes,
+  DifficultyTypes,
+  type ICaseFile,
+  type IParseCaseFileReqObj,
+  type IPublicCase,
+  type IToPublicCaseReqObj,
+} from '../../types/case.types.js';
+
+const keywordGroups = z.array(z.array(z.string().min(1)).min(1)).min(1);
+
+const factSchema = z.object({
+  id: z.string().regex(/^[a-zA-Z0-9]+$/),
+  description: z.string().min(5),
+  answer: z.string().min(5),
+  shortFact: z.string().min(3).max(60),
+  isLead: z.boolean(),
+  isKey: z.boolean(),
+  tests: z.array(z.string()),
+  phrasings: z.array(z.string().min(5)).min(3),
+});
+
+const caseSchema = z
+  .object({
+    id: z.string().regex(/^[a-z0-9]+$/),
+    title: z.string().min(3),
+    category: z.nativeEnum(CaseCategoryTypes),
+    difficulty: z.nativeEnum(DifficultyTypes),
+    par: z.number().int().min(2).max(12),
+    observation: z.string().min(20),
+    roleLine: z.string().min(10),
+    shortLabel: z.string().min(3).max(30),
+    hiddenCause: z.string().min(20),
+    rubric: z.object({ solve: keywordGroups, partial: keywordGroups, partialMessage: z.string().min(5) }),
+    hints: z.array(z.string().min(10)).length(3),
+    idealPath: z.array(z.string().min(5)).min(2),
+    published: z.boolean(),
+    facts: z.array(factSchema).min(4),
+  })
+  .superRefine((c, ctx) => {
+    const ids = c.facts.map((f) => f.id);
+    if (new Set(ids).size !== ids.length) ctx.addIssue({ code: 'custom', message: 'Duplicate fact ids' });
+    if (!c.facts.some((f) => f.isKey)) ctx.addIssue({ code: 'custom', message: 'A case needs at least one key fact' });
+    if (c.facts.some((f) => f.isKey && !f.isLead)) {
+      ctx.addIssue({ code: 'custom', message: 'Key facts must also be leads' });
+    }
+  });
+
+export class CaseHelper extends CaseDb {
+  protected parseCaseFile({ raw }: IParseCaseFileReqObj): ICaseFile {
+    return caseSchema.parse(raw) as ICaseFile;
+  }
+
+  /** Strips everything a player must not see: cause, rubric, hints text, ideal path, facts. */
+  protected toPublicCase({ row }: IToPublicCaseReqObj): IPublicCase {
+    return {
+      id: row.id,
+      title: row.title,
+      category: row.category,
+      difficulty: row.difficulty,
+      par: row.par,
+      observation: row.observation,
+      roleLine: row.role_line,
+      shortLabel: row.short_label,
+      hintCount: row.hints.length,
+    };
+  }
+}

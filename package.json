@@ -1,0 +1,13 @@
+{
+  "name": "askhole",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck -w apps/api",
+    "test": "npm test -w apps/api",
+    "load:cases": "npm run load:cases -w apps/api"
+  },
+  "type": "module"
+}

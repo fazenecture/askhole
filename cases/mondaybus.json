@@ -1,0 +1,187 @@
+{
+  "id": "mondaybus",
+  "title": "The Monday bus",
+  "category": "dailyLife",
+  "difficulty": "easy",
+  "par": 4,
+  "observation": "Your child's school bus reaches your stop 15 to 20 minutes late, but only on Mondays. Every other day it's on time.",
+  "roleLine": "You're a parent. You can ask the driver, the school's transport desk and other parents.",
+  "shortLabel": "Bus late on Mondays",
+  "hiddenCause": "Six weeks ago the route was diverted around metro work onto a market road. Every Monday a weekly bazaar sets up there from 6 AM and squeezes it to one lane.",
+  "rubric": {
+    "solve": [
+      [
+        "market",
+        "bazaar",
+        "haat",
+        "stalls"
+      ],
+      [
+        "route",
+        "road",
+        "stretch",
+        "monday",
+        "divert"
+      ]
+    ],
+    "partial": [
+      [
+        "route",
+        "road",
+        "divert",
+        "diversion"
+      ]
+    ],
+    "partialMessage": "Close. The route change explains when it started, not why only Mondays."
+  },
+  "hints": [
+    "Find out where on the route the time is lost.",
+    "Something about the route changed recently.",
+    "Ask what happens on that stretch of road on Mondays."
+  ],
+  "idealPath": [
+    "Does the bus leave the depot on time?",
+    "Where on the route does it lose the time?",
+    "Did the route change recently?",
+    "What happens on that stretch on Mondays?"
+  ],
+  "published": true,
+  "facts": [
+    {
+      "id": "market",
+      "description": "What happens on the slow stretch on Mondays",
+      "answer": "Every Monday a weekly bazaar sets up along that road from 6 AM. Stalls squeeze it to one lane.",
+      "shortFact": "Monday bazaar on that road",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "road",
+        "same every day",
+        "traffic"
+      ],
+      "phrasings": [
+        "What happens on that stretch on Mondays?",
+        "Is there a market on that road on Mondays?",
+        "Why is that road slow only on Mondays?",
+        "Is anything set up on the road on Monday mornings?"
+      ]
+    },
+    {
+      "id": "route",
+      "description": "Whether the route changed",
+      "answer": "The route changed six weeks ago to avoid metro construction on the old road.",
+      "shortFact": "Route changed 6 weeks ago",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "route",
+        "same route",
+        "road"
+      ],
+      "phrasings": [
+        "Did the route change recently?",
+        "Is the bus taking a different road?",
+        "Was there any diversion on the route?"
+      ]
+    },
+    {
+      "id": "where",
+      "description": "Where on the route the delay builds",
+      "answer": "Almost all the delay builds between stops 3 and 4, a 1 km stretch.",
+      "shortFact": "Delay builds between stops 3 and 4",
+      "isLead": true,
+      "isKey": false,
+      "tests": [],
+      "phrasings": [
+        "Where on the route does it lose time?",
+        "Which part of the route is slow?",
+        "Between which stops does the delay happen?"
+      ]
+    },
+    {
+      "id": "depart",
+      "description": "Whether the bus leaves the depot on time",
+      "answer": "The bus leaves the depot on time every day, Mondays included.",
+      "shortFact": "Leaves the depot on time",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "driver",
+        "late start",
+        "leaves late"
+      ],
+      "phrasings": [
+        "Does the bus leave the depot on time?",
+        "Does it start late on Mondays?",
+        "What time does it leave the depot?"
+      ]
+    },
+    {
+      "id": "when",
+      "description": "When the Monday delays started",
+      "answer": "It started about six weeks ago. Every Monday since then.",
+      "shortFact": "Started six weeks ago",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "always"
+      ],
+      "phrasings": [
+        "When did the Monday delays start?",
+        "Has it always been late on Mondays?",
+        "Since when is it late?"
+      ]
+    },
+    {
+      "id": "driver",
+      "description": "The driver",
+      "answer": "Same driver for the whole term.",
+      "shortFact": "Same driver all term",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "driver"
+      ],
+      "phrasings": [
+        "Is there a different driver on Mondays?",
+        "Did the driver change?",
+        "Who drives the bus on Mondays?"
+      ]
+    },
+    {
+      "id": "otherBuses",
+      "description": "Other routes on Mondays",
+      "answer": "Buses on other routes are on time on Mondays.",
+      "shortFact": "Other routes fine on Mondays",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "traffic",
+        "busy",
+        "monday traffic"
+      ],
+      "phrasings": [
+        "Are other buses late on Mondays too?",
+        "How are other routes doing on Mondays?",
+        "Is every school bus late on Monday?"
+      ]
+    },
+    {
+      "id": "traffic",
+      "description": "General Monday traffic",
+      "answer": "Parents blame Monday traffic, but other routes have no Monday delay.",
+      "shortFact": "Not general Monday traffic",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "traffic",
+        "busy"
+      ],
+      "phrasings": [
+        "Is Monday traffic just heavier?",
+        "Is there more traffic on Mondays?",
+        "Are roads busier on Monday mornings?"
+      ]
+    }
+  ]
+}

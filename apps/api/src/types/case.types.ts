@@ -1,0 +1,111 @@
+export enum CaseCategoryTypes {
+  DailyLife = 'dailyLife',
+  Product = 'product',
+  Trading = 'trading',
+  Business = 'business',
+}
+
+export enum DifficultyTypes {
+  Easy = 'easy',
+  Medium = 'medium',
+  Hard = 'hard',
+}
+
+export enum AnswerStateTypes {
+  Useful = 'useful',
+  NoLead = 'noLead',
+  TooBroad = 'tooBroad',
+  Guess = 'guess',
+  CantCheck = 'cantCheck',
+  Repeat = 'repeat',
+}
+
+export interface IRubric {
+  solve: string[][];
+  partial: string[][];
+  partialMessage: string;
+}
+
+export interface ICaseFactFile {
+  id: string;
+  description: string;
+  answer: string;
+  shortFact: string;
+  isLead: boolean;
+  isKey: boolean;
+  tests: string[];
+  phrasings: string[];
+}
+
+export interface ICaseFile {
+  id: string;
+  title: string;
+  category: CaseCategoryTypes;
+  difficulty: DifficultyTypes;
+  par: number;
+  observation: string;
+  roleLine: string;
+  shortLabel: string;
+  hiddenCause: string;
+  rubric: IRubric;
+  hints: string[];
+  idealPath: string[];
+  published: boolean;
+  facts: ICaseFactFile[];
+}
+
+export interface ICaseRow {
+  id: string;
+  title: string;
+  category: CaseCategoryTypes;
+  difficulty: DifficultyTypes;
+  par: number;
+  observation: string;
+  role_line: string;
+  short_label: string;
+  hidden_cause: string;
+  rubric: IRubric;
+  hints: string[];
+  ideal_path: string[];
+  is_published: boolean;
+}
+
+export interface IPublicCase {
+  id: string;
+  title: string;
+  category: CaseCategoryTypes;
+  difficulty: DifficultyTypes;
+  par: number;
+  observation: string;
+  roleLine: string;
+  shortLabel: string;
+  hintCount: number;
+}
+
+export interface ICaseReqObj {
+  caseId: string;
+}
+
+export interface ICaseFileReqObj {
+  caseFile: ICaseFile;
+}
+
+export interface IInsertFactReqObj {
+  caseId: string;
+  fact: ICaseFactFile;
+  sortOrder: number;
+}
+
+export interface IInsertPhrasingReqObj {
+  caseId: string;
+  factId: string;
+  phrasing: string;
+}
+
+export interface IParseCaseFileReqObj {
+  raw: unknown;
+}
+
+export interface IToPublicCaseReqObj {
+  row: ICaseRow;
+}
