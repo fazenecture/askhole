@@ -1,10 +1,13 @@
 import express from 'express';
 import { CaseController } from './modules/case/case.controller.js';
 import { ClassifierController } from './modules/classifier/classifier.controller.js';
+import { askLimit, sessionActionLimit, startSessionLimit } from './lib/rateLimit.js';
 import { SessionController } from './modules/session/session.controller.js';
 
 export const createApp = (): express.Express => {
   const app = express();
+  // Vercel sits in front of us, so the client IP comes from X-Forwarded-For.
+  app.set('trust proxy', 1);
   app.use(express.json({ limit: '20kb' }));
 
   const caseController = new CaseController();
@@ -15,11 +18,12 @@ export const createApp = (): express.Express => {
   app.get('/cases/:caseId', caseController.fetchCaseController);
 
   const sessionController = new SessionController();
-  app.post('/cases/:caseId/sessions', sessionController.startSessionController);
-  app.post('/sessions/:sessionId/questions', sessionController.askQuestionController);
-  app.post('/sessions/:sessionId/questions/:seq/flag', sessionController.flagAnswerController);
-  app.post('/sessions/:sessionId/hints', sessionController.takeHintController);
-  app.post('/sessions/:sessionId/conclusions', sessionController.concludeController);
+  const actionLimit = sessionActionLimit();
+  app.post('/cases/:caseId/sessions', startSessionLimit(), sessionController.startSessionController);
+  app.post('/sessions/:sessionId/questions', askLimit(), sessionController.askQuestionController);
+  app.post('/sessions/:sessionId/questions/:seq/flag', actionLimit, sessionController.flagAnswerController);
+  app.post('/sessions/:sessionId/hints', actionLimit, sessionController.takeHintController);
+  app.post('/sessions/:sessionId/conclusions', actionLimit, sessionController.concludeController);
   app.post('/sessions/:sessionId/give-up', sessionController.giveUpController);
   app.get('/sessions/:sessionId/debrief', sessionController.fetchDebriefController);
 

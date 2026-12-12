@@ -12,7 +12,14 @@ import {
   type ISessionQuestionRow,
   type ISessionRow,
 } from '../../types/session.types.js';
-import { SessionConflictError, SessionNotFoundError, SessionService } from './session.service.js';
+import {
+  MAX_ATTEMPTS,
+  MAX_COUNTED_QUESTIONS,
+  SessionConflictError,
+  SessionNotFoundError,
+  SessionService,
+} from './session.service.js';
+import { ClassifierTierTypes } from '../../types/classifier.types.js';
 
 const SESSION_ID = 's';
 
@@ -41,6 +48,14 @@ class FakeSessionService extends SessionService {
     },
   };
 
+  classifierCalls = 0;
+  protected classifier = {
+    classifyQuestionService: async () => {
+      this.classifierCalls++;
+      return { state: AnswerStateTypes.CantCheck, factId: null, tier: ClassifierTierTypes.Rules };
+    },
+  };
+  askQuestion = (question: string) => this.askQuestionService({ sessionId: SESSION_ID, question, parentNo: null });
   conclude = (conclusion: string) => this.concludeService({ sessionId: SESSION_ID, conclusion });
   flag = (seq: number) => this.flagAnswerService({ sessionId: SESSION_ID, seq });
   giveUp = () => this.giveUpService({ sessionId: SESSION_ID });
@@ -94,7 +109,8 @@ const ask = (no: number | null, state: AnswerStateTypes): ISessionQuestionRow =>
 });
 
 describe('conclude', () => {
-  it('solves on keywords without calling the model, and scores the whole session', async () => {
+  it('solves on keywords once the model agrees, and scores the whole session', async () => {
+    service.modelSays = GradeTypes.Solved;
     service.row.hints_used = 1;
     service.questions = [
       ask(1, AnswerStateTypes.Useful), ask(2, AnswerStateTypes.NoLead), ask(3, AnswerStateTypes.Useful),
@@ -104,7 +120,7 @@ describe('conclude', () => {
     // 100, one over par 6, one guess 3, one hint 5, one checked hunch back 5. Repeats are free.
     expect(await service.conclude('A market on the road')).toMatchObject({ result: GradeTypes.Solved, score: 91 });
     expect(service.row).toMatchObject({ status: SessionStatusTypes.Solved, score: 91 });
-    expect(service.modelCalls).toHaveLength(0);
+    expect(service.modelCalls).toHaveLength(1);
   });
 
   it('close keeps the case open and costs 5', async () => {
@@ -113,24 +129,41 @@ describe('conclude', () => {
     });
     expect(service.row.status).toBe(SessionStatusTypes.Active);
     expect(service.modelCalls).toHaveLength(0);
+    service.modelSays = GradeTypes.Solved;
     expect(await service.conclude('A market on the road')).toMatchObject({ closeAnswers: 1, score: 95 });
   });
 
   it('charges 5 when the model says close too', async () => {
     service.modelSays = GradeTypes.Close;
     expect(await service.conclude('Something blocks the lane')).toMatchObject({ closeAnswers: 1, wrongAnswers: 0 });
+    service.modelSays = GradeTypes.Solved;
     expect(await service.conclude('A market on the road')).toMatchObject({ score: 95 });
   });
 
   it('asks the model when keywords do not match, and charges 15 for wrong', async () => {
     expect(await service.conclude('The driver is slow')).toMatchObject({ result: GradeTypes.Wrong, wrongAnswers: 1 });
     expect(service.modelCalls).toHaveLength(1);
+    service.modelSays = GradeTypes.Solved;
     expect(await service.conclude('A market on the road')).toMatchObject({ score: 85 });
   });
 
   it('accepts a right answer in other words from the model', async () => {
     service.modelSays = GradeTypes.Solved;
     expect(await service.conclude('Vendors block the lane')).toMatchObject({ result: GradeTypes.Solved, score: 100 });
+  });
+
+  it('never solves on keywords alone: a keyword list the model rejects is wrong', async () => {
+    service.modelSays = GradeTypes.Wrong;
+    expect(await service.conclude('market road driver traffic weather')).toMatchObject({
+      result: GradeTypes.Wrong, wrongAnswers: 1, score: null,
+    });
+    expect(service.row.status).toBe(SessionStatusTypes.Active);
+  });
+
+  it('uses the model grade when keywords say solved but the model says close', async () => {
+    service.modelSays = GradeTypes.Close;
+    expect(await service.conclude('A market on the road')).toMatchObject({ result: GradeTypes.Close, closeAnswers: 1 });
+    expect(service.row.status).toBe(SessionStatusTypes.Active);
   });
 
   it('charges nothing when the model is down', async () => {
@@ -144,6 +177,7 @@ describe('flags', () => {
   it('queue the answer but never change the score or uncount a question', async () => {
     service.questions = [1, 2, 3].map((no) => ({ ...ask(no, AnswerStateTypes.NoLead), seq: no }));
     for (const seq of [1, 2, 3]) await service.flag(seq);
+    service.modelSays = GradeTypes.Solved;
     expect(service.flagged).toEqual(['1', '2', '3']);
     // Three questions on a par of 2, flagged or not.
     expect(await service.conclude('A market on the road')).toMatchObject({ score: 94 });
@@ -164,5 +198,19 @@ describe('give up', () => {
 
   it('keeps the debrief, and the cause in it, locked until the case is over', async () => {
     await expect(service.debrief()).rejects.toThrow(SessionConflictError);
+  });
+});
+
+describe('question limits', () => {
+  it(`stop at ${MAX_COUNTED_QUESTIONS} counted questions before spending a model call`, async () => {
+    service.questions = Array.from({ length: MAX_COUNTED_QUESTIONS }, (_, i) => ask(i + 1, AnswerStateTypes.NoLead));
+    await expect(service.askQuestion('Is it the driver?')).rejects.toThrow(/25 questions/);
+    expect(service.classifierCalls).toBe(0);
+  });
+
+  it(`stop at ${MAX_ATTEMPTS} messages even when none of them counted`, async () => {
+    service.questions = Array.from({ length: MAX_ATTEMPTS }, () => ask(null, AnswerStateTypes.TooBroad));
+    await expect(service.askQuestion('Why?')).rejects.toThrow(SessionConflictError);
+    expect(service.classifierCalls).toBe(0);
   });
 });

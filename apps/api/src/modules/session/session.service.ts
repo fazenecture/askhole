@@ -13,6 +13,7 @@ import {
   type IGrade,
   type IHint,
   type IQuestionReqObj,
+  type ISessionQuestionRow,
   type ISessionReqObj,
   type ISessionRow,
   type IStartedSession,
@@ -29,6 +30,10 @@ export class SessionConflictError extends Error {}
 export class SessionInputError extends Error {}
 
 const CASE_OVER = 'This case is already over';
+/** From BUILD_SPEC: at most 25 counted questions per case. */
+export const MAX_COUNTED_QUESTIONS = 25;
+/** Everything typed, counted or not (guesses, too broad, repeats). Stops spam that never counts. */
+export const MAX_ATTEMPTS = 60;
 
 export class SessionService extends SessionHelper {
   protected llm: ILlmAdapter = new ClaudeAdapter();
@@ -47,6 +52,8 @@ export class SessionService extends SessionHelper {
   protected async askQuestionService({ sessionId, question, parentNo }: IAskQuestionReqObj): Promise<IAnswer> {
     const session = await this.fetchActiveSession({ sessionId });
     const earlier = await this.fetchQuestionsDbBySessionId({ sessionId });
+    // Checked before classifying, so a capped session never costs a model call.
+    this.assertUnderQuestionLimits({ questions: earlier });
     if (parentNo !== null && !earlier.some((q) => q.question_no === parentNo)) {
       throw new SessionInputError('That question to branch from does not exist');
     }
@@ -63,6 +70,7 @@ export class SessionService extends SessionHelper {
         if (locked?.status !== SessionStatusTypes.Active) throw new SessionConflictError(CASE_OVER);
         // Read again under the lock: a double tap may have revealed this fact while we were classifying.
         const asked = await this.fetchQuestionsDbBySessionId({ sessionId });
+        this.assertUnderQuestionLimits({ questions: asked });
         const revealedBy = asked.find((q) => this.isCounted(q) && factId !== null && q.fact_id === factId);
         const finalState = revealedBy ? AnswerStateTypes.Repeat : state;
         const isCounted = this.isCounted({ state: finalState });
@@ -153,6 +161,17 @@ export class SessionService extends SessionHelper {
     return this.toDebrief({ session, questions, hunches, others });
   }
 
+  private assertUnderQuestionLimits({ questions }: { questions: ISessionQuestionRow[] }): void {
+    if (questions.filter((q) => this.isCounted(q)).length >= MAX_COUNTED_QUESTIONS) {
+      throw new SessionConflictError(
+        `You've asked ${MAX_COUNTED_QUESTIONS} questions, the most one case allows. Write your conclusion or give up.`,
+      );
+    }
+    if (questions.length >= MAX_ATTEMPTS) {
+      throw new SessionConflictError('That is the most messages one case allows. Write your conclusion or give up.');
+    }
+  }
+
   private async fetchSession({ sessionId }: ISessionReqObj): Promise<ISessionRow> {
     const session = await this.fetchSessionDbById({ sessionId });
     if (!session) throw new SessionNotFoundError('Session not found');
@@ -165,12 +184,14 @@ export class SessionService extends SessionHelper {
     return session;
   }
 
-  /** Keywords first. The model is asked only when they can't tell. */
+  /** Keywords decide close and wrong cheaply. Solved always needs the model to agree. */
   private async gradeConclusion({
     session, conclusion,
   }: { session: ISessionRow; conclusion: string }): Promise<IGrade> {
     const byRubric = this.gradeByRubric({ conclusion, rubric: session.rubric });
-    if (byRubric) return byRubric;
+    // Keywords alone never solve a case: a list like "cash android bazaar route" would.
+    // A keyword solve is only a shortcut to the model, which has the final say.
+    if (byRubric && byRubric.result !== GradeTypes.Solved) return byRubric;
     const { choice } = await this.llm.choose({
       system: this.buildGraderPrompt({ observation: session.observation, hiddenCause: session.hidden_cause }),
       user: `<answer>${conclusion}</answer>`,

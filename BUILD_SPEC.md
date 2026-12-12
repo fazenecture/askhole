@@ -52,7 +52,7 @@ Answer states: `useful`, `noLead`, `tooBroad`, `guess`, `cantCheck`, `repeat`. O
 
 ## Grading conclusions
 
-Keyword rubric first (`solve` groups, `partial` groups). LLM only when the rubric doesn't match. Results: `solved`, `close`, `wrong`. Wrong costs 15 points. Close costs 5 points: enough that players can't probe for the answer by submitting half theories for free, small enough that the encouraging "Close" message still feels like progress.
+Keyword rubric first (`solve` groups, `partial` groups). The rubric may decide `close` on its own, but never `solved`: a keyword solve always goes to the model, and only the model's `solved` ends the case (otherwise a list of keywords would solve it). LLM is also asked when the rubric doesn't match. Results: `solved`, `close`, `wrong`. Wrong costs 15 points. Close costs 5 points: enough that players can't probe for the answer by submitting half theories for free, small enough that the encouraging "Close" message still feels like progress.
 
 ## Scoring (plain code, never AI)
 
@@ -75,7 +75,7 @@ AI suggested questions, user written cases, live multiplayer, voice, native apps
 
 ## Production basics
 
-- Rate limits on AI endpoints, max 25 counted questions per case, daily free case cap
+- Rate limits on AI endpoints (built: per IP, in memory per instance; add a shared store or Vercel Firewall rule before public launch), max 25 counted questions and 60 messages per case (built), daily free case cap
 - Error tracking, AI spend alert, flag review queue
 - Privacy policy, store only email and play history (India DPDP Act)
 - Analytics: completion rate, give up rate, day 1 and day 7 return

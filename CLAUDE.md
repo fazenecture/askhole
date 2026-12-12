@@ -6,13 +6,13 @@ Read `BUILD_SPEC.md` first. It holds every product decision, the code convention
 
 - Phase 1 is done and verified end to end on the owner's machine: schema on Supabase, case loader, `GET /cases` and `GET /cases/:caseId`.
 - Phase 2 is built: the 4 tier classifier passes the 90% eval on both cases. Fact descriptions are shown only to the model, so they must name what each fact covers in plain words (see the Monday bus market fact).
-- Phase 3 is built: the session API in `apps/api/src/modules/session` (start, ask, hint, flag, conclude, give up, debrief). Migration `002_close_answers` must be applied on Supabase before this code runs there. Writes that depend on earlier questions run in `this.transaction()` after `lockSessionDbById`, and model calls stay outside it.
+- Phase 3 is built: the session API in `apps/api/src/modules/session` (start, ask, hint, flag, conclude, give up, debrief). Migrations `init` and `close_answers` are applied on Supabase. Asking is capped at 25 counted questions and 60 messages per case, the session routes are rate limited per IP, and a conclusion is only solved when the model agrees. Writes that depend on earlier questions run in `this.transaction()` after `lockSessionDbById`, and model calls stay outside it.
 - Next: Phase 4, the Next.js frontend ported from the prototype.
 
 ## Environment
 
 - Node 22.12 or newer (`.nvmrc`). Monorepo with npm workspaces; the API lives in `apps/api`.
-- Database: Supabase project `askhole`, id `kleefkillwxzqruruxlz`, region ap-south-1. Migration `init` is applied. RLS is on for every table with no policies on purpose: only our server connects, as the `postgres` role through the Session pooler.
+- Database: Supabase project `askhole`, id `kleefkillwxzqruruxlz`, region ap-south-1. Migrations `init` and `close_answers` are applied. RLS is on for every table with no policies on purpose: only our server connects, as the `postgres` role through the Session pooler.
 - `.env` sits at the repo root and is loaded by the npm scripts with `--env-file-if-exists`. Never commit it and never ask for its values.
 - LLM: Anthropic Claude behind an adapter (`ANTHROPIC_API_KEY`). Hosting: Vercel (not set up yet).
 
