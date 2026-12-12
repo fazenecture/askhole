@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Askhole prototype</title>
+<meta name="claude:search" content="A clickable prototype of Askhole, a curiosity training app. You pick a case, type questions to investigate it, collect facts, test assumptions, then write a conclusion and get a debrief. It looks like a calm notebook with blue ink and yellow highlights on a plain background. Similar to a detective puzzle or 20 questions game.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE calm, studious, encouraging. IDEA a lab notebook you think in.
+   PICTURE the question tree growing from the observation.
+   COLOUR plain paper white, ink navy, blue for leads, highlighter yellow for hunches.
+   TYPE IBM Plex Sans + Plex Mono for small labels. LAYOUT notebook column plus questions column, stacking on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#FDFDFB,#12161D);--grid:light-dark(#EBEFF5,#1C222C);--card:light-dark(#FFFFFF,#1A2029);--line:light-dark(#DCE2EA,#2C3440);--ink:light-dark(#1B2430,#E6EAF0);--soft:light-dark(#4A5568,#A9B3C2);--blue:light-dark(#1F4FA0,#7FA8F0);--blueBg:light-dark(#EAF0FA,#1D2A40);--yel:light-dark(#FFF6CC,#3A3212);--yelLine:light-dark(#E5D48A,#6B5A1E);--yelInk:light-dark(#6B5200,#E8CF7A);--green:light-dark(#1F6E4A,#7ED3A8);--red:light-dark(#B44B1C,#F0A07A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:15px/1.5 'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);overflow-x:clip;min-height:100vh}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.btn{min-height:44px;padding:0 18px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(3vw,16px);background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;background:none;border:0;padding:0;min-height:44px}
+.logo .wm{font-size:18px;font-weight:700;letter-spacing:-.01em}.logo svg{flex:none}
+.topR{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.top .btn{white-space:nowrap}@media(max-width:600px){.top{flex-wrap:nowrap;padding:8px 12px}.logo{font-size:0;gap:0}.logo .wm{display:none}.cl{display:none}#qCount{display:none}.top .btn{padding:0 10px;font-size:14px}.topR{gap:6px;flex-wrap:nowrap}}
+.sw{display:flex;align-items:center;gap:8px}.sw i{width:34px;height:20px;border-radius:99px;background:var(--line);position:relative;display:inline-block;transition:.2s}.sw i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.2s}.sw[aria-pressed=true] i{background:var(--blue)}.sw[aria-pressed=true] i::after{left:17px}
+</style>
+<header class="top">
+  <button class="logo" id="home" aria-label="askhole home"><svg width="30" height="30" viewBox="60 40 140 140" aria-hidden="true"><rect x="60" y="40" width="140" height="140" rx="30" fill="#1B2430"/><path d="M110 88 a20 20 0 1 1 30 17 q-10 6 -10 17" fill="none" stroke="#FFD84D" stroke-width="11" stroke-linecap="round"/><circle cx="130" cy="142" r="8" fill="#FFD84D"/><polygon points="125,145 135,145 139,163 121,163" fill="#FFD84D"/></svg><span class="wm">askhole</span></button>
+  <div class="topR hide" id="caseTop">
+    <span class="mono" id="qCount"></span>
+    <button class="btn" id="hintBtn">Hint</button>
+    <button class="btn sw" id="coachBtn" aria-pressed="false" aria-label="Coaching"><i></i><span class="cl">Coaching</span></button>
+    <button class="btn dark" id="concludeBtn" disabled>Write conclusion</button>
+  </div>
+</header>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:24px max(3vw,16px) 48px}
+.feat{background:#1B2430;color:#fff;border-radius:14px;padding:24px 26px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.feat h2{margin:4px 0 6px;font-size:clamp(22px,3vw,28px);line-height:1.2;text-wrap:balance}
+.feat .mono{color:#B8C4D6}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:18px}
+.cc{padding:16px;display:flex;flex-direction:column;gap:6px;text-align:left}
+.cc h3{margin:0;font-size:17px}.cc p{margin:0;color:var(--soft);flex:1}
+.cc .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding-top:8px;margin-top:6px}
+.cc[disabled]{opacity:.6;cursor:default}
+</style>
+<main id="vLib" class="wrap">
+  <div class="feat">
+    <div style="max-width:720px"><div class="mono">ASKHOLE #42 · TODAY'S CASE · PRODUCT · MEDIUM · PAR 6</div><h2>Orders on a food delivery app in Delhi dropped 18% last week. Other cities are flat.</h2><div style="color:#C9D3E1;font-size:14px">Find the cause by asking, not guessing.</div></div>
+    <button class="btn" data-play="delhi" style="background:#fff;color:#1B2430;border:0">Start case</button>
+  </div>
+  <div class="grid3" id="lib"></div>
+  <p style="font-size:13px;color:var(--soft);margin-top:14px">Prototype: two cases are playable. The rest show how the library looks.</p>
+</main>
+
+<style>
+.obs{margin-bottom:16px}.obs h1{margin:4px 0;font-size:clamp(20px,2.6vw,26px);line-height:1.25;text-wrap:balance}.obs p{margin:0;color:var(--soft)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;align-items:start}
+.col{padding:16px;display:flex;flex-direction:column;gap:10px}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:16px;text-align:center;color:var(--soft);font-size:14px}
+.fact{display:flex;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:14px}.fact:last-child{border:0}
+.fact.new{background:var(--yel);margin:0 -6px;padding:4px 6px;border-radius:5px;border:0}
+.tree{display:flex;flex-direction:column}
+.node{display:flex;gap:10px;padding:8px;border-radius:8px;text-align:left;background:none;border:1px solid transparent;width:100%}
+.node:hover{background:var(--blueBg)}.node.sel{border-color:var(--blue);background:var(--blueBg)}
+.node b{font-weight:600}.node small{display:block;color:var(--soft);font-size:14px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{min-height:32px;padding:0 12px;border:0;background:var(--card);font-size:13px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.map{position:relative;overflow:auto;border:1px solid var(--line);border-radius:10px;background:light-dark(#FAFBFC,#151A22)}.map>div{position:relative}.map svg{position:absolute;inset:0;pointer-events:none}
+.mn{position:absolute;width:176px;height:68px;border-radius:9px;border:1px solid var(--line);background:var(--card);padding:6px 9px;text-align:left;font-size:13px;line-height:1.3;overflow:hidden}.mn b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600}.mn small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--soft);font-size:12px}
+.mn.lead{border:2px solid var(--blue)}.mn.no{background:light-dark(#F3F4F6,#1F242C);color:var(--soft)}.mn.key{border:2px solid #C99A00;background:var(--yel)}.mn.root{background:var(--ink);color:var(--bg);border:0}.mn.sel{box-shadow:0 0 0 3px var(--blue)}
+@media(max-width:900px){.seg{display:none}}
+.troot{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;background:var(--blueBg)}.troot b{font-weight:600}.trootNext{margin-left:22px;border-left:2px dashed var(--line);padding:10px 0 4px 12px;font-size:14px;color:var(--soft)}
+.kids{margin-left:22px;border-left:2px solid var(--blue);padding-left:8px}
+.tag{font-size:11px;font-weight:600;border-radius:4px;padding:0 5px;margin-left:4px;white-space:nowrap}
+.t-lead{background:var(--blue);color:#fff}.t-no{border:1px solid var(--line);color:var(--soft)}
+.resp{border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5}
+.r-useful{background:var(--blueBg)}.r-no{background:light-dark(#F3F4F6,#1F242C)}.r-warn{background:var(--yel);color:light-dark(#4D3A12,#F1DFA2)}
+.ask{display:flex;gap:8px}.ask input{flex:1;min-height:48px;border:1px solid var(--ink);border-radius:9px;padding:0 12px;font-size:16px;background:var(--card)}
+.branch{font-size:13px;color:var(--soft);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.chip{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px}
+.ass{background:var(--yel);border-color:var(--yelLine)}.ass .mono{color:var(--yelInk)}
+.a{display:flex;gap:8px;font-size:14px;align-items:flex-start}.a i{width:8px;height:8px;border-radius:50%;background:#C99A00;margin-top:7px;flex:none}
+.a.done{color:var(--soft);text-decoration:line-through}.a.done i{background:var(--line)}
+.a small{text-decoration:none;display:inline-block;font-size:12px;color:var(--yelInk);margin-left:4px}
+.hunch{background:var(--yel);border:1px solid var(--yelLine);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;margin-top:6px}.hunch .mono{color:var(--yelInk)}
+.nc{border-top:1px dashed var(--line);padding-top:8px}.nc summary{cursor:pointer;font-size:13px;color:var(--soft);min-height:32px;display:flex;align-items:center}.ncI{padding:6px 8px;font-size:14px;color:var(--soft)}.ncI small{display:block;font-size:13px}.t-x{background:light-dark(#F3F4F6,#262C35);color:var(--soft);margin:0 6px 0 0}
+.coach{background:var(--blueBg);border-radius:10px;padding:10px 12px;font-size:14px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.colQ{order:-1}.kids{margin-left:0;border:0;padding:0}}
+</style>
+<main id="vCase" class="wrap hide">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap"><button type="button" class="btn" id="leaveBtn" style="display:flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>All cases</button><button type="button" class="btn" id="giveUpBtn" style="color:var(--red)">Give up and see the answer</button></div>
+  <div class="obs"><div class="mono">OBSERVATION</div><h1 id="obsT"></h1><p id="roleT"></p></div>
+  <div class="cols">
+    <section class="card col"><div class="mono" id="knowH">WHAT I KNOW</div><div id="know"></div><div class="hunch"><div class="mono" id="assH">MY HUNCHES</div><div id="assList" style="display:flex;flex-direction:column;gap:8px"></div></div></section>
+    <section class="card col colQ">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="mono">MY QUESTIONS</span><span style="display:flex;gap:10px;align-items:center"><span style="font-size:12px;color:var(--soft)" id="treeHint"></span></span></div>
+      <div id="tree" class="tree"></div><div id="nc"></div>
+      <div id="hints"></div><div id="resp" aria-live="polite"></div>
+      <form id="askF" style="display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:12px">
+        <div class="branch" id="branch"></div>
+        <label for="q" style="font-size:13px;font-weight:600" id="qLabel">Ask your first question</label>
+        <div class="ask"><input id="q" autocomplete="off" placeholder="What's the first thing you'd want to know?"><button class="btn pri">Ask</button></div>
+        <div id="coachBox" class="hide" style="display:flex;flex-direction:column;gap:8px;margin-top:6px"><div class="coach" id="coachLine"></div><div style="display:flex;gap:6px;flex-wrap:wrap" id="angles"></div></div>
+      </form>
+    </section>
+  </div>
+</main>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+textarea{width:100%;border:2px solid var(--blue);border-radius:10px;padding:12px;font-size:16px;background:var(--card);resize:vertical}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px}
+.conf{display:flex;gap:8px}.conf button{flex:1}.conf button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+</style>
+<main id="vConc" class="wrap hide">
+  <button type="button" class="btn" id="backInvTop" style="display:flex;align-items:center;gap:6px;margin-bottom:12px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back to the case</button>
+  <div class="two">
+    <div class="card col" style="padding:22px">
+      <div class="mono">YOUR CONCLUSION</div>
+      <label for="cz" style="font-size:20px;font-weight:700">What is causing it?</label>
+      <textarea id="cz" rows="4" placeholder="Write the cause in a sentence or two"></textarea>
+      <div style="font-weight:600">How sure are you?</div>
+      <div class="conf" id="conf"><button class="btn" aria-pressed="false">A hunch</button><button class="btn" aria-pressed="true">Fairly sure</button><button class="btn" aria-pressed="false">Certain</button></div>
+      <div id="concMsg"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px">
+        <button class="btn" id="backInv">Back to investigating</button>
+        <button class="btn dark" id="lock">Lock in answer</button>
+      </div>
+      <div style="font-size:13px;color:var(--soft)">A wrong answer costs 15 points. You can keep investigating after.</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card col"><div style="font-weight:700">Which facts support it?</div><div id="concFacts" style="display:flex;flex-direction:column;gap:6px"></div></div>
+      <div class="card col ass hide" id="concAss"></div>
+    </div>
+  </div>
+</main>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.stat{padding:14px 16px}.stat b{display:block;font-family:'IBM Plex Mono',monospace;font-size:26px;font-weight:600}.stat span{font-size:13px;color:var(--soft)}
+.path li{margin-bottom:6px}
+</style>
+<main id="vDeb" class="wrap hide">
+  <div class="mono" id="debK" style="color:var(--green)">SOLVED</div>
+  <h1 id="debH" style="margin:4px 0;font-size:clamp(24px,3vw,32px)"></h1>
+  <p id="debCause" style="margin:0;max-width:760px;color:var(--soft)"></p>
+  <div class="stats" id="stats"></div>
+  <div class="two" style="margin-bottom:16px">
+    <div class="card col"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-weight:700">Share your result</span><button type="button" class="btn" id="copyShare">Copy</button></div><div id="shareSq" style="display:flex;gap:5px;flex-wrap:wrap"></div><pre id="shareText" style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:13px;white-space:pre-wrap;color:var(--soft);user-select:all"></pre><div style="font-size:13px;color:var(--soft)">No spoilers: only the shape of your questions.</div></div>
+    <div class="card col"><div style="font-weight:700">How others did</div><div id="others" style="display:flex;flex-direction:column;gap:6px;font-size:14px"></div><div style="font-size:12px;color:var(--soft)">Sample numbers for the prototype.</div></div>
+  </div>
+  <div class="card col" style="margin-bottom:16px" id="shapeCard"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span style="font-weight:700">The shape of your thinking</span><span style="font-size:12px;color:var(--soft)">blue = lead · grey = no lead · yellow = cracked it</span></div><div id="shape"></div><div id="shapeNote" style="font-size:14px;color:var(--soft)"></div></div>
+  <div class="two">
+    <div><div class="card col"><div style="font-weight:700">Your path</div><ul class="path" id="myPath" style="margin:0;padding:0;list-style:none"></ul></div></div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card col"><div style="font-weight:700">What you did well</div><div id="good"></div></div>
+      <div class="card col ass"><div style="font-weight:700">Work on next</div><div id="work"></div></div>
+      <div class="card col"><div style="font-weight:700">A strong path</div><ol id="ideal" style="margin:0;padding-left:22px"></ol></div>
+    </div>
+  </div>
+  <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="btn pri" id="nextCase">Try the other case</button><button class="btn" id="toLib">Back to library</button></div>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(18,22,29,.6);display:grid;place-items:center;padding:16px;z-index:20}
+.dlg{max-width:620px;width:100%;padding:24px;display:flex;flex-direction:column;gap:14px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps div{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+</style>
+<div class="ov hide" id="leaveDlg" role="dialog" aria-modal="true" aria-labelledby="leaveH">
+  <div class="card dlg" style="max-width:460px">
+    <h2 id="leaveH" style="margin:0;font-size:22px"></h2>
+    <p id="leaveP" style="margin:0;color:var(--soft)"></p>
+    <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap"><button type="button" class="btn" id="leaveNo">Keep investigating</button><button type="button" class="btn dark" id="leaveYes"></button></div>
+  </div>
+</div>
+<div class="ov hide" id="intro" role="dialog" aria-modal="true" aria-labelledby="introH">
+  <div class="card dlg">
+    <div class="mono">FIRST TIME HERE</div>
+    <h2 id="introH" style="margin:0;font-size:24px">You solve it by asking, not guessing</h2>
+    <div class="steps"><div><b>1 · Ask</b><br>Each question gets a short, honest answer.</div><div><b>2 · Collect facts</b><br>Answers become facts. Follow ups grow a tree.</div><div style="background:var(--yel)"><b>3 · Check your hunches</b><br>Guesses are saved as hunches and struck out once a question checks them.</div></div>
+    <div style="font-size:14px;color:var(--soft)">Fewer, sharper questions score higher. There's no timer.</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="introCoach" checked style="width:18px;height:18px"> Turn on coaching</label>
+      <button class="btn pri" id="introGo">Start the case</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CASES={
+ delhi:{title:'The Delhi dip',day:42,hints:['Think about who exactly is affected. Split the users before you guess.','Look at how people in Delhi pay, and at the newest version of the app.','Ask what happens on the new Android payment screen for someone who pays cash.'],others:{median:7,lines:['62% of solvers split by platform within their first 3 questions.','Only 18% asked how people in Delhi pay. For almost all of them, it cracked the case.','Most common dead end: holidays and winter travel (41% asked).']},short:'Orders −18% in Delhi',assPh:'e.g. The drop is real, not a tracking bug',cat:'PRODUCT',par:6,obs:'Orders on a food delivery app in Delhi dropped 18% last week. Mumbai, Bengaluru and Pune are flat.',role:"You're the PM. You can ask the team anything: data, releases, support tickets, operations.",
+  cause:'Android v8.4 moved cash on delivery into a collapsed section that fails to open on many low end phones. Delhi pays cash on 40% of orders, so it was hit hardest.',
+  solve:[['cash','cod'],['android','screen','release','update','8.4','checkout','option','hidden','collapsed','bug','app']],partial:[['android','release','update','8.4','screen']],
+  partialMsg:"Close. You've found what changed, but not why it hits Delhi hardest.",
+  facts:[
+   {id:'cashUI',need:[['cash','cod'],['screen','new','find','option','happen','tap','see','show','checkout','select','choose']],a:"On the new Android screen, cash on delivery sits inside a collapsed \"More payment options\" section that doesn't open on many low end phones.",f:'Cash option hidden on new Android screen',lead:1,key:1,t:['find','option','easy','checkout','works the same','payment']},
+   {id:'rel',need:[['release','update','version','change','launch','deploy','ship']],a:'Android v8.4 shipped on 30 Nov with a redesigned checkout and payment screen. iOS gets it in January.',f:'Android v8.4: new payment screen, 30 Nov',lead:1,t:['app','release','update','works the same','same everywhere']},
+   {id:'sup',need:[['ticket','support','complain','customer care','feedback','review']],a:'140 tickets since 1 Dec say "COD option missing", mostly from Android users.',f:'Tickets: "COD option missing"',lead:1},
+   {id:'dev',need:[['cheap','budget','low end','phone model','which phones','device model']],a:'55% of Delhi Android users are on phones under ₹10,000.',f:'Many Delhi users on budget phones',lead:1},
+   {id:'fun',need:[['where','step','funnel','checkout','cart','drop off','stop','flow','stage']],a:'Carts are started as usual. People drop off at the payment step.',f:'They drop at payment',lead:1,t:['checkout','payment','cart']},
+   {id:'pay',need:[['pay','upi','card','wallet','cash','cod']],a:'In Delhi 40% of orders are cash on delivery. In Mumbai, Bengaluru and Pune it is 12 to 15%.',f:'40% of Delhi pays cash',lead:1,t:['pay','same way','cash']},
+   {id:'who',need:[['which users','who','kind of user','type of user','segment','new or old','old or new']],a:'Mostly Android users. New and returning users are down equally.',f:'Mostly Android users',lead:1},
+   {id:'plat',need:[['android','ios','iphone','platform','web','device']],a:'Android orders are down 25%, iOS 2%, web is flat.',f:'Only Android is down',lead:1,t:['platform','all users','everyone','every user','all platforms']},
+   {id:'when',need:[['when','since','start','began','date','week','how long','sudden','time of']],a:'The drop began on 1 Dec. The week before was normal.',f:'Started 1 Dec',lead:1,t:['gradual','slow','season']},
+   {id:'wx',need:[['weather','rain','pollution','cold','fog','smog','winter']],a:'Nothing unusual. Pollution and weather were similar in November, when orders were normal.',f:'Weather and pollution: no change',lead:0,t:['weather','pollution','cold','winter']},
+   {id:'comp',need:[['competitor','zomato','swiggy','rival','discount','offer','price','delivery time','late','restaurant']],a:'No new competitor offers. Prices and delivery times are unchanged.',f:'No change in prices, rivals or delivery',lead:0,t:['price','competitor','delivery','restaurant','offer']},
+   {id:'traf',need:[['open','traffic','visit','users','browse','fewer people','less people','active','coming','demand','search']],a:'App opens are down only 2%. People are still browsing.',f:'People still open the app',lead:0,t:['left','town','travel','holiday','vacation','demand','want food','fewer people','hungry']}],
+  ideal:['Did fewer people open the app, or did the same people order less?','Where in the order flow do people drop off?','Is the drop the same on Android, iOS and web?','What changed on Android just before 1 December?','How do people in Delhi pay, compared with other cities?','What happens on the new screen when someone wants to pay cash?']},
+ bus:{title:'The Monday bus',day:43,hints:['Find out where on the route the time is lost.','Something about the route changed recently.','Ask what happens on that stretch of road on Mondays.'],others:{median:5,lines:['71% asked about the driver early. It was always a dead end.','Only 24% asked whether the route had changed.','Most common dead end: Monday traffic (58% asked).']},short:'Bus late on Mondays',assPh:'e.g. Monday traffic is just heavier',cat:'DAILY LIFE',par:4,obs:"Your child's school bus reaches your stop 15 to 20 minutes late, but only on Mondays. Every other day it's on time.",role:"You're a parent. You can ask the driver, the school's transport desk and other parents.",
+  cause:'Six weeks ago the route was diverted around metro work onto a market road. Every Monday a weekly bazaar sets up there from 6 AM and squeezes it to one lane.',
+  solve:[['market','bazaar','haat','stalls'],['route','road','stretch','monday','divert']],partial:[['route','road','divert','diversion']],
+  partialMsg:'Close. The route change explains when it started, not why only Mondays.',
+  facts:[
+   {id:'mkt',need:[['monday'],['stretch','road','there','happen','market','between','stop 3','stop 4','that part']],a:'Every Monday a weekly bazaar sets up along that road from 6 AM. Stalls squeeze it to one lane.',f:'Monday bazaar on that road',lead:1,key:1,t:['road','same every day','traffic']},
+   {id:'route',need:[['route','path','diversion','divert','way it goes','different road']],a:'The route changed six weeks ago to avoid metro construction on the old road.',f:'Route changed 6 weeks ago',lead:1,t:['route','same route','road']},
+   {id:'where',need:[['where','which stop','stretch','part of','lose','delay build','slow']],a:'Almost all the delay builds between stops 3 and 4, a 1 km stretch.',f:'Delay builds between stops 3 and 4',lead:1},
+   {id:'dep',need:[['leave','depot','depart','start on time','start late','starts late']],a:'The bus leaves the depot on time every day, Mondays included.',f:'Leaves the depot on time',lead:0,t:['driver','late start','leaves late']},
+   {id:'when',need:[['when','since','start','began','how long','always']],a:'It started about six weeks ago. Every Monday since then.',f:'Started six weeks ago',lead:1,t:['always']},
+   {id:'drv',need:[['driver','staff','conductor']],a:'Same driver for the whole term.',f:'Same driver all term',lead:0,t:['driver']},
+   {id:'oth',need:[['other bus','other route','other school']],a:'Buses on other routes are on time on Mondays.',f:'Other routes fine on Mondays',lead:0,t:['traffic','busy','monday traffic']},
+   {id:'traf',need:[['traffic','rush','busy','jam']],a:'Parents blame Monday traffic, but other routes have no Monday delay.',f:'Not general Monday traffic',lead:0,t:['traffic','busy']},
+   {id:'wx',need:[['rain','weather','fog']],a:"Weather hasn't been unusual on Mondays.",f:'Weather: no pattern',lead:0,t:['weather','rain']}],
+  ideal:['Does the bus leave the depot on time?','Where on the route does it lose the time?','Did the route change recently?','What happens on that stretch on Mondays?']}
+};
+const ANG=[['Who exactly?','Which users '],['When?','When did '],['Where?','Where does it '],['What changed?','What changed ']];
+const LIB=[['delhi','PRODUCT','The Delhi dip','Food orders in Delhi fell 18%. Other cities are flat.','12 min'],['bus','DAILY LIFE','The Monday bus','A school bus is late, but only on Mondays.','8 min'],[null,'DAILY LIFE','The quiet chai stall','A chai stall by the metro lost half its morning customers.','10 min'],[null,'DAILY LIFE','The wilting balcony','Plants on one side of the balcony are dying.','8 min'],[null,'TRADING','The quiet Thursday','Thursday options volume fell 40% on one index.','15 min']];
+let C,S,seenIntro=false;
+function show(v){for(const id of ['vLib','vCase','vConc','vDeb'])$('#'+id).classList.toggle('hide',id!==v);$('#caseTop').classList.toggle('hide',v==='vLib'||v==='vDeb');window.scrollTo(0,0)}
+function renderLib(){$('#lib').innerHTML=LIB.map(([id,c,t,o,m])=>`<button class="card cc" ${id?`data-play="${id}"`:'disabled'}><span class="mono">${c}</span><h3>${t}</h3><p>${o}</p><span class="meta"><span>${m}</span><span>${id?'Play':'Coming soon'}</span></span></button>`).join('')}
+function start(id){C=CASES[id];S={id,hints:[],flags:0,view:S?S.view:'list',qs:[],facts:[],ass:[],log:[],parent:null,guesses:0,wrong:0,coach:S?S.coach:false,last:null};
+ $('#obsT').textContent=C.obs;$('#roleT').textContent=C.role;$('#concMsg').innerHTML='';$('#cz').value='';show('vCase');render();
+ if(!seenIntro){seenIntro=true;$('#intro').classList.remove('hide');$('#introGo').focus()}}
+const has=(q,w)=>q.includes(' '+w);
+function classify(raw){const q=' '+raw.toLowerCase().replace(/[^a-z0-9₹.\s]/g,' ').replace(/\s+/g,' ')+' ';
+ if(/\b(because|must be|probably|i think|maybe|could it be|is it because|due to|i guess)\b/.test(q))return{s:'guess'};
+ if(/\b(feel|feeling|mood|happy|angry|think about)\b/.test(q))return{s:'cant'};
+ const f=C.facts.find(f=>f.need.every(g=>g.some(w=>has(q,w))));
+ if(!f){return raw.trim().split(/\s+/).length<5||/^(why|what happened|whats going on|what is wrong|whats wrong)/.test(q.trim())?{s:'broad'}:{s:'cant'}}
+ if(S.facts.some(x=>x.id===f.id))return{s:'dup',f};
+ return{s:f.lead?'useful':'no',f}}
+function ask(raw){const r=classify(raw);S.last={raw,...r};
+ if(r.s==='useful'||r.s==='no'){const n=S.qs.length+1;S.qs.push({n,q:raw,a:r.f.a,lead:r.f.lead,key:r.f.key,parent:S.parent,fid:r.f.id});S.facts.push({id:r.f.id,f:r.f.f,n});
+  for(const a of S.ass)if(!a.by&&(r.f.t||[]).some(w=>a.text.toLowerCase().includes(w)))a.by=n}
+ if(r.s==='guess'){S.guesses++;S.ass.push({text:raw.replace(/^(maybe|i think|probably|could it be|is it because( of)?|it'?s because( of)?|it'?s)\s*/i,'').replace(/\?$/,''),by:null})}
+ S.log.push({raw,s:r.s,n:(r.s==='useful'||r.s==='no')?S.qs.length:null,fid:r.f&&r.f.id});render()}
+function node(q,flat){const kids=flat?[]:S.qs.filter(k=>k.parent===q.n);return `<div><button class="node ${S.parent===q.n?'sel':''}" data-n="${q.n}"><span class="mono" style="color:var(--soft);padding-top:2px">Q${q.n}</span><span><b>${esc(q.q)}</b><span class="tag ${q.lead?'t-lead':'t-no'}">${q.lead?'lead':'no lead'}</span><small>${esc(q.a)}</small></span></button>${kids.length?`<div class="kids">${kids.map(k=>node(k)).join('')}</div>`:''}</div>`}
+function mapHTML(live){const W=176,H=68,GX=30,GY=12,pos={},rows={c:0};
+ const place=(n,d)=>{const kids=S.qs.filter(k=>k.parent===n);if(!kids.length){pos[n]={d,y:rows.c++};return pos[n].y}const ys=kids.map(k=>place(k.n,d+1));pos[n]={d,y:(Math.min(...ys)+Math.max(...ys))/2};return pos[n].y};
+ const top=S.qs.filter(q=>q.parent===null);if(!top.length){pos[0]={d:0,y:0};rows.c=1}else{const ys=top.map(q=>place(q.n,1));pos[0]={d:0,y:(Math.min(...ys)+Math.max(...ys))/2}}
+ const X=p=>8+p.d*(W+GX),Y=p=>8+p.y*(H+GY);let maxD=0;for(const k in pos)maxD=Math.max(maxD,pos[k].d);
+ const w=16+(maxD+1)*W+maxD*GX,h=16+rows.c*H+(rows.c-1)*GY;
+ const lines=S.qs.map(q=>{const a=pos[q.parent===null?0:q.parent],b=pos[q.n],x1=X(a)+W,y1=Y(a)+H/2,x2=X(b),y2=Y(b)+H/2,mx=x1+GX/2;return `<path d="M${x1} ${y1}H${mx}V${y2}H${x2}" fill="none" stroke="${q.lead?'var(--blue)':'var(--line)'}" stroke-width="2"/>`}).join('');
+ const tag=live?'button type="button"':'div';const end=live?'button':'div';
+ const nodes=`<div class="mn root" style="left:${X(pos[0])}px;top:${Y(pos[0])}px"><small style="color:inherit;opacity:.7">START</small><b>${esc(C.short)}</b></div>`+S.qs.map(q=>`<${tag} class="mn ${q.key?'key':q.lead?'lead':'no'} ${live&&S.parent===q.n?'sel':''}" ${live?`data-n="${q.n}"`:''} title="${esc(q.a)}" ${q.n===S.qs.length?'data-last="1"':''} style="left:${X(pos[q.n])}px;top:${Y(pos[q.n])}px"><small>Q${q.n}${q.key?' · cracked it':q.lead?' · lead':' · no lead'}</small><b>${esc(q.q)}</b></${end}>`).join('');
+ return `<div class="map" style="max-height:${live?520:420}px"><div style="width:${w}px;height:${h}px"><svg width="${w}" height="${h}" aria-hidden="true">${lines}</svg>${nodes}</div></div>`}
+function render(){const mob=matchMedia('(max-width:900px)').matches;
+ $('#qCount').textContent=`${S.qs.length} asked · par ${C.par}`;$('#concludeBtn').disabled=S.qs.length<2;
+ $('#coachBtn').setAttribute('aria-pressed',S.coach);const hl=C.hints.length-S.hints.length;const nar=matchMedia('(max-width:600px)').matches;$('#hintBtn').textContent=hl?(nar?`Hint ${hl}`:`Hint · ${hl} left`):(nar?'Hint 0':'No hints left');$('#concludeBtn').textContent=nar?'Conclude':'Write conclusion';$('#giveUpBtn').textContent=nar?'Give up':'Give up and see the answer';$('#hintBtn').disabled=!hl;
+ $('#hints').innerHTML=S.hints.map((h,i)=>`<div class="resp r-warn" style="margin-bottom:8px"><b>Hint ${i+1} of ${C.hints.length}</b> · −5 points<br>${esc(h)}</div>`).join('');
+ $('#knowH').textContent=`WHAT I KNOW · ${S.facts.length}`;
+ $('#know').innerHTML=S.facts.length?S.facts.map((x,i)=>`<div class="fact ${i===S.facts.length-1?'new':''}"><span>${esc(x.f)}</span><span class="mono" style="color:var(--soft)">Q${x.n}</span></div>`).join(''):'<div class="empty"><b style="color:var(--ink)">No facts yet</b><br>Every answer you get is turned into a short fact here.</div>';
+ const roots=mob?S.qs:S.qs.filter(q=>q.parent===null);
+ $('#tree').innerHTML=S.qs.length?(mob?S.qs.map(q=>node(q,true)).join(''):roots.map(q=>node(q)).join('')):`<div class="troot"><span class="mono">THE CASE</span><b>${esc(C.obs)}</b></div><div class="trootNext">Q1 · your first question branches from here</div>`;
+ $('#treeHint').textContent=S.qs.length&&!mob?'Tap a question to branch from it':'';
+ const L=S.last,R={useful:['r-useful','+1 fact'],no:['r-no','No lead, but it rules something out. +1 fact'],broad:['r-warn','Too broad. Narrow it to a group of people, a time, or a step. Not counted.'],guess:['r-warn',"That's a guess, not a question. It's saved to your hunches. Now ask something that could check it. Not counted."],cant:['r-warn',"Nobody can check that directly. Ask about something they could look up or see. Not counted."],dup:['r-no','You already asked this. Not counted.']};
+ $('#resp').innerHTML=L?`<div class="resp ${R[L.s][0]}"><div style="font-size:13px;color:var(--soft)">You asked: ${esc(L.raw)}</div>${L.f&&L.s!=='dup'?`<div style="font-weight:600;margin:4px 0">${esc(L.f.a)}</div>`:L.s==='dup'?`<div style="font-weight:600;margin:4px 0">${esc(L.f.a)}</div>`:''}<div>${R[L.s][1]}</div><div style="margin-top:8px">${L.flagged?'<span style="font-size:13px;color:var(--soft)">Thanks. Flagged for review, and it won\'t count against you.</span>':'<button type="button" class="chip" id="unfair">That\'s not fair</button>'}</div></div>`:'';
+ const p=S.qs.find(q=>q.n===S.parent);
+ $('#branch').innerHTML=!mob&&p?`Branching from <span style="background:var(--yel);padding:0 6px;border-radius:4px">Q${p.n}</span><button type="button" class="chip" id="unbranch">Start a new branch instead</button>`:'';
+ $('#qLabel').textContent=S.qs.length?'Ask your next question':'Ask your first question';$('#q').placeholder=S.qs.length?'Type a question':"What's the first thing you'd want to know?";
+ $('#coachBox').classList.toggle('hide',!S.coach);
+ const leads=S.qs.filter(q=>q.lead).length,lastL=S.qs.at(-1);
+ $('#coachLine').innerHTML='<b>Coach:</b> '+(S.guesses>=2?"You've guessed twice. Split the problem first: who, when, where.":!S.qs.length?"Don't guess the cause yet. Strong first questions split the problem into smaller pieces.":lastL&&lastL.key?"That's a big lead. You may be ready to write your conclusion.":lastL&&lastL.lead?'Good lead. Tap it to branch, and ask what changed or what is different here.':leads?'Dead ends still count. They rule things out.':'Try splitting by who, when or where.');
+ $('#angles').innerHTML=ANG.map(([l,v])=>`<button type="button" class="chip" data-ang="${v}">${l}</button>`).join('');
+ const t=S.ass.filter(a=>a.by).length;$('#assH').textContent=S.ass.length?`MY HUNCHES · ${t} OF ${S.ass.length} CHECKED`:'MY HUNCHES';
+ $('#assList').innerHTML=S.ass.length?S.ass.map(a=>`<div class="a ${a.by?'done':''}"><i></i><span>${esc(a.text)}${a.by?`<small>checked by Q${a.by}</small>`:''}</span></div>`).join(''):`<div style="font-size:14px">When you guess a cause, it's saved here. It gets struck out once a question checks it.</div>`;
+ const NC=S.log.filter(x=>x.n===null),LB={broad:'Too broad',guess:'Guess',cant:"Can't be checked",dup:'Repeat'};
+ const tip=x=>x.s==='broad'?'Narrow it to who, when or where.':x.s==='guess'?'Saved as a hunch. Ask what would prove it.':x.s==='cant'?'Ask about something someone can look up or see.':`Already answered as Q${(S.qs.find(q=>q.fid===x.fid)||{}).n}.`;
+ $('#nc').innerHTML=NC.length?`<details class="nc" open><summary>Not counted · ${NC.length}</summary>${NC.map(x=>`<div class="ncI"><span class="tag t-x">${LB[x.s]}</span>${esc(x.raw)}<small>${tip(x)}</small></div>`).join('')}</details>`:''}
+$('#askF').addEventListener('submit',e=>{e.preventDefault();const v=$('#q').value.trim();if(!v)return;ask(v);$('#q').value='';$('#q').focus()});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.play)start(t.dataset.play);
+ else if(t.dataset.n){const n=+t.dataset.n;S.parent=S.parent===n?null:n;render();$('#q').focus()}
+ else if(t.dataset.ang!==undefined){$('#q').value=t.dataset.ang;$('#q').focus()}
+ else if(t.id==='unbranch'){S.parent=null;render()}
+ else if(t.id==='unfair'){S.last.flagged=true;S.flags++;render()}
+ else if(t.id==='copyShare'){const tx=$('#shareText').textContent;try{navigator.clipboard.writeText(tx).then(()=>{t.textContent='Copied'},()=>{t.textContent='Select the text to copy'})}catch(e){t.textContent='Select the text to copy'}}});
+$('#coachBtn').onclick=()=>{S.coach=!S.coach;render()};
+$('#hintBtn').onclick=()=>{if(S.hints.length<C.hints.length){S.hints.push(C.hints[S.hints.length]);render()}};
+$('#introGo').onclick=()=>{S.coach=$('#introCoach').checked;$('#intro').classList.add('hide');render();$('#q').focus()};
+let leaveMode='leave';
+function askLeave(mode){if(mode==='leave'&&(!S||!S.log.length)){show('vLib');return}leaveMode=mode;
+ $('#leaveH').textContent=mode==='leave'?'Leave this case?':'Give up on this case?';
+ $('#leaveP').textContent=mode==='leave'?`You've asked ${S.qs.length} question${S.qs.length===1?'':'s'}. Your progress on this case will be lost.`:"You'll see the answer and the strong path. The case won't count as solved.";
+ $('#leaveYes').textContent=mode==='leave'?'Leave case':'Show me the answer';$('#leaveDlg').classList.remove('hide');$('#leaveNo').focus()}
+const inCase=()=>!$('#vCase').classList.contains('hide')||!$('#vConc').classList.contains('hide');
+$('#home').onclick=()=>inCase()?askLeave('leave'):show('vLib');
+$('#toLib').onclick=()=>show('vLib');
+$('#leaveBtn').onclick=()=>askLeave('leave');
+$('#giveUpBtn').onclick=()=>askLeave('giveup');
+$('#leaveNo').onclick=()=>$('#leaveDlg').classList.add('hide');
+$('#leaveYes').onclick=()=>{$('#leaveDlg').classList.add('hide');if(leaveMode==='leave')show('vLib');else debrief(false)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#leaveDlg').classList.contains('hide'))$('#leaveDlg').classList.add('hide')});
+$('#backInvTop').onclick=()=>show('vCase');
+$('#concludeBtn').onclick=()=>{$('#concFacts').innerHTML=S.facts.map(x=>`<label class="chk"><input type="checkbox" style="width:18px;height:18px;accent-color:var(--blue)">${esc(x.f)}</label>`).join('');
+ const open=S.ass.filter(a=>!a.by);$('#concAss').classList.toggle('hide',!open.length);$('#concAss').innerHTML=`<div class="mono">HUNCHES STILL UNCHECKED</div>${open.map(a=>`<div class="a"><i></i>${esc(a.text)}</div>`).join('')}<div style="font-size:13px">If your answer relies on one of these, one more question could confirm it.</div>`;show('vConc');$('#cz').focus()};
+$('#backInv').onclick=()=>show('vCase');
+$('#conf').onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('#conf').children)x.setAttribute('aria-pressed',x===b)};
+const hit=(t,gs)=>gs.every(g=>g.some(w=>(' '+t.replace(/[^a-z0-9.\s]/g,' ')).includes(' '+w)));
+$('#lock').onclick=()=>{const t=$('#cz').value.toLowerCase();if(!t.trim()){$('#cz').focus();return}
+ if(hit(t,C.solve))return debrief(true);
+ S.wrong++;$('#concMsg').innerHTML=`<div class="resp r-warn"><b>${hit(t,C.partial)?esc(C.partialMsg):"Not quite. That doesn't explain everything you found."}</b> −15 points. Keep investigating or try again.</div>`};
+function debrief(ok){const n=S.qs.length,dead=S.qs.filter(q=>!q.lead).length,tested=S.ass.filter(a=>a.by).length;
+ const score=!ok?0:Math.max(0,Math.min(100,100-Math.max(0,n-C.par)*6-S.wrong*15-S.guesses*3-S.hints.length*5+tested*5));
+ $('#debK').textContent=ok?'SOLVED':'GAVE UP';$('#debK').style.color=ok?'var(--green)':'var(--red)';$('#debH').textContent=ok?`You found it in ${n} question${n===1?'':'s'}.`:`Here's what was going on.`;$('#debCause').textContent=C.cause;
+ $('#stats').innerHTML=[['Questions',n,`par ${C.par}`],['Dead ends',dead,`of ${n}`],['Not counted',S.log.filter(x=>x.n===null).length,`${S.guesses} guess${S.guesses===1?'':'es'}`],['Hunches checked',`${tested} / ${S.ass.length}`,S.ass.length?'':'no guesses made'],['Hints used',`${S.hints.length} / ${C.hints.length}`,S.hints.length?`−${S.hints.length*5} points`:'none'],['Score',score,S.wrong?`${S.wrong} wrong answer${S.wrong>1?'s':''}`:'first try']].map(([l,v,s])=>`<div class="card stat"><span>${l}</span><b>${v}</b><span>${s}</span></div>`).join('');
+ const LB2={broad:'too broad',guess:'guess',cant:"can't be checked",dup:'repeat'};$('#myPath').innerHTML=S.log.map(x=>{const q=x.n?S.qs[x.n-1]:null;return q?`<li><span class="mono" style="color:var(--soft);display:inline-block;width:28px">Q${q.n}</span>${esc(q.q)} <span class="tag ${q.key||q.lead?'t-lead':'t-no'}" ${q.key?'style="background:#C99A00"':''}>${q.key?'cracked it':q.lead?'lead':'no lead'}</span></li>`:`<li style="color:var(--soft)"><span class="mono" style="color:var(--soft);display:inline-block;width:28px">·</span><s>${esc(x.raw)}</s> <span class="tag t-x">${LB2[x.s]}</span></li>`}).join('');
+ const firstLead=S.qs.find(q=>q.lead),key=S.qs.find(q=>q.key),good=[],work=[];
+ if(firstLead)good.push(`Your first real lead came at Q${firstLead.n}.`);if(key)good.push(`Q${key.n} is the question that cracked it.`);if(ok&&n<=C.par)good.push('You solved it at or under par.');if(tested)good.push(`You tested ${tested} assumption${tested>1?'s':''}.`);
+ if(S.guesses)work.push(`You made ${S.guesses} guess${S.guesses>1?'es':''} instead of asking. Turn a suspected cause into a question someone can check.`);const nc=S.log.filter(x=>x.n===null).length;if(nc>=2)work.push(`${nc} of your questions weren't counted. Check the struck lines in your path to see which kind you repeat.`);if(S.hints.length)work.push(`You used ${S.hints.length} hint${S.hints.length>1?'s':''}. Next time, try one more split question before reaching for a hint.`);if(S.ass.some(a=>!a.by))work.push('Some hunches were never checked. A question could have proved or ruled them out.');if(n>C.par)work.push(`${n-C.par} question${n-C.par>1?'s':''} over par. Compare your path with the strong path.`);if(dead>n/2)work.push('More than half your questions were dead ends. Split the problem before testing causes.');
+ if(!ok)work.unshift('You gave up before naming the cause. Next time, try one hint before giving up.');
+ $('#good').innerHTML=(good.length?good:[ok?'You reached a correct conclusion.':'You stopped early. Every question still taught you something.']).map(x=>`<div>+ ${x}</div>`).join('');
+ $('#work').innerHTML=(work.length?work:[ok?'Clean run. Try a harder case next.':'Compare your path with the strong path below, then try the other case.']).map(x=>`<div>! ${x}</div>`).join('');
+ const sq=S.qs.map(q=>q.key?'#C99A00':q.lead?'var(--blue)':'var(--line)');$('#shareSq').innerHTML=sq.map(c=>`<span style="width:22px;height:22px;border-radius:5px;background:${c}"></span>`).join('');
+ $('#shareText').textContent=`Askhole #${C.day} · ${C.title}\n${S.qs.map(q=>q.key?'🟨':q.lead?'🟦':'⬜').join('')}\n${ok?'Solved in':'Gave up after'} ${n} · par ${C.par}${S.hints.length?` · ${S.hints.length} hint${S.hints.length>1?'s':''}`:''}`;$('#copyShare').textContent='Copy';
+ $('#others').innerHTML=`<div>Median: <b>${C.others.median} questions</b>. You: <b>${n}</b> ${n<C.others.median?'(better than most)':n===C.others.median?'(right in the middle)':''}</div>`+C.others.lines.map(x=>`<div>· ${esc(x)}</div>`).join('');
+ $('#shape').innerHTML=mapHTML(false);const br=S.qs.filter(q=>q.parent===null).length,dp=Math.max(0,...S.qs.map(q=>{let d=1,p=q.parent;while(p!==null){d++;p=S.qs[p-1].parent}return d}));$('#shapeNote').textContent=`${br} branch${br===1?'':'es'}, ${dp} deep. `+(dp<=1&&br>3?'All your questions started fresh. Next time, follow up on a lead by tapping it before you ask.':br<=1?'You went deep on one line. Strong solvers usually split the problem a little wider first.':'You went wide, then deep on a lead. That is the pattern strong solvers use.');
+ $('#ideal').innerHTML=C.ideal.map(x=>`<li>${esc(x)}</li>`).join('');$('#nextCase').dataset.play=S.id==='delhi'?'bus':'delhi';show('vDeb')}
+addEventListener('resize',()=>{if(S&&!$('#vCase').classList.contains('hide'))render()});
+renderLib();
+}
+</script>
+</body>
+</html>
