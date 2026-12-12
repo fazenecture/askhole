@@ -1,0 +1,129 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import type { IDbTransactionReqObj } from '../../lib/db.js';
+import { LlmUnavailableError, type ILlmChooseReqObj } from '../../lib/llm/llm.types.js';
+import { AnswerStateTypes } from '../../types/case.types.js';
+import {
+  GradeTypes,
+  SessionStatusTypes,
+  type IEndSessionReqObj,
+  type IHunchRow,
+  type ISessionQuestionRow,
+  type ISessionRow,
+} from '../../types/session.types.js';
+import { SessionConflictError, SessionService } from './session.service.js';
+
+const SESSION_ID = 's';
+
+/** The real grading and scoring, with one session held in memory and a scripted model. */
+class FakeSessionService extends SessionService {
+  row: ISessionRow = {
+    id: SESSION_ID, user_id: 'u', case_id: 'bus', status: SessionStatusTypes.Active, hints_used: 0, wrong_answers: 0,
+    score: null, title: 'Bus', par: 2, observation: 'The bus is late.', hidden_cause: 'A market on the road.',
+    rubric: { solve: [['market'], ['road']], partial: [['road']], partialMessage: 'Close. Why Mondays?' },
+    hints: ['a', 'b', 'c'], ideal_path: [],
+  };
+  questions: ISessionQuestionRow[] = [];
+  hunches: IHunchRow[] = [];
+  modelCalls: ILlmChooseReqObj[] = [];
+  modelSays: GradeTypes | Error = GradeTypes.Wrong;
+
+  protected llm = {
+    choose: async (req: ILlmChooseReqObj) => {
+      this.modelCalls.push(req);
+      if (this.modelSays instanceof Error) throw this.modelSays;
+      return {
+        choice: this.modelSays as string,
+        usage: { inputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0, outputTokens: 0 },
+      };
+    },
+  };
+
+  conclude = (conclusion: string) => this.concludeService({ sessionId: SESSION_ID, conclusion });
+  giveUp = () => this.giveUpService({ sessionId: SESSION_ID });
+  debrief = () => this.fetchDebriefService({ sessionId: SESSION_ID });
+
+  protected async transaction<T>({ work }: IDbTransactionReqObj<T>): Promise<T> {
+    return work();
+  }
+  protected async fetchSessionDbById() {
+    return { ...this.row };
+  }
+  protected async lockSessionDbById() {
+    return { status: this.row.status, hints_used: this.row.hints_used, wrong_answers: this.row.wrong_answers };
+  }
+  protected async fetchQuestionsDbBySessionId() {
+    return this.questions;
+  }
+  protected async fetchHunchesDbBySessionId() {
+    return this.hunches;
+  }
+  protected async updateWrongAnswersDb() {
+    return ++this.row.wrong_answers;
+  }
+  protected async updateSessionDbEnded({ status, score }: IEndSessionReqObj) {
+    Object.assign(this.row, { status, score });
+    return true;
+  }
+}
+
+let service: FakeSessionService;
+beforeEach(() => {
+  service = new FakeSessionService();
+});
+
+const ask = (no: number | null, state: AnswerStateTypes): ISessionQuestionRow => ({
+  id: String(no), seq: 1, question_no: no, parent_no: null, raw_text: 'q', state,
+  fact_id: null, answer_text: null, is_key: false,
+});
+
+describe('conclude', () => {
+  it('solves on keywords without calling the model, and scores the whole session', async () => {
+    service.row.hints_used = 1;
+    service.questions = [
+      ask(1, AnswerStateTypes.Useful), ask(2, AnswerStateTypes.NoLead), ask(3, AnswerStateTypes.Useful),
+      ask(null, AnswerStateTypes.Guess), ask(null, AnswerStateTypes.Repeat),
+    ];
+    service.hunches = [{ id: '1', hunch_text: 'x', checked_by_no: 3 }];
+    // 100, one over par 6, one guess 3, one hint 5, one checked hunch back 5. Repeats are free.
+    expect(await service.conclude('A market on the road')).toMatchObject({ result: GradeTypes.Solved, score: 91 });
+    expect(service.row).toMatchObject({ status: SessionStatusTypes.Solved, score: 91 });
+    expect(service.modelCalls).toHaveLength(0);
+  });
+
+  it('close costs nothing and keeps the case open', async () => {
+    expect(await service.conclude('The road changed')).toEqual({
+      result: GradeTypes.Close, message: 'Close. Why Mondays?', wrongAnswers: 0, score: null,
+    });
+    expect(service.row.status).toBe(SessionStatusTypes.Active);
+    expect(service.modelCalls).toHaveLength(0);
+  });
+
+  it('asks the model when keywords do not match, and charges 15 for wrong', async () => {
+    expect(await service.conclude('The driver is slow')).toMatchObject({ result: GradeTypes.Wrong, wrongAnswers: 1 });
+    expect(service.modelCalls).toHaveLength(1);
+    expect(await service.conclude('A market on the road')).toMatchObject({ score: 85 });
+  });
+
+  it('accepts a right answer in other words from the model', async () => {
+    service.modelSays = GradeTypes.Solved;
+    expect(await service.conclude('Vendors block the lane')).toMatchObject({ result: GradeTypes.Solved, score: 100 });
+  });
+
+  it('charges nothing when the model is down', async () => {
+    service.modelSays = new LlmUnavailableError('down');
+    await expect(service.conclude('The driver is slow')).rejects.toThrow(LlmUnavailableError);
+    expect(service.row).toMatchObject({ status: SessionStatusTypes.Active, wrong_answers: 0 });
+  });
+});
+
+describe('give up', () => {
+  it('scores 0 and closes the case for good', async () => {
+    expect(await service.giveUp()).toEqual({ status: SessionStatusTypes.GaveUp, score: 0 });
+    await expect(service.conclude('A market on the road')).rejects.toThrow(SessionConflictError);
+    await expect(service.giveUp()).rejects.toThrow(SessionConflictError);
+  });
+
+  it('keeps the debrief, and the cause in it, locked until the case is over', async () => {
+    await expect(service.debrief()).rejects.toThrow(SessionConflictError);
+  });
+});
