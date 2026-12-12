@@ -6,7 +6,8 @@ Read `BUILD_SPEC.md` first. It holds every product decision, the code convention
 
 - Phase 1 is done and verified end to end on the owner's machine: schema on Supabase, case loader, `GET /cases` and `GET /cases/:caseId`.
 - Phase 2 is built: the 4 tier classifier passes the 90% eval on both cases. Fact descriptions are shown only to the model, so they must name what each fact covers in plain words (see the Monday bus market fact).
-- Next: Phase 3, the session API (ask, hint, flag, conclude, give up).
+- Phase 3 is built: the session API in `apps/api/src/modules/session` (start, ask, hint, flag, conclude, give up, debrief). Migration `002_close_answers` must be applied on Supabase before this code runs there. Writes that depend on earlier questions run in `this.transaction()` after `lockSessionDbById`, and model calls stay outside it.
+- Next: Phase 4, the Next.js frontend ported from the prototype.
 
 ## Environment
 
