@@ -5,7 +5,8 @@ Read `BUILD_SPEC.md` first. It holds every product decision, the code convention
 ## Current status
 
 - Phase 1 is done and verified end to end on the owner's machine: schema on Supabase, case loader, `GET /cases` and `GET /cases/:caseId`.
-- Next: Phase 2, the question classifier (4 tiers) plus a test set per case.
+- Phase 2 is built: the 4 tier classifier passes the 90% eval on both cases. Fact descriptions are shown only to the model, so they must name what each fact covers in plain words (see the Monday bus market fact).
+- Next: Phase 3, the session API (ask, hint, flag, conclude, give up).
 
 ## Environment
 

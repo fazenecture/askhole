@@ -71,7 +71,8 @@ export class ClassifierHelper extends ClassifierDb {
   }
 
   /** Tier 3. Returns null when unsure, and always for key facts: those need the model to confirm. */
-  protected pickEmbeddingMatch({ matches, facts }: IPickEmbeddingMatchReqObj): IVerdict | null {
+  protected pickEmbeddingMatch({ normText, matches, facts }: IPickEmbeddingMatchReqObj): IVerdict | null {
+    if (this.isOpenEndedAsk({ text: normText })) return null;
     const [best, next] = matches;
     if (!best || best.similarity < MIN_SIMILARITY) return null;
     const lead = best.similarity - (next?.similarity ?? 0);
@@ -79,6 +80,15 @@ export class ClassifierHelper extends ClassifierDb {
     const fact = facts.find((f) => f.fact_id === best.fact_id);
     if (!fact || fact.is_key) return null;
     return this.toFactVerdict({ fact });
+  }
+
+  /**
+   * "Can you explain the delay?" has almost nothing to match on, so a similar looking phrasing can win by
+   * accident. Such questions skip tier 3 and let the model decide between a fact and tooBroad.
+   */
+  protected isOpenEndedAsk({ text }: INormTextReqObj): boolean {
+    if (!OPEN_ENDED.test(text)) return false;
+    return text.split(' ').filter((word) => word && !VAGUE_WORDS.has(word)).length <= 1;
   }
 
   protected toFactVerdict({ fact }: IFactVerdictReqObj): IVerdict {

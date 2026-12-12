@@ -56,7 +56,7 @@
   "facts": [
     {
       "id": "cashUi",
-      "description": "What the new Android payment screen does to cash on delivery",
+      "description": "How cash on delivery works or looks on the new Android payment screen: whether people can find, select or use it",
       "answer": "On the new Android screen, cash on delivery sits inside a collapsed \"More payment options\" section that doesn't open on many low end phones.",
       "shortFact": "Cash option hidden on new Android screen",
       "isLead": true,
@@ -78,7 +78,7 @@
     },
     {
       "id": "release",
-      "description": "Recent app releases and what they changed",
+      "description": "Recent app releases, updates and design changes, including any change to the checkout or payment screen",
       "answer": "Android v8.4 shipped on 30 Nov with a redesigned checkout and payment screen. iOS gets it in January.",
       "shortFact": "Android v8.4: new payment screen, 30 Nov",
       "isLead": true,
@@ -98,7 +98,7 @@
     },
     {
       "id": "support",
-      "description": "Support tickets since the drop",
+      "description": "What customers say in support tickets, complaints, chats or reviews since the drop",
       "answer": "140 tickets since 1 Dec say \"COD option missing\", mostly from Android users.",
       "shortFact": "Tickets: COD option missing",
       "isLead": true,
@@ -112,7 +112,7 @@
     },
     {
       "id": "devices",
-      "description": "Which phones Delhi users have",
+      "description": "The price range and models of the phones Delhi users own, such as budget or expensive phones",
       "answer": "55% of Delhi Android users are on phones under ₹10,000.",
       "shortFact": "Many Delhi users on budget phones",
       "isLead": true,
@@ -126,7 +126,7 @@
     },
     {
       "id": "funnel",
-      "description": "Where in the order flow people drop off",
+      "description": "Which step of the order flow people drop off at: opening the app, menus, cart, checkout or payment",
       "answer": "Carts are started as usual. People drop off at the payment step.",
       "shortFact": "They drop at payment",
       "isLead": true,
@@ -145,7 +145,7 @@
     },
     {
       "id": "payMix",
-      "description": "How people in Delhi pay compared with other cities",
+      "description": "Which payment methods people in Delhi use, such as cash on delivery, UPI or cards, compared with other cities",
       "answer": "In Delhi 40% of orders are cash on delivery. In Mumbai, Bengaluru and Pune it is 12 to 15%.",
       "shortFact": "40% of Delhi pays cash",
       "isLead": true,
@@ -164,7 +164,7 @@
     },
     {
       "id": "platform",
-      "description": "Which platforms are affected",
+      "description": "How orders changed on each platform: Android, iOS (iPhone) and web",
       "answer": "Android orders are down 25%, iOS 2%, web is flat.",
       "shortFact": "Only Android is down",
       "isLead": true,
@@ -184,7 +184,7 @@
     },
     {
       "id": "when",
-      "description": "When the drop started",
+      "description": "When the drop started and whether it was sudden or gradual",
       "answer": "The drop began on 1 Dec. The week before was normal.",
       "shortFact": "Started 1 Dec",
       "isLead": true,
@@ -203,7 +203,7 @@
     },
     {
       "id": "weather",
-      "description": "Weather and pollution",
+      "description": "Recent weather, cold, rain, smog or pollution in Delhi",
       "answer": "Nothing unusual. Pollution and weather were similar in November, when orders were normal.",
       "shortFact": "Weather and pollution: no change",
       "isLead": false,
@@ -222,7 +222,7 @@
     },
     {
       "id": "market",
-      "description": "Competitors, prices and delivery times",
+      "description": "Competitor offers, our prices, restaurants going offline and delivery times",
       "answer": "No new competitor offers. Prices and delivery times are unchanged.",
       "shortFact": "No change in prices, rivals or delivery",
       "isLead": false,
@@ -243,7 +243,7 @@
     },
     {
       "id": "traffic",
-      "description": "Whether people still open the app",
+      "description": "How many people still open the app, visit or browse menus",
       "answer": "App opens are down only 2%. People are still browsing.",
       "shortFact": "People still open the app",
       "isLead": false,

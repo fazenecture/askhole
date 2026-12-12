@@ -101,6 +101,7 @@ export interface IMatchRulesReqObj {
 }
 
 export interface IPickEmbeddingMatchReqObj {
+  normText: string;
   matches: IFactMatchRow[];
   facts: IClassifierFactRow[];
 }

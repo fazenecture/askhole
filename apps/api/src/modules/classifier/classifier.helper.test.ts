@@ -14,7 +14,8 @@ class TestableClassifierHelper extends ClassifierHelper {
     this.matchRevealed({
       normText: this.normaliseQuestion({ text }), phrasings: [{ fact_id: 'route', phrasing }],
     });
-  pick = (matches: IFactMatchRow[]) => this.pickEmbeddingMatch({ matches, facts });
+  pick = (matches: IFactMatchRow[], text = 'is the bus taking a different road') =>
+    this.pickEmbeddingMatch({ normText: this.normaliseQuestion({ text }), matches, facts });
   prompt = (observation: string, rows: IClassifierFactRow[]) =>
     this.buildClassifierPrompt({ observation, facts: rows });
   verdict = (match: string) => this.toVerdict({ match, facts });
@@ -128,6 +129,35 @@ describe('test sets', () => {
         expect(q.revealedFactIds, q.question).toContain(q.factId);
       } else {
         expect(q.factId, q.question).toBeUndefined();
+      }
+    }
+  });
+});
+
+describe('tier 3 open ended guard', () => {
+  const strong: IFactMatchRow[] = [
+    { fact_id: 'route', similarity: 0.95 },
+    { fact_id: 'driver', similarity: 0.6 },
+  ];
+  it.each(['Can you explain the delay?', 'Why the delay?', 'What changed?', 'Tell me the reason'])(
+    '%s skips the embedding tier even with a strong match',
+    (q) => {
+      expect(helper.pick(strong, q)).toBeNull();
+    },
+  );
+  it.each(['Is the bus taking a different road?', 'Why is that road slow only on Mondays?'])(
+    '%s can still be answered by the embedding tier',
+    (q) => {
+      expect(helper.pick(strong, q)).not.toBeNull();
+    },
+  );
+});
+
+describe('fact descriptions', () => {
+  it('every key fact description is specific enough for the model to recognise it', () => {
+    for (const c of cases) {
+      for (const f of c.facts.filter((x) => x.isKey)) {
+        expect(f.description.split(' ').length, `${c.id}.${f.id}`).toBeGreaterThanOrEqual(10);
       }
     }
   });

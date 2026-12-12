@@ -32,7 +32,7 @@ export class ClassifierService extends ClassifierHelper {
 
     const [facts, embedding] = await Promise.all([this.fetchFactsDbByCaseId({ caseId }), embed({ text: normText })]);
     const matches = await this.fetchFactMatchesDbByEmbedding({ caseId, embedding });
-    const matched = this.pickEmbeddingMatch({ matches, facts });
+    const matched = this.pickEmbeddingMatch({ normText, matches, facts });
     if (matched) return this.applyRepeat({ verdict: matched, tier: ClassifierTierTypes.Embedding, revealedFactIds });
 
     const { choice } = await this.llm.choose({
