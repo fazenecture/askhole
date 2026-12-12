@@ -1,0 +1,231 @@
+{
+  "caseId": "quietthursday",
+  "questions": [
+    {
+      "question": "Which day do Metro 50 weeklies expire now?",
+      "state": "useful",
+      "factId": "expiry"
+    },
+    {
+      "question": "did the exchange change the expiry day",
+      "state": "useful",
+      "factId": "expiry"
+    },
+    {
+      "question": "Is there any new circular about Metro 50 contracts?",
+      "state": "useful",
+      "factId": "expiry"
+    },
+    {
+      "question": "Is Thursday still expiry for this index?",
+      "state": "useful",
+      "factId": "expiry"
+    },
+    {
+      "question": "weekly expiry ka din badla kya?",
+      "state": "useful",
+      "factId": "expiry"
+    },
+    {
+      "question": "Is total weekly volume down?",
+      "state": "useful",
+      "factId": "week"
+    },
+    {
+      "question": "Is the drop only on Thursday or all week?",
+      "state": "useful",
+      "factId": "week"
+    },
+    {
+      "question": "What about Tuesday volume?",
+      "state": "useful",
+      "factId": "days"
+    },
+    {
+      "question": "Is another weekday busier now?",
+      "state": "useful",
+      "factId": "days"
+    },
+    {
+      "question": "How do Monday and Wednesday look?",
+      "state": "useful",
+      "factId": "days"
+    },
+    {
+      "question": "Since when has Thursday been quiet?",
+      "state": "useful",
+      "factId": "when"
+    },
+    {
+      "question": "Is it happening every Thursday?",
+      "state": "useful",
+      "factId": "when"
+    },
+    {
+      "question": "Are futures down on Thursdays as well?",
+      "state": "useful",
+      "factId": "product"
+    },
+    {
+      "question": "Is it just options or futures too?",
+      "state": "useful",
+      "factId": "product"
+    },
+    {
+      "question": "Do other indices show the same Thursday drop?",
+      "state": "useful",
+      "factId": "otherIndices"
+    },
+    {
+      "question": "Is it only Metro 50 that fell?",
+      "state": "useful",
+      "factId": "otherIndices"
+    },
+    {
+      "question": "What part of weekly volume trades on expiry day?",
+      "state": "useful",
+      "factId": "expiryShare"
+    },
+    {
+      "question": "Are option traders quitting?",
+      "state": "noLead",
+      "factId": "traders"
+    },
+    {
+      "question": "Has the number of active traders dropped?",
+      "state": "noLead",
+      "factId": "traders"
+    },
+    {
+      "question": "Is the VIX low?",
+      "state": "noLead",
+      "factId": "volatility"
+    },
+    {
+      "question": "Is the market unusually calm?",
+      "state": "noLead",
+      "factId": "volatility"
+    },
+    {
+      "question": "Was there an exchange outage?",
+      "state": "noLead",
+      "factId": "outage"
+    },
+    {
+      "question": "Did any broker platform crash on Thursday?",
+      "state": "noLead",
+      "factId": "outage"
+    },
+    {
+      "question": "Are retail traders leaving after losses?",
+      "state": "noLead",
+      "factId": "traders"
+    },
+    {
+      "question": "Why?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What happened?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Explain everything",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Tell me what is going on",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's wrong?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Why did volume fall?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Maybe traders lost money and left",
+      "state": "guess"
+    },
+    {
+      "question": "I think volatility killed it",
+      "state": "guess"
+    },
+    {
+      "question": "It's because of new taxes on options",
+      "state": "guess"
+    },
+    {
+      "question": "Is it because of a holiday?",
+      "state": "guess"
+    },
+    {
+      "question": "Probably SEBI rules scared people",
+      "state": "guess"
+    },
+    {
+      "question": "My theory is that big players moved away",
+      "state": "guess"
+    },
+    {
+      "question": "What is the Metro 50 index level today?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Who is the exchange's CEO?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What are the brokerage charges?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "How many stocks are in the Metro 50?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What did the RBI say about rates?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Is the whole week down too?",
+      "state": "repeat",
+      "factId": "week",
+      "revealedFactIds": [
+        "week"
+      ]
+    },
+    {
+      "question": "Are futures down?",
+      "state": "repeat",
+      "factId": "product",
+      "revealedFactIds": [
+        "product"
+      ]
+    },
+    {
+      "question": "Any outage?",
+      "state": "repeat",
+      "factId": "outage",
+      "revealedFactIds": [
+        "outage"
+      ]
+    },
+    {
+      "question": "How is Tuesday doing again?",
+      "state": "repeat",
+      "factId": "days",
+      "revealedFactIds": [
+        "days",
+        "week"
+      ]
+    },
+    {
+      "question": "What is volatility like these days?",
+      "state": "noLead",
+      "factId": "volatility"
+    }
+  ]
+}

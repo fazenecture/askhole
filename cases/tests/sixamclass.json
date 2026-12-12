@@ -1,0 +1,226 @@
+{
+  "caseId": "sixamclass",
+  "questions": [
+    {
+      "question": "Is parking free at 6 in the morning?",
+      "state": "useful",
+      "factId": "parking"
+    },
+    {
+      "question": "Did the parking lot next door start charging?",
+      "state": "useful",
+      "factId": "parking"
+    },
+    {
+      "question": "Can members park easily before 8?",
+      "state": "useful",
+      "factId": "parking"
+    },
+    {
+      "question": "Has anything changed with car parking?",
+      "state": "useful",
+      "factId": "parking"
+    },
+    {
+      "question": "parking ka koi issue hai kya subah?",
+      "state": "useful",
+      "factId": "parking"
+    },
+    {
+      "question": "Do most early members come by car?",
+      "state": "useful",
+      "factId": "commute"
+    },
+    {
+      "question": "How do 6 AM regulars travel to the gym?",
+      "state": "useful",
+      "factId": "commute"
+    },
+    {
+      "question": "Do the morning people walk or drive here?",
+      "state": "useful",
+      "factId": "commute"
+    },
+    {
+      "question": "Which regulars stopped showing up?",
+      "state": "useful",
+      "factId": "who"
+    },
+    {
+      "question": "Is it the drivers or the walkers who left?",
+      "state": "useful",
+      "factId": "who"
+    },
+    {
+      "question": "are all regulars gone or only a few",
+      "state": "useful",
+      "factId": "who"
+    },
+    {
+      "question": "When exactly did the 6 AM numbers drop?",
+      "state": "useful",
+      "factId": "when"
+    },
+    {
+      "question": "Was the class full in December?",
+      "state": "useful",
+      "factId": "when"
+    },
+    {
+      "question": "What did members tell the front desk?",
+      "state": "useful",
+      "factId": "feedback"
+    },
+    {
+      "question": "Has anyone complained about anything?",
+      "state": "useful",
+      "factId": "feedback"
+    },
+    {
+      "question": "Did the trainer leave?",
+      "state": "noLead",
+      "factId": "trainer"
+    },
+    {
+      "question": "Did the 6 AM routine change?",
+      "state": "noLead",
+      "factId": "trainer"
+    },
+    {
+      "question": "Is the cold keeping people away?",
+      "state": "noLead",
+      "factId": "weather"
+    },
+    {
+      "question": "Are mornings foggy this month?",
+      "state": "noLead",
+      "factId": "weather"
+    },
+    {
+      "question": "How busy are evening classes?",
+      "state": "noLead",
+      "factId": "otherSlots"
+    },
+    {
+      "question": "Is the 7 AM batch smaller too?",
+      "state": "noLead",
+      "factId": "otherSlots"
+    },
+    {
+      "question": "Is the instructor the same person?",
+      "state": "noLead",
+      "factId": "trainer"
+    },
+    {
+      "question": "Did New Year joiners go to other slots?",
+      "state": "noLead",
+      "factId": "otherSlots"
+    },
+    {
+      "question": "Why?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What happened?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Tell me more",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Explain",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's going on?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Why did people stop coming?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Maybe they made New Year resolutions and quit",
+      "state": "guess"
+    },
+    {
+      "question": "I think the trainer is boring",
+      "state": "guess"
+    },
+    {
+      "question": "It's because of the cold",
+      "state": "guess"
+    },
+    {
+      "question": "Is it because people are lazy in winter?",
+      "state": "guess"
+    },
+    {
+      "question": "Probably the class is too early",
+      "state": "guess"
+    },
+    {
+      "question": "My guess is the music is bad",
+      "state": "guess"
+    },
+    {
+      "question": "What is the gym's monthly fee?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "How big is the gym floor?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What music plays in class?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "How many treadmills do we have?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What is the trainer paid?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Did the trainer change?",
+      "state": "repeat",
+      "factId": "trainer",
+      "revealedFactIds": [
+        "trainer"
+      ]
+    },
+    {
+      "question": "When did it start?",
+      "state": "repeat",
+      "factId": "when",
+      "revealedFactIds": [
+        "when"
+      ]
+    },
+    {
+      "question": "How do the early members get here?",
+      "state": "repeat",
+      "factId": "commute",
+      "revealedFactIds": [
+        "commute"
+      ]
+    },
+    {
+      "question": "Is it cold in the mornings?",
+      "state": "repeat",
+      "factId": "weather",
+      "revealedFactIds": [
+        "weather",
+        "when"
+      ]
+    },
+    {
+      "question": "Is winter making it hard to wake up?",
+      "state": "noLead",
+      "factId": "weather"
+    }
+  ]
+}

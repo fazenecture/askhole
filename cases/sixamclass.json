@@ -1,0 +1,195 @@
+{
+  "id": "sixamclass",
+  "title": "The empty 6 AM class",
+  "category": "dailyLife",
+  "difficulty": "easy",
+  "par": 4,
+  "observation": "A gym's 6 AM class went from about 20 people to 10 in January. Every other time slot grew.",
+  "roleLine": "You manage the gym. You can ask staff, check attendance records and talk to members.",
+  "shortLabel": "6 AM class halved",
+  "hiddenCause": "On 1 January the parking lot next door started charging ₹100 for parking between 6 and 8 AM. It stays free after 8. Most 6 AM regulars drive.",
+  "rubric": {
+    "solve": [
+      [
+        "parking",
+        "park",
+        "lot"
+      ],
+      [
+        "charge",
+        "charges",
+        "charging",
+        "pay",
+        "fee",
+        "cost",
+        "100",
+        "money",
+        "paid"
+      ]
+    ],
+    "partial": [
+      [
+        "drive",
+        "driving",
+        "car",
+        "cars",
+        "drivers"
+      ]
+    ],
+    "partialMessage": "Close. Drivers are the ones missing. What changed for drivers at 6 AM?"
+  },
+  "hints": [
+    "Find out which members stopped coming.",
+    "Look at how those members get to the gym.",
+    "Ask what changed about parking near the gym."
+  ],
+  "idealPath": [
+    "Which members stopped coming?",
+    "How do those members get to the gym?",
+    "What changed about getting here in January?",
+    "Did parking rules or costs change?"
+  ],
+  "published": true,
+  "facts": [
+    {
+      "id": "parking",
+      "description": "Parking near the gym in the morning: whether it costs money, its rules, or any change to the lot next door",
+      "answer": "Since 1 January, the lot next door charges ₹100 to park from 6 to 8 AM. It's free after 8.",
+      "shortFact": "Parking costs ₹100 before 8 AM",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "commute",
+        "getting here",
+        "park",
+        "travel"
+      ],
+      "phrasings": [
+        "Did parking near the gym change?",
+        "Is the parking lot still free in the morning?",
+        "Do members have to pay to park at 6 AM?",
+        "Is anything different about the lot next door?"
+      ]
+    },
+    {
+      "id": "commute",
+      "description": "How members get to the gym, by car, two wheeler or on foot, for each class",
+      "answer": "60% of 6 AM regulars used to drive. In the 7 AM class it's 25%.",
+      "shortFact": "Most 6 AM regulars drive",
+      "isLead": true,
+      "isKey": false,
+      "tests": [],
+      "phrasings": [
+        "How do the 6 AM members get to the gym?",
+        "Do the early members drive?",
+        "How do people travel here for each class?"
+      ]
+    },
+    {
+      "id": "who",
+      "description": "Which members stopped coming to the 6 AM class",
+      "answer": "Members who drive stopped coming. Those who walk or ride two wheelers still come.",
+      "shortFact": "Drivers stopped, walkers still come",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "everyone",
+        "all members"
+      ],
+      "phrasings": [
+        "Which members stopped coming?",
+        "Who dropped out of the 6 AM class?",
+        "Are all the regulars missing or only some?"
+      ]
+    },
+    {
+      "id": "when",
+      "description": "When attendance at the 6 AM class started falling",
+      "answer": "From the first week of January. December was normal.",
+      "shortFact": "Started first week of January",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "gradual",
+        "always"
+      ],
+      "phrasings": [
+        "When did attendance drop?",
+        "Was December normal?",
+        "Since when is the class half empty?"
+      ]
+    },
+    {
+      "id": "feedback",
+      "description": "What members have said at the front desk or in feedback",
+      "answer": "Three members mentioned parking in passing at the front desk.",
+      "shortFact": "Members mentioned parking",
+      "isLead": true,
+      "isKey": false,
+      "tests": [],
+      "phrasings": [
+        "What have members said at the front desk?",
+        "Did anyone give feedback?",
+        "Any comments from the regulars?"
+      ]
+    },
+    {
+      "id": "otherSlots",
+      "description": "Attendance in the other class time slots",
+      "answer": "The 7 AM class is steady. Evening classes are up 20% with New Year joiners.",
+      "shortFact": "Other slots steady or growing",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "new year",
+        "resolution",
+        "less popular",
+        "gym"
+      ],
+      "phrasings": [
+        "How are the other classes doing?",
+        "Is the 7 AM class also smaller?",
+        "Are evening classes busy?"
+      ]
+    },
+    {
+      "id": "trainer",
+      "description": "The trainer and workout routine of the 6 AM class",
+      "answer": "Same trainer and the same routine as December.",
+      "shortFact": "Same trainer, same routine",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "trainer",
+        "routine",
+        "boring",
+        "instructor"
+      ],
+      "phrasings": [
+        "Did the trainer change?",
+        "Is the workout routine different?",
+        "Who teaches the 6 AM class?"
+      ]
+    },
+    {
+      "id": "weather",
+      "description": "Morning weather and cold in January",
+      "answer": "January mornings are colder, but the outdoor 6:30 AM run club nearby grew.",
+      "shortFact": "Cold, yet a nearby run club grew",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "cold",
+        "weather",
+        "winter",
+        "fog",
+        "lazy"
+      ],
+      "phrasings": [
+        "Is it too cold in the mornings?",
+        "Did the weather change?",
+        "Is winter keeping people in bed?"
+      ]
+    }
+  ]
+}

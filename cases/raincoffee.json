@@ -1,0 +1,190 @@
+{
+  "id": "raincoffee",
+  "title": "Rain and cold coffee",
+  "category": "dailyLife",
+  "difficulty": "medium",
+  "par": 5,
+  "observation": "A café sells 30% more cold coffee on rainy days than on dry days. That seems backwards.",
+  "roleLine": "You own the café. You can check sales records, ask staff and look at your delivery app listings.",
+  "shortLabel": "Cold coffee up on rainy days",
+  "hiddenCause": "On rainy days most orders shift to delivery apps. Hot drinks were removed from the delivery menu in August because they arrived lukewarm, and cold coffee is the featured delivery item in a combo. So rain moves customers to a menu where cold coffee is the main drink.",
+  "rubric": {
+    "solve": [
+      [
+        "delivery",
+        "app",
+        "apps",
+        "zomato",
+        "swiggy",
+        "online"
+      ],
+      [
+        "hot",
+        "menu",
+        "combo",
+        "featured",
+        "removed"
+      ]
+    ],
+    "partial": [
+      [
+        "delivery",
+        "app",
+        "apps",
+        "online",
+        "zomato",
+        "swiggy"
+      ]
+    ],
+    "partialMessage": "Close. Rain pushes people to delivery. Why does that mean cold coffee?"
+  },
+  "hints": [
+    "Find out who is buying the extra cold coffee.",
+    "Compare walk in orders with delivery orders on rainy days.",
+    "Ask what drinks are on the delivery menu."
+  ],
+  "idealPath": [
+    "Who buys the extra cold coffee: walk in customers or delivery?",
+    "How does the order mix between walk in and delivery change on rainy days?",
+    "What do walk in customers order when it rains?",
+    "What drinks are on the delivery menu?",
+    "Why are hot drinks missing from delivery?"
+  ],
+  "published": true,
+  "facts": [
+    {
+      "id": "menu",
+      "description": "Which drinks are on the café's delivery app menu, whether hot drinks are offered there, and what is featured",
+      "answer": "The delivery menu has no hot drinks since August. Cold coffee is the featured item and part of a combo with a sandwich.",
+      "shortFact": "No hot drinks on the delivery menu",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "menu",
+        "options",
+        "choice"
+      ],
+      "phrasings": [
+        "What drinks are on the delivery menu?",
+        "Are hot drinks available on delivery apps?",
+        "What is featured on the delivery app listing?",
+        "Is there a combo on the delivery menu?"
+      ]
+    },
+    {
+      "id": "where",
+      "description": "Whether the extra cold coffee on rainy days is sold by delivery or to walk in customers",
+      "answer": "75% of the cold coffee sold on rainy days goes out by delivery.",
+      "shortFact": "75% of rainy day cold coffee is delivery",
+      "isLead": true,
+      "isKey": false,
+      "tests": [],
+      "phrasings": [
+        "Who buys the extra cold coffee, walk ins or delivery?",
+        "Is the cold coffee sold through delivery apps?",
+        "Where are the rainy day cold coffee sales coming from?"
+      ]
+    },
+    {
+      "id": "channel",
+      "description": "How the split between walk in and delivery orders changes on rainy days",
+      "answer": "On rainy days, walk ins fall 50% and delivery orders rise 2.5 times.",
+      "shortFact": "Rain: walk ins halve, delivery up",
+      "isLead": true,
+      "isKey": false,
+      "tests": [],
+      "phrasings": [
+        "Do more orders come by delivery when it rains?",
+        "How do walk ins change on rainy days?",
+        "What is the walk in versus delivery split in rain?"
+      ]
+    },
+    {
+      "id": "walkins",
+      "description": "What walk in customers order on rainy days, hot or cold drinks",
+      "answer": "On rainy days, 60% of walk in drink orders are hot, and walk in cold coffee actually falls.",
+      "shortFact": "Walk ins order hot drinks in rain",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "humid",
+        "cold drinks",
+        "muggy",
+        "craving"
+      ],
+      "phrasings": [
+        "What do walk in customers order when it rains?",
+        "Do people in the café buy hot or cold drinks on rainy days?",
+        "Does walk in cold coffee go up in the rain?"
+      ]
+    },
+    {
+      "id": "whyNoHot",
+      "description": "Why hot drinks were taken off the delivery menu, and when",
+      "answer": "Hot drinks were removed in August after complaints in July about lukewarm drinks.",
+      "shortFact": "Hot drinks removed after lukewarm complaints",
+      "isLead": true,
+      "isKey": false,
+      "tests": [],
+      "phrasings": [
+        "Why aren't hot drinks on delivery?",
+        "When were hot drinks removed from the delivery menu?",
+        "Were there complaints about delivered hot drinks?"
+      ]
+    },
+    {
+      "id": "weather",
+      "description": "Temperature and humidity on rainy days",
+      "answer": "Rainy days average 4 °C cooler.",
+      "shortFact": "Rainy days are 4 °C cooler",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "temperature",
+        "warm",
+        "hot day",
+        "humid"
+      ],
+      "phrasings": [
+        "Is it warmer or cooler when it rains?",
+        "What is the temperature on rainy days?",
+        "Is it hot and humid when it rains?"
+      ]
+    },
+    {
+      "id": "recipe",
+      "description": "Changes to the cold coffee recipe, price, discounts or promotions in the café",
+      "answer": "No change to the recipe or price, and no promotion.",
+      "shortFact": "No recipe, price or promo change",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "price",
+        "recipe",
+        "discount",
+        "promotion",
+        "taste",
+        "trend"
+      ],
+      "phrasings": [
+        "Did the cold coffee recipe change?",
+        "Is cold coffee cheaper on rainy days?",
+        "Is there a promotion on cold coffee?"
+      ]
+    },
+    {
+      "id": "staff",
+      "description": "What the staff believe is happening on rainy days",
+      "answer": "Staff believe muggy weather makes people want cold drinks.",
+      "shortFact": "Staff blame muggy weather",
+      "isLead": false,
+      "isKey": false,
+      "tests": [],
+      "phrasings": [
+        "What do the staff think is happening?",
+        "Why do staff think cold coffee sells more?",
+        "Have staff noticed anything on rainy days?"
+      ]
+    }
+  ]
+}

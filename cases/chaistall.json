@@ -1,0 +1,193 @@
+{
+  "id": "chaistall",
+  "title": "The quiet chai stall",
+  "category": "dailyLife",
+  "difficulty": "medium",
+  "par": 5,
+  "observation": "A chai stall outside a metro station has lost about half its morning customers this month. Evenings are as busy as ever.",
+  "roleLine": "You help run the stall. You can ask regulars, nearby shopkeepers and the metro staff.",
+  "shortLabel": "Chai stall mornings halved",
+  "hiddenCause": "Since the 3rd, the metro has closed Gate 2, the exit right next to the stall, from 8 to 11 AM for escalator repairs. Morning commuters now leave by Gate 1 on the other side of the road. Gate 2 is open in the evenings.",
+  "rubric": {
+    "solve": [
+      [
+        "gate",
+        "exit",
+        "station",
+        "metro",
+        "entrance"
+      ],
+      [
+        "closed",
+        "shut",
+        "repair",
+        "repairs",
+        "escalator",
+        "across",
+        "other side"
+      ]
+    ],
+    "partial": [
+      [
+        "commuters",
+        "footfall",
+        "walk",
+        "passing"
+      ]
+    ],
+    "partialMessage": "Close. Commuters stopped walking past. Why did their path change?"
+  },
+  "hints": [
+    "Find out which customers stopped coming.",
+    "Check how many people walk past the stall in the morning.",
+    "Ask whether anything changed at the metro station."
+  ],
+  "idealPath": [
+    "Which customers stopped coming?",
+    "Are fewer people walking past in the morning?",
+    "Which way are commuters leaving the station now?",
+    "Did anything change at the station this month?",
+    "When exactly is that gate closed?"
+  ],
+  "published": true,
+  "facts": [
+    {
+      "id": "gate",
+      "description": "The metro station exits near the stall: any gate closure, repairs, or change to which exit commuters use in the morning",
+      "answer": "Since the 3rd, Gate 2, right next to the stall, is closed from 8 to 11 AM for escalator repairs. Morning commuters now leave by Gate 1 across the road. Gate 2 is open in the evenings.",
+      "shortFact": "Gate 2 closed 8 to 11 AM",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "station",
+        "gate",
+        "exit",
+        "path",
+        "route"
+      ],
+      "phrasings": [
+        "Did anything change at the metro station?",
+        "Which gate are commuters using now?",
+        "Is the exit next to the stall closed?",
+        "Are there repairs at the station?"
+      ]
+    },
+    {
+      "id": "footfall",
+      "description": "How many people walk past the stall at different times of day",
+      "answer": "Far fewer people walk past the stall between 8 and 11 AM. Evenings look normal.",
+      "shortFact": "Fewer people walk past in the morning",
+      "isLead": true,
+      "isKey": false,
+      "tests": [],
+      "phrasings": [
+        "Are fewer people walking past in the morning?",
+        "How busy is the footpath near the stall?",
+        "Do commuters still pass the stall?"
+      ]
+    },
+    {
+      "id": "who",
+      "description": "Which customers stopped coming to the stall",
+      "answer": "Office commuters are missing. Local shopkeepers still come.",
+      "shortFact": "Commuters missing, shopkeepers still come",
+      "isLead": true,
+      "isKey": false,
+      "tests": [],
+      "phrasings": [
+        "Which customers stopped coming?",
+        "Are the regulars from nearby shops still coming?",
+        "Is it the office crowd that's missing?"
+      ]
+    },
+    {
+      "id": "time",
+      "description": "How sales changed at different times of day",
+      "answer": "Mornings are down about 50%. Evenings are normal.",
+      "shortFact": "Mornings down 50%, evenings normal",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "all day"
+      ],
+      "phrasings": [
+        "Is it mornings or evenings that dropped?",
+        "How are evening sales?",
+        "What time of day is quiet?"
+      ]
+    },
+    {
+      "id": "when",
+      "description": "When the drop in morning customers started",
+      "answer": "It started on the 3rd of this month.",
+      "shortFact": "Started on the 3rd",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "gradual"
+      ],
+      "phrasings": [
+        "When did it start?",
+        "Since when are mornings quiet?",
+        "Which day did customers drop?"
+      ]
+    },
+    {
+      "id": "milk",
+      "description": "The milk supplier, and the chai's taste and quality",
+      "answer": "The milk supplier changed on the 1st, but no regular has complained, and evening customers are happy.",
+      "shortFact": "New milk supplier, no complaints",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "taste",
+        "milk",
+        "quality",
+        "chai"
+      ],
+      "phrasings": [
+        "Did the milk change?",
+        "Has the chai tasted different?",
+        "Any complaints about quality?"
+      ]
+    },
+    {
+      "id": "price",
+      "description": "Prices at the stall and any recent price change",
+      "answer": "Same prices as before.",
+      "shortFact": "Prices unchanged",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "price",
+        "expensive",
+        "costly"
+      ],
+      "phrasings": [
+        "Did prices go up?",
+        "Is the chai more expensive now?",
+        "Did we change prices?"
+      ]
+    },
+    {
+      "id": "competition",
+      "description": "Any new tea or coffee shop nearby",
+      "answer": "No new tea or coffee shop has opened nearby.",
+      "shortFact": "No new competition",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "competition",
+        "new shop",
+        "rival",
+        "café",
+        "cafe"
+      ],
+      "phrasings": [
+        "Did a new tea shop open nearby?",
+        "Is there new competition?",
+        "Is a café taking our customers?"
+      ]
+    }
+  ]
+}

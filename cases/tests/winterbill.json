@@ -1,0 +1,226 @@
+{
+  "caseId": "winterbill",
+  "questions": [
+    {
+      "question": "Does the geyser turn off by itself?",
+      "state": "useful",
+      "factId": "geyser"
+    },
+    {
+      "question": "Is the water heater's thermostat broken?",
+      "state": "useful",
+      "factId": "geyser"
+    },
+    {
+      "question": "is the geyser light always on",
+      "state": "useful",
+      "factId": "geyser"
+    },
+    {
+      "question": "Is the geyser behaving differently from last year?",
+      "state": "useful",
+      "factId": "geyser"
+    },
+    {
+      "question": "geyser ka auto cut off kaam kar raha hai?",
+      "state": "useful",
+      "factId": "geyser"
+    },
+    {
+      "question": "Did the per unit price change?",
+      "state": "useful",
+      "factId": "rate"
+    },
+    {
+      "question": "Are we using more units?",
+      "state": "useful",
+      "factId": "rate"
+    },
+    {
+      "question": "What time of day is the extra power used?",
+      "state": "useful",
+      "factId": "timeOfDay"
+    },
+    {
+      "question": "Does the meter run faster in the morning?",
+      "state": "useful",
+      "factId": "timeOfDay"
+    },
+    {
+      "question": "Since when has the bill been higher?",
+      "state": "useful",
+      "factId": "when"
+    },
+    {
+      "question": "Was November also high?",
+      "state": "useful",
+      "factId": "when"
+    },
+    {
+      "question": "What runs between 6 and 11 in the morning?",
+      "state": "useful",
+      "factId": "morningUse"
+    },
+    {
+      "question": "How long is the geyser switched on daily?",
+      "state": "useful",
+      "factId": "morningUse"
+    },
+    {
+      "question": "Is the bath water hotter than last year?",
+      "state": "useful",
+      "factId": "water"
+    },
+    {
+      "question": "Do people mix more cold water now?",
+      "state": "useful",
+      "factId": "water"
+    },
+    {
+      "question": "Did we buy a new appliance?",
+      "state": "noLead",
+      "factId": "newAppliances"
+    },
+    {
+      "question": "Did anyone get a new gadget?",
+      "state": "noLead",
+      "factId": "newAppliances"
+    },
+    {
+      "question": "Is the room heater on more?",
+      "state": "noLead",
+      "factId": "heater"
+    },
+    {
+      "question": "How long is the room heater used?",
+      "state": "noLead",
+      "factId": "heater"
+    },
+    {
+      "question": "Is there any new device in the house?",
+      "state": "noLead",
+      "factId": "newAppliances"
+    },
+    {
+      "question": "Is heating the room costing more?",
+      "state": "noLead",
+      "factId": "heater"
+    },
+    {
+      "question": "Does the room heater run in the day?",
+      "state": "noLead",
+      "factId": "heater"
+    },
+    {
+      "question": "Did we add a new AC or fridge?",
+      "state": "noLead",
+      "factId": "newAppliances"
+    },
+    {
+      "question": "Why?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What happened?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Explain the bill",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Tell me everything",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's going on?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Why is it so high?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Maybe the AC is running",
+      "state": "guess"
+    },
+    {
+      "question": "I think someone left the lights on",
+      "state": "guess"
+    },
+    {
+      "question": "It's because of the room heater",
+      "state": "guess"
+    },
+    {
+      "question": "Is it because of a meter fault?",
+      "state": "guess"
+    },
+    {
+      "question": "Probably the electricity company made a mistake",
+      "state": "guess"
+    },
+    {
+      "question": "My guess is the fridge is old",
+      "state": "guess"
+    },
+    {
+      "question": "What is our electricity provider's name?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "How old is the fridge?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What is the area of the house?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Who reads the meter?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What is our neighbour paying?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Did the rate change?",
+      "state": "repeat",
+      "factId": "rate",
+      "revealedFactIds": [
+        "rate"
+      ]
+    },
+    {
+      "question": "Did we buy anything new?",
+      "state": "repeat",
+      "factId": "newAppliances",
+      "revealedFactIds": [
+        "newAppliances"
+      ]
+    },
+    {
+      "question": "When did it start?",
+      "state": "repeat",
+      "factId": "when",
+      "revealedFactIds": [
+        "when"
+      ]
+    },
+    {
+      "question": "When in the day is the extra use?",
+      "state": "repeat",
+      "factId": "timeOfDay",
+      "revealedFactIds": [
+        "timeOfDay",
+        "rate"
+      ]
+    },
+    {
+      "question": "Is the room heater the problem?",
+      "state": "noLead",
+      "factId": "heater"
+    }
+  ]
+}

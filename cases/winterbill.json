@@ -1,0 +1,191 @@
+{
+  "id": "winterbill",
+  "title": "The winter electricity bill",
+  "category": "dailyLife",
+  "difficulty": "medium",
+  "par": 5,
+  "observation": "This month's electricity bill is 60% higher than the same month last year. Everyone at home says nothing has changed.",
+  "roleLine": "You pay the bills. You can ask family members, read the meter and check past bills.",
+  "shortLabel": "Winter bill up 60%",
+  "hiddenCause": "The geyser's thermostat has failed, so it keeps heating nonstop while it's switched on. The family keeps it on from 6 to 11 AM, as they always have, but it used to cut off once the water was hot.",
+  "rubric": {
+    "solve": [
+      [
+        "geyser",
+        "water heater"
+      ],
+      [
+        "thermostat",
+        "switch",
+        "switching",
+        "off",
+        "nonstop",
+        "continuous",
+        "always",
+        "broken",
+        "faulty",
+        "light",
+        "stays"
+      ]
+    ],
+    "partial": [
+      [
+        "geyser",
+        "water heater",
+        "hot water"
+      ]
+    ],
+    "partialMessage": "Close. The geyser is involved, but it's used the same hours as last year. What changed about it?"
+  },
+  "hints": [
+    "Check whether the rate changed or you used more units.",
+    "Find out what time of day the extra use happens.",
+    "Ask whether the geyser switches itself off when the water is hot."
+  ],
+  "idealPath": [
+    "Did the rate per unit go up, or did we use more units?",
+    "At what time of day does the extra use happen?",
+    "Which appliances run during those hours?",
+    "Is any of them behaving differently from last year?",
+    "Does the geyser switch itself off once the water is hot?"
+  ],
+  "published": true,
+  "facts": [
+    {
+      "id": "geyser",
+      "description": "How the geyser behaves: whether it switches itself off when the water is hot, its thermostat and its indicator light",
+      "answer": "The geyser is 7 years old. Its indicator light now stays on the whole time instead of turning off once the water is hot.",
+      "shortFact": "Geyser never switches off",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "geyser",
+        "water heater",
+        "device",
+        "behaving",
+        "same"
+      ],
+      "phrasings": [
+        "Does the geyser switch itself off when the water is hot?",
+        "Is the geyser's light staying on?",
+        "Is the water heater working normally?",
+        "Is the geyser thermostat working?"
+      ]
+    },
+    {
+      "id": "rate",
+      "description": "Whether the price per unit changed, or more units were used",
+      "answer": "The price per unit is the same as last year. Units used are up 60%.",
+      "shortFact": "Same rate, 60% more units",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "tariff",
+        "rate",
+        "price",
+        "charges"
+      ],
+      "phrasings": [
+        "Did the electricity rate go up?",
+        "Is the price per unit the same?",
+        "Did we use more units or pay more per unit?"
+      ]
+    },
+    {
+      "id": "timeOfDay",
+      "description": "What time of day the extra electricity is used",
+      "answer": "Meter readings show most of the extra use between 6 and 11 AM.",
+      "shortFact": "Extra use between 6 and 11 AM",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "night"
+      ],
+      "phrasings": [
+        "At what time of day does usage go up?",
+        "Is the extra use in the morning or at night?",
+        "When does the meter run fastest?"
+      ]
+    },
+    {
+      "id": "when",
+      "description": "When the bills started going up",
+      "answer": "Higher since late November.",
+      "shortFact": "Higher since late November",
+      "isLead": true,
+      "isKey": false,
+      "tests": [],
+      "phrasings": [
+        "When did the bill start rising?",
+        "Since which month is it higher?",
+        "Was last month's bill also high?"
+      ]
+    },
+    {
+      "id": "morningUse",
+      "description": "Which appliances run in the morning and for how long",
+      "answer": "The geyser is switched on from 6 to 11 AM every day, as it was last year. Nothing else big runs then.",
+      "shortFact": "Geyser on 6 to 11 AM, as always",
+      "isLead": true,
+      "isKey": false,
+      "tests": [],
+      "phrasings": [
+        "Which appliances run in the morning?",
+        "What is switched on between 6 and 11?",
+        "How long is the geyser on each day?"
+      ]
+    },
+    {
+      "id": "water",
+      "description": "How hot the bath water is compared with last year",
+      "answer": "The water comes out much hotter than before. Everyone now mixes in more cold water.",
+      "shortFact": "Water much hotter than before",
+      "isLead": true,
+      "isKey": false,
+      "tests": [],
+      "phrasings": [
+        "Is the hot water hotter than before?",
+        "How hot is the bath water now?",
+        "Do people mix more cold water now?"
+      ]
+    },
+    {
+      "id": "newAppliances",
+      "description": "Any new appliances or gadgets bought this year",
+      "answer": "Nothing new has been bought.",
+      "shortFact": "No new appliances",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "new appliance",
+        "bought",
+        "new ac",
+        "new fridge",
+        "gadget"
+      ],
+      "phrasings": [
+        "Did we buy any new appliance?",
+        "Is there a new device at home?",
+        "Did anyone add a new gadget?"
+      ]
+    },
+    {
+      "id": "heater",
+      "description": "The room heater and how much it is used",
+      "answer": "The room heater is used about as much as last winter, mostly at night.",
+      "shortFact": "Room heater use same, at night",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "room heater",
+        "heating",
+        "heater"
+      ],
+      "phrasings": [
+        "Is the room heater used more?",
+        "How long does the room heater run?",
+        "Did heater use go up this winter?"
+      ]
+    }
+  ]
+}

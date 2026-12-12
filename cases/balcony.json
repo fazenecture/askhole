@@ -1,0 +1,181 @@
+{
+  "id": "balcony",
+  "title": "The wilting balcony",
+  "category": "dailyLife",
+  "difficulty": "easy",
+  "par": 4,
+  "observation": "The tulsi and money plant on one side of your balcony are wilting. Plants on the other side look healthy.",
+  "roleLine": "It's your balcony. You can ask your family, the gardener who visits weekly, and look around.",
+  "shortLabel": "Plants wilting on one side",
+  "hiddenCause": "Last month the neighbour installed a split AC whose outdoor unit sits on the shared wall and blows hot air onto that side of your balcony every afternoon and evening.",
+  "rubric": {
+    "solve": [
+      [
+        "ac",
+        "air conditioner",
+        "aircon",
+        "outdoor unit",
+        "compressor"
+      ],
+      [
+        "hot",
+        "heat",
+        "air",
+        "blows",
+        "blowing",
+        "neighbour",
+        "neighbor",
+        "wall"
+      ]
+    ],
+    "partial": [
+      [
+        "hot",
+        "heat",
+        "air",
+        "dry"
+      ]
+    ],
+    "partialMessage": "Close. That side is hot and dry. What is making it so?"
+  },
+  "hints": [
+    "Compare the wilting side with the healthy side.",
+    "Find out what feels different on the left side.",
+    "Ask whether anything new appeared near that wall."
+  ],
+  "idealPath": [
+    "Since when have the plants been wilting?",
+    "Is it only the plants on one side?",
+    "What's different about that side: sun, water or air?",
+    "Has anything new appeared near that wall?"
+  ],
+  "published": true,
+  "facts": [
+    {
+      "id": "ac",
+      "description": "Anything new near the balcony's left wall, such as a neighbour's AC outdoor unit blowing air or heat onto that side",
+      "answer": "Last month the neighbour installed a split AC. Its outdoor unit sits on the shared wall and blows hot air onto that side every afternoon and evening.",
+      "shortFact": "Neighbour's AC blows hot air there",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "wall",
+        "air",
+        "new",
+        "neighbour",
+        "neighbor"
+      ],
+      "phrasings": [
+        "Has anything new appeared near that wall?",
+        "Did the neighbour install anything on the shared wall?",
+        "Is an AC unit blowing air onto the plants?",
+        "What is on the other side of the left wall?"
+      ]
+    },
+    {
+      "id": "where",
+      "description": "Which plants are wilting and where on the balcony they are",
+      "answer": "Only the plants within about a metre of the left wall.",
+      "shortFact": "Only plants near the left wall",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "whole balcony",
+        "all plants"
+      ],
+      "phrasings": [
+        "Which plants are wilting?",
+        "Is it only one side of the balcony?",
+        "Where are the dying plants?"
+      ]
+    },
+    {
+      "id": "air",
+      "description": "How the air feels on each side of the balcony: hot, dry or windy",
+      "answer": "The left side feels hot and dry in the afternoons and evenings.",
+      "shortFact": "Left side hot and dry",
+      "isLead": true,
+      "isKey": false,
+      "tests": [],
+      "phrasings": [
+        "Does the left side feel hotter?",
+        "Is the air different on that side?",
+        "Is it windy or hot near the wilting plants?"
+      ]
+    },
+    {
+      "id": "when",
+      "description": "When the plants started wilting",
+      "answer": "Three to four weeks ago.",
+      "shortFact": "Started 3 to 4 weeks ago",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "always"
+      ],
+      "phrasings": [
+        "When did the wilting start?",
+        "How long have they looked like this?",
+        "Since when are the plants dying?"
+      ]
+    },
+    {
+      "id": "water",
+      "description": "How the plants are watered and how wet the soil is",
+      "answer": "Every pot is watered on the same schedule. The soil is moist, not soggy.",
+      "shortFact": "Watering same, soil fine",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "water",
+        "overwatering",
+        "watering",
+        "soil"
+      ],
+      "phrasings": [
+        "Are all pots watered the same?",
+        "Is the soil too wet?",
+        "Are the plants getting enough water?"
+      ]
+    },
+    {
+      "id": "sun",
+      "description": "Sunlight and shade on each side of the balcony",
+      "answer": "Both sides get the same morning sun.",
+      "shortFact": "Same sun on both sides",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "sun",
+        "sunlight",
+        "shade",
+        "light"
+      ],
+      "phrasings": [
+        "Do both sides get the same sun?",
+        "Is the left side getting too much sun?",
+        "How much light do the plants get?"
+      ]
+    },
+    {
+      "id": "pests",
+      "description": "Pests, insects or disease on the plants",
+      "answer": "The gardener found no pests or disease.",
+      "shortFact": "No pests or disease",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "pest",
+        "insect",
+        "disease",
+        "bugs",
+        "fungus"
+      ],
+      "phrasings": [
+        "Are there pests on the plants?",
+        "Did the gardener find any disease?",
+        "Are insects eating the leaves?"
+      ]
+    }
+  ]
+}

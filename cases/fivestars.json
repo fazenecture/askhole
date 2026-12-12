@@ -1,0 +1,219 @@
+{
+  "id": "fivestars",
+  "title": "Five stars, no sales",
+  "category": "product",
+  "difficulty": "medium",
+  "par": 6,
+  "observation": "A pressure cooker on a shopping app has a 4.8 star rating and steady traffic, but only 0.5% of visitors buy it. Similar cookers convert at about 4%.",
+  "roleLine": "You're the category manager. You can ask the product, warehouse and support teams anything.",
+  "shortLabel": "Cooker sales at 0.5%",
+  "hiddenCause": "During a stock rebalance on 17 Nov, the cooker's inventory was moved to a far away warehouse. The product page now promises delivery in 9 to 11 days for most pin codes, while rival cookers show 1 to 2 days.",
+  "rubric": {
+    "solve": [
+      [
+        "delivery",
+        "shipping",
+        "ship",
+        "arrive"
+      ],
+      [
+        "days",
+        "slow",
+        "long",
+        "late",
+        "warehouse",
+        "guwahati",
+        "far",
+        "stock"
+      ]
+    ],
+    "partial": [
+      [
+        "warehouse",
+        "stock",
+        "guwahati",
+        "inventory"
+      ]
+    ],
+    "partialMessage": "Close. You found the stock move. What does a shopper actually see because of it?"
+  },
+  "hints": [
+    "Find out exactly where shoppers give up.",
+    "Look at everything a shopper sees on the product page, not just the price and photos.",
+    "Ask what delivery time the product page promises."
+  ],
+  "idealPath": [
+    "Has conversion always been this low, or did it drop?",
+    "Where do visitors leave: product page, cart or payment?",
+    "What changed on the listing around 17 Nov?",
+    "What does a shopper see on this page that rival pages don't show?",
+    "Why is the delivery estimate so long?",
+    "Did the stock location change?"
+  ],
+  "published": true,
+  "facts": [
+    {
+      "id": "delivery",
+      "description": "The delivery time the product page promises for most pin codes, and how it compares with rival cookers",
+      "answer": "The page promises delivery in 9 to 11 days for 80% of pin codes. Rival cookers show 1 to 2 days.",
+      "shortFact": "Delivery promise: 9 to 11 days",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "delivery",
+        "fast",
+        "shipping",
+        "wait"
+      ],
+      "phrasings": [
+        "What delivery time does the product page show?",
+        "How long does delivery take for this cooker?",
+        "Is the delivery estimate different from rival products?",
+        "When would a buyer get it if they ordered today?"
+      ]
+    },
+    {
+      "id": "stock",
+      "description": "Where the cooker's stock is kept and whether it moved between warehouses recently",
+      "answer": "All stock moved from the Gurgaon warehouse to Guwahati on 17 Nov during a rebalance.",
+      "shortFact": "Stock moved to Guwahati on 17 Nov",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "stock",
+        "warehouse",
+        "inventory"
+      ],
+      "phrasings": [
+        "Did the stock location change?",
+        "Which warehouse ships this cooker?",
+        "Was inventory moved recently?"
+      ]
+    },
+    {
+      "id": "when",
+      "description": "When conversion dropped and how suddenly it happened",
+      "answer": "Conversion was 3.8% until 17 Nov, then fell within two days.",
+      "shortFact": "Drop started 17 Nov",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "always",
+        "gradual"
+      ],
+      "phrasings": [
+        "Has conversion always been this low?",
+        "When did sales drop?",
+        "Was the drop sudden?"
+      ]
+    },
+    {
+      "id": "funnel",
+      "description": "Which step shoppers leave at: the product page, the cart or payment",
+      "answer": "Add to cart fell from 9% to 1.2%. Shoppers leave on the product page itself.",
+      "shortFact": "Shoppers leave on the product page",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "checkout",
+        "payment",
+        "cart"
+      ],
+      "phrasings": [
+        "Where do visitors leave?",
+        "Are people adding it to cart?",
+        "Is the drop at checkout or earlier?"
+      ]
+    },
+    {
+      "id": "support",
+      "description": "What shoppers ask or complain about in chats and to customer support",
+      "answer": "About 30 chats ask why delivery is so slow for this cooker.",
+      "shortFact": "Chats ask why delivery is slow",
+      "isLead": true,
+      "isKey": false,
+      "tests": [],
+      "phrasings": [
+        "What are customers asking support?",
+        "Any complaints in chat?",
+        "What do shoppers say before leaving?"
+      ]
+    },
+    {
+      "id": "traffic",
+      "description": "How many people visit the product page",
+      "answer": "Visits are up 5% over the month.",
+      "shortFact": "Traffic is fine, up 5%",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "traffic",
+        "visitors",
+        "nobody sees",
+        "visibility"
+      ],
+      "phrasings": [
+        "Are fewer people visiting the page?",
+        "How is traffic to the listing?",
+        "Do people still find the product?"
+      ]
+    },
+    {
+      "id": "reviews",
+      "description": "Ratings and reviews of the cooker, including any recent bad reviews",
+      "answer": "The rating is steady at 4.8 from 2,300 reviews. No spike in bad reviews.",
+      "shortFact": "Reviews steady at 4.8",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "review",
+        "rating",
+        "quality",
+        "trust"
+      ],
+      "phrasings": [
+        "Did the reviews get worse?",
+        "Any recent bad reviews?",
+        "Is the rating still high?"
+      ]
+    },
+    {
+      "id": "price",
+      "description": "The cooker's price compared with rivals, and any recent price change",
+      "answer": "Same price as the top 3 rivals, unchanged for 2 months.",
+      "shortFact": "Price same as rivals",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "price",
+        "expensive",
+        "cheaper",
+        "cost"
+      ],
+      "phrasings": [
+        "Is it more expensive than rivals?",
+        "Did the price change?",
+        "How does the price compare?"
+      ]
+    },
+    {
+      "id": "photos",
+      "description": "Recent edits to the listing such as photos, title or description",
+      "answer": "New photos were added on 15 Nov. An A/B test showed no effect on sales.",
+      "shortFact": "New photos 15 Nov, no effect",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "photo",
+        "image",
+        "listing",
+        "pictures"
+      ],
+      "phrasings": [
+        "Did the listing photos change?",
+        "Was anything on the product page edited?",
+        "Did the description or images change?"
+      ]
+    }
+  ]
+}

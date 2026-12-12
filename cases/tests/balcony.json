@@ -1,0 +1,226 @@
+{
+  "caseId": "balcony",
+  "questions": [
+    {
+      "question": "Did the neighbours put an AC on the shared wall?",
+      "state": "useful",
+      "factId": "ac"
+    },
+    {
+      "question": "is any machine blowing on the plants",
+      "state": "useful",
+      "factId": "ac"
+    },
+    {
+      "question": "What's new near the left wall?",
+      "state": "useful",
+      "factId": "ac"
+    },
+    {
+      "question": "Is there an outdoor unit near that side?",
+      "state": "useful",
+      "factId": "ac"
+    },
+    {
+      "question": "padosi ne koi AC lagaya hai kya?",
+      "state": "useful",
+      "factId": "ac"
+    },
+    {
+      "question": "Is it only the plants near one wall?",
+      "state": "useful",
+      "factId": "where"
+    },
+    {
+      "question": "Which pots are dying?",
+      "state": "useful",
+      "factId": "where"
+    },
+    {
+      "question": "Are the plants on the right side fine?",
+      "state": "useful",
+      "factId": "where"
+    },
+    {
+      "question": "Does that corner feel hotter than the rest?",
+      "state": "useful",
+      "factId": "air"
+    },
+    {
+      "question": "Is the air dry on the left?",
+      "state": "useful",
+      "factId": "air"
+    },
+    {
+      "question": "Is there a hot breeze on that side in the evening?",
+      "state": "useful",
+      "factId": "air"
+    },
+    {
+      "question": "When did they start wilting?",
+      "state": "useful",
+      "factId": "when"
+    },
+    {
+      "question": "How many weeks has this been going on?",
+      "state": "useful",
+      "factId": "when"
+    },
+    {
+      "question": "Is the tulsi the only one affected?",
+      "state": "useful",
+      "factId": "where"
+    },
+    {
+      "question": "Are we overwatering?",
+      "state": "noLead",
+      "factId": "water"
+    },
+    {
+      "question": "Is the soil dry?",
+      "state": "noLead",
+      "factId": "water"
+    },
+    {
+      "question": "Does every pot get the same water?",
+      "state": "noLead",
+      "factId": "water"
+    },
+    {
+      "question": "Does the left side get more sun?",
+      "state": "noLead",
+      "factId": "sun"
+    },
+    {
+      "question": "Is one side shaded?",
+      "state": "noLead",
+      "factId": "sun"
+    },
+    {
+      "question": "Are there insects on the leaves?",
+      "state": "noLead",
+      "factId": "pests"
+    },
+    {
+      "question": "Did the gardener find any fungus?",
+      "state": "noLead",
+      "factId": "pests"
+    },
+    {
+      "question": "Is the sunlight too harsh on the plants?",
+      "state": "noLead",
+      "factId": "sun"
+    },
+    {
+      "question": "Are bugs eating the plants?",
+      "state": "noLead",
+      "factId": "pests"
+    },
+    {
+      "question": "Why?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What happened?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Explain",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Tell me everything",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's going on?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Why are the plants dying?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Maybe it's overwatering",
+      "state": "guess"
+    },
+    {
+      "question": "I think it's pests",
+      "state": "guess"
+    },
+    {
+      "question": "It's because of too much sun",
+      "state": "guess"
+    },
+    {
+      "question": "Is it because the soil is bad?",
+      "state": "guess"
+    },
+    {
+      "question": "Probably the pots are too small",
+      "state": "guess"
+    },
+    {
+      "question": "My guess is the plants are just old",
+      "state": "guess"
+    },
+    {
+      "question": "What fertiliser brand do we use?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "How old is the building?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "How much did the plants cost?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What floor is the flat on?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Who planted the tulsi?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Is the watering the same for all pots?",
+      "state": "repeat",
+      "factId": "water",
+      "revealedFactIds": [
+        "water"
+      ]
+    },
+    {
+      "question": "Which side is wilting?",
+      "state": "repeat",
+      "factId": "where",
+      "revealedFactIds": [
+        "where"
+      ]
+    },
+    {
+      "question": "When did it start?",
+      "state": "repeat",
+      "factId": "when",
+      "revealedFactIds": [
+        "when"
+      ]
+    },
+    {
+      "question": "Do both sides get the same sun?",
+      "state": "repeat",
+      "factId": "sun",
+      "revealedFactIds": [
+        "sun",
+        "water"
+      ]
+    },
+    {
+      "question": "How often do we water the plants?",
+      "state": "noLead",
+      "factId": "water"
+    }
+  ]
+}

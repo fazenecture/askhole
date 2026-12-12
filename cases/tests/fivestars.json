@@ -1,0 +1,231 @@
+{
+  "caseId": "fivestars",
+  "questions": [
+    {
+      "question": "What delivery date does a shopper see on the page?",
+      "state": "useful",
+      "factId": "delivery"
+    },
+    {
+      "question": "how many days till it arrives if i order now",
+      "state": "useful",
+      "factId": "delivery"
+    },
+    {
+      "question": "Do rival cookers deliver faster than ours?",
+      "state": "useful",
+      "factId": "delivery"
+    },
+    {
+      "question": "Is shipping slow for this product?",
+      "state": "useful",
+      "factId": "delivery"
+    },
+    {
+      "question": "delivery kitne din mein ho rahi hai is cooker ki?",
+      "state": "useful",
+      "factId": "delivery"
+    },
+    {
+      "question": "Was the cooker moved to another warehouse?",
+      "state": "useful",
+      "factId": "stock"
+    },
+    {
+      "question": "Where is the inventory stored now?",
+      "state": "useful",
+      "factId": "stock"
+    },
+    {
+      "question": "Which fulfilment centre sends out this cooker?",
+      "state": "useful",
+      "factId": "stock"
+    },
+    {
+      "question": "When did conversion fall?",
+      "state": "useful",
+      "factId": "when"
+    },
+    {
+      "question": "Was it always this bad or did it drop suddenly?",
+      "state": "useful",
+      "factId": "when"
+    },
+    {
+      "question": "At which step do shoppers drop off?",
+      "state": "useful",
+      "factId": "funnel"
+    },
+    {
+      "question": "Do people still add it to the cart?",
+      "state": "useful",
+      "factId": "funnel"
+    },
+    {
+      "question": "Is the drop on the product page or at payment?",
+      "state": "useful",
+      "factId": "funnel"
+    },
+    {
+      "question": "What are people asking in customer chat?",
+      "state": "useful",
+      "factId": "support"
+    },
+    {
+      "question": "Have shoppers complained to support about anything?",
+      "state": "useful",
+      "factId": "support"
+    },
+    {
+      "question": "any customer queries about this cooker lately",
+      "state": "useful",
+      "factId": "support"
+    },
+    {
+      "question": "How many people visit the page?",
+      "state": "noLead",
+      "factId": "traffic"
+    },
+    {
+      "question": "Is the listing getting fewer views?",
+      "state": "noLead",
+      "factId": "traffic"
+    },
+    {
+      "question": "Are there bad reviews lately?",
+      "state": "noLead",
+      "factId": "reviews"
+    },
+    {
+      "question": "Is the star rating dropping?",
+      "state": "noLead",
+      "factId": "reviews"
+    },
+    {
+      "question": "Is our price higher than others?",
+      "state": "noLead",
+      "factId": "price"
+    },
+    {
+      "question": "Did we change the price recently?",
+      "state": "noLead",
+      "factId": "price"
+    },
+    {
+      "question": "Did the photos change?",
+      "state": "noLead",
+      "factId": "photos"
+    },
+    {
+      "question": "Was the product title or description edited?",
+      "state": "noLead",
+      "factId": "photos"
+    },
+    {
+      "question": "Are people finding the product in search?",
+      "state": "noLead",
+      "factId": "traffic"
+    },
+    {
+      "question": "Why?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What happened?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Tell me everything",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's going on?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Explain this",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Why is nobody buying it?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Maybe the price is too high",
+      "state": "guess"
+    },
+    {
+      "question": "I think people don't trust the brand",
+      "state": "guess"
+    },
+    {
+      "question": "It's because the photos are bad",
+      "state": "guess"
+    },
+    {
+      "question": "Is it because of a competitor sale?",
+      "state": "guess"
+    },
+    {
+      "question": "Probably the reviews are fake",
+      "state": "guess"
+    },
+    {
+      "question": "My guess is the listing looks cheap",
+      "state": "guess"
+    },
+    {
+      "question": "How many employees work in the warehouse team?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What colour is the cooker?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Who designed the cooker?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What is the weather in Mumbai?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "How much profit do we make per cooker?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Did the stock move warehouses?",
+      "state": "repeat",
+      "factId": "stock",
+      "revealedFactIds": [
+        "stock"
+      ]
+    },
+    {
+      "question": "Is the rating still 4.8?",
+      "state": "repeat",
+      "factId": "reviews",
+      "revealedFactIds": [
+        "reviews"
+      ]
+    },
+    {
+      "question": "When did the drop begin?",
+      "state": "repeat",
+      "factId": "when",
+      "revealedFactIds": [
+        "when"
+      ]
+    },
+    {
+      "question": "How long is the delivery promise again?",
+      "state": "repeat",
+      "factId": "delivery",
+      "revealedFactIds": [
+        "delivery",
+        "stock"
+      ]
+    }
+  ]
+}

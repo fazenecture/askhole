@@ -1,0 +1,224 @@
+{
+  "id": "quietthursday",
+  "title": "The quiet Thursday",
+  "category": "trading",
+  "difficulty": "hard",
+  "par": 6,
+  "observation": "Options volume on the Metro 50 index has fallen 40% on Thursdays, starting three weeks ago. Thursday used to be the busiest day of the week.",
+  "roleLine": "You're an analyst at a broker. You can ask the data team, the client desk, and read exchange circulars.",
+  "shortLabel": "Metro 50 Thursdays down 40%",
+  "hiddenCause": "The exchange moved Metro 50's weekly expiry from Thursday to Tuesday, effective three weeks ago. Expiry day trading simply moved to Tuesday. Weekly volume barely changed.",
+  "rubric": {
+    "solve": [
+      [
+        "expiry",
+        "expire",
+        "expires",
+        "expiring"
+      ],
+      [
+        "tuesday",
+        "moved",
+        "shifted",
+        "changed",
+        "day"
+      ]
+    ],
+    "partial": [
+      [
+        "tuesday"
+      ]
+    ],
+    "partialMessage": "Close. You found where the volume went. What made it move?"
+  },
+  "hints": [
+    "Check whether the whole week is down, or only Thursday.",
+    "Look at the other weekdays, and at the contract rules.",
+    "Ask which day Metro 50's weekly options expire now."
+  ],
+  "idealPath": [
+    "Is the drop only on Thursdays, or is the whole week down?",
+    "Has total weekly volume fallen?",
+    "Is it only this index, and only options?",
+    "Did anything change in this index's contract rules three weeks ago?",
+    "Which day is expiry now?",
+    "How much of the week's volume usually trades on expiry day?"
+  ],
+  "published": true,
+  "facts": [
+    {
+      "id": "expiry",
+      "description": "Which weekday the Metro 50 weekly options expire on now, and whether the exchange changed the expiry day or contract rules",
+      "answer": "A circular five weeks ago moved Metro 50's weekly expiry from Thursday to Tuesday, effective three weeks ago.",
+      "shortFact": "Weekly expiry moved to Tuesday",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "expiry",
+        "rules",
+        "contract",
+        "circular"
+      ],
+      "phrasings": [
+        "Which day is weekly expiry now?",
+        "Did the expiry day change?",
+        "Is Thursday still the expiry day for Metro 50?",
+        "Did any circular change the contract rules?"
+      ]
+    },
+    {
+      "id": "week",
+      "description": "Total options volume across the whole week, not only on Thursdays",
+      "answer": "Total weekly options volume is down only 4%.",
+      "shortFact": "Whole week down only 4%",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "interest",
+        "whole market",
+        "demand",
+        "less trading"
+      ],
+      "phrasings": [
+        "Is the whole week down or only Thursday?",
+        "Has total weekly volume fallen?",
+        "How is volume across the full week?"
+      ]
+    },
+    {
+      "id": "days",
+      "description": "Options volume on the other weekdays: Monday, Tuesday, Wednesday and Friday",
+      "answer": "Tuesday volume is up 45%. Monday, Wednesday and Friday are normal.",
+      "shortFact": "Tuesday volume up 45%",
+      "isLead": true,
+      "isKey": false,
+      "tests": [],
+      "phrasings": [
+        "What happened to volume on other days?",
+        "Is any other day busier now?",
+        "How is Tuesday volume?"
+      ]
+    },
+    {
+      "id": "when",
+      "description": "When the Thursday drop started and whether it repeats every week",
+      "answer": "It started three weeks ago. Every Thursday since is down 35 to 45%.",
+      "shortFact": "Started three weeks ago",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "one off",
+        "once"
+      ],
+      "phrasings": [
+        "When did the drop start?",
+        "Is it every Thursday?",
+        "How long has this been happening?"
+      ]
+    },
+    {
+      "id": "product",
+      "description": "Whether futures volume also fell on Thursdays, or only options volume",
+      "answer": "Futures volume on Thursdays is normal. Only options fell.",
+      "shortFact": "Only options fell, futures normal",
+      "isLead": true,
+      "isKey": false,
+      "tests": [],
+      "phrasings": [
+        "Did futures volume fall too?",
+        "Is it only options?",
+        "How are Metro 50 futures doing on Thursdays?"
+      ]
+    },
+    {
+      "id": "otherIndices",
+      "description": "Thursday options volume on other indices",
+      "answer": "Thursday options volume on other indices is normal.",
+      "shortFact": "Other indices normal on Thursday",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "market wide",
+        "whole market",
+        "all indices"
+      ],
+      "phrasings": [
+        "Are other indices quiet on Thursdays too?",
+        "Is it only Metro 50?",
+        "How do other indices look on Thursday?"
+      ]
+    },
+    {
+      "id": "expiryShare",
+      "description": "How much of the week's options volume used to trade on expiry day",
+      "answer": "Before the change, 55% of weekly options volume traded on expiry day.",
+      "shortFact": "55% of volume traded on expiry day",
+      "isLead": true,
+      "isKey": false,
+      "tests": [],
+      "phrasings": [
+        "How much volume usually trades on expiry day?",
+        "What share of the week trades on expiry?",
+        "Is expiry day the busiest?"
+      ]
+    },
+    {
+      "id": "traders",
+      "description": "How many active option traders there are, and whether traders are leaving",
+      "answer": "The number of active option traders is unchanged.",
+      "shortFact": "Active traders unchanged",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "traders",
+        "leaving",
+        "quit",
+        "fewer",
+        "lost money"
+      ],
+      "phrasings": [
+        "Are traders leaving?",
+        "How many active traders are there now?",
+        "Did fewer people trade?"
+      ]
+    },
+    {
+      "id": "volatility",
+      "description": "Market volatility and the volatility index",
+      "answer": "The volatility index is at a six month low, but that applies to every index.",
+      "shortFact": "Volatility low for all indices",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "volatility",
+        "vix",
+        "calm",
+        "quiet market"
+      ],
+      "phrasings": [
+        "Is volatility low?",
+        "What is the VIX doing?",
+        "Is the market calm?"
+      ]
+    },
+    {
+      "id": "outage",
+      "description": "Any broker or exchange outage or technical problem",
+      "answer": "One broker had a 20 minute outage two weeks ago. No other outages.",
+      "shortFact": "One short outage, two weeks ago",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "outage",
+        "down",
+        "glitch",
+        "technical"
+      ],
+      "phrasings": [
+        "Was there any outage?",
+        "Did a broker go down?",
+        "Any technical problems on Thursdays?"
+      ]
+    }
+  ]
+}

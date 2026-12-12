@@ -1,0 +1,226 @@
+{
+  "caseId": "chaistall",
+  "questions": [
+    {
+      "question": "Is gate 2 closed?",
+      "state": "useful",
+      "factId": "gate"
+    },
+    {
+      "question": "Which exit do office people use in the morning?",
+      "state": "useful",
+      "factId": "gate"
+    },
+    {
+      "question": "Is there any construction at the station?",
+      "state": "useful",
+      "factId": "gate"
+    },
+    {
+      "question": "did the metro change anything recently",
+      "state": "useful",
+      "factId": "gate"
+    },
+    {
+      "question": "metro ka gate band hai kya subah?",
+      "state": "useful",
+      "factId": "gate"
+    },
+    {
+      "question": "How many people pass the stall at 9 AM?",
+      "state": "useful",
+      "factId": "footfall"
+    },
+    {
+      "question": "Is the morning crowd walking by like before?",
+      "state": "useful",
+      "factId": "footfall"
+    },
+    {
+      "question": "Is the footpath outside quieter now?",
+      "state": "useful",
+      "factId": "footfall"
+    },
+    {
+      "question": "Which customers are missing?",
+      "state": "useful",
+      "factId": "who"
+    },
+    {
+      "question": "Are the office goers still coming?",
+      "state": "useful",
+      "factId": "who"
+    },
+    {
+      "question": "Are evenings affected too?",
+      "state": "useful",
+      "factId": "time"
+    },
+    {
+      "question": "Is it only the morning rush that dropped?",
+      "state": "useful",
+      "factId": "time"
+    },
+    {
+      "question": "When did the mornings get quiet?",
+      "state": "useful",
+      "factId": "when"
+    },
+    {
+      "question": "Since which date did customers fall?",
+      "state": "useful",
+      "factId": "when"
+    },
+    {
+      "question": "Do the nearby shopkeepers still buy chai?",
+      "state": "useful",
+      "factId": "who"
+    },
+    {
+      "question": "Did the milk supplier change?",
+      "state": "noLead",
+      "factId": "milk"
+    },
+    {
+      "question": "Does the chai taste different now?",
+      "state": "noLead",
+      "factId": "milk"
+    },
+    {
+      "question": "Did we raise prices?",
+      "state": "noLead",
+      "factId": "price"
+    },
+    {
+      "question": "Is our chai costlier than before?",
+      "state": "noLead",
+      "factId": "price"
+    },
+    {
+      "question": "Is there a new chai shop nearby?",
+      "state": "noLead",
+      "factId": "competition"
+    },
+    {
+      "question": "Did a coffee café open on this road?",
+      "state": "noLead",
+      "factId": "competition"
+    },
+    {
+      "question": "Any complaints about the chai quality?",
+      "state": "noLead",
+      "factId": "milk"
+    },
+    {
+      "question": "Are other stalls taking our customers?",
+      "state": "noLead",
+      "factId": "competition"
+    },
+    {
+      "question": "Why?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What happened?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Tell me everything",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Explain",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's going on?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Why did customers stop coming?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Maybe people stopped drinking chai",
+      "state": "guess"
+    },
+    {
+      "question": "I think the new milk tastes bad",
+      "state": "guess"
+    },
+    {
+      "question": "It's because of the heat",
+      "state": "guess"
+    },
+    {
+      "question": "Is it because of a new café?",
+      "state": "guess"
+    },
+    {
+      "question": "Probably people work from home now",
+      "state": "guess"
+    },
+    {
+      "question": "My guess is the stall looks dirty",
+      "state": "guess"
+    },
+    {
+      "question": "How much rent does the stall pay?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What is the owner's name?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "How many cups are sold in a year?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What brand of tea leaves do we use?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "How old is the stall?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Did the milk change?",
+      "state": "repeat",
+      "factId": "milk",
+      "revealedFactIds": [
+        "milk"
+      ]
+    },
+    {
+      "question": "Which customers stopped?",
+      "state": "repeat",
+      "factId": "who",
+      "revealedFactIds": [
+        "who"
+      ]
+    },
+    {
+      "question": "When did it start?",
+      "state": "repeat",
+      "factId": "when",
+      "revealedFactIds": [
+        "when"
+      ]
+    },
+    {
+      "question": "Are fewer people walking past?",
+      "state": "repeat",
+      "factId": "footfall",
+      "revealedFactIds": [
+        "footfall",
+        "who"
+      ]
+    },
+    {
+      "question": "Did the price of a cup go up?",
+      "state": "noLead",
+      "factId": "price"
+    }
+  ]
+}

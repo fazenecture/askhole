@@ -1,0 +1,226 @@
+{
+  "caseId": "raincoffee",
+  "questions": [
+    {
+      "question": "Are hot drinks on the delivery app?",
+      "state": "useful",
+      "factId": "menu"
+    },
+    {
+      "question": "What's on our Swiggy menu?",
+      "state": "useful",
+      "factId": "menu"
+    },
+    {
+      "question": "Which drink is featured on delivery?",
+      "state": "useful",
+      "factId": "menu"
+    },
+    {
+      "question": "Can people order hot coffee through Zomato?",
+      "state": "useful",
+      "factId": "menu"
+    },
+    {
+      "question": "delivery menu mein chai coffee hai kya?",
+      "state": "useful",
+      "factId": "menu"
+    },
+    {
+      "question": "Is the extra cold coffee going out by delivery?",
+      "state": "useful",
+      "factId": "where"
+    },
+    {
+      "question": "who is buying more cold coffee in the rain",
+      "state": "useful",
+      "factId": "where"
+    },
+    {
+      "question": "Are the rainy day cold coffees sold in the café or online?",
+      "state": "useful",
+      "factId": "where"
+    },
+    {
+      "question": "Do delivery orders go up when it rains?",
+      "state": "useful",
+      "factId": "channel"
+    },
+    {
+      "question": "How do walk ins change in rain?",
+      "state": "useful",
+      "factId": "channel"
+    },
+    {
+      "question": "Is the café emptier on rainy days?",
+      "state": "useful",
+      "factId": "channel"
+    },
+    {
+      "question": "What do people in the café order on rainy days?",
+      "state": "useful",
+      "factId": "walkins"
+    },
+    {
+      "question": "Do walk in customers want hot drinks when it rains?",
+      "state": "useful",
+      "factId": "walkins"
+    },
+    {
+      "question": "Why did we stop delivering hot drinks?",
+      "state": "useful",
+      "factId": "whyNoHot"
+    },
+    {
+      "question": "When did hot drinks come off delivery?",
+      "state": "useful",
+      "factId": "whyNoHot"
+    },
+    {
+      "question": "What's the temperature on rainy days?",
+      "state": "noLead",
+      "factId": "weather"
+    },
+    {
+      "question": "Is it warm when it rains here?",
+      "state": "noLead",
+      "factId": "weather"
+    },
+    {
+      "question": "Did we change the recipe?",
+      "state": "noLead",
+      "factId": "recipe"
+    },
+    {
+      "question": "Is cold coffee on discount?",
+      "state": "noLead",
+      "factId": "recipe"
+    },
+    {
+      "question": "What do staff think about it?",
+      "state": "noLead",
+      "factId": "staff"
+    },
+    {
+      "question": "Have the baristas noticed anything?",
+      "state": "noLead",
+      "factId": "staff"
+    },
+    {
+      "question": "Is there any offer on cold coffee right now?",
+      "state": "noLead",
+      "factId": "recipe"
+    },
+    {
+      "question": "Is it humid on rainy days?",
+      "state": "noLead",
+      "factId": "weather"
+    },
+    {
+      "question": "Why?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What happened?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Explain this",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Tell me everything",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's going on?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Why does it sell more?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Maybe people like cold coffee when it's humid",
+      "state": "guess"
+    },
+    {
+      "question": "I think it's a new trend",
+      "state": "guess"
+    },
+    {
+      "question": "It's because of the discount",
+      "state": "guess"
+    },
+    {
+      "question": "Is it because cold coffee tastes better in rain?",
+      "state": "guess"
+    },
+    {
+      "question": "Probably kids order it after school",
+      "state": "guess"
+    },
+    {
+      "question": "My guess is the rain makes people thirsty",
+      "state": "guess"
+    },
+    {
+      "question": "How many tables does the café have?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What is the café's rent?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Who supplies our coffee beans?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What is the best selling cake?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "How many staff work on weekends?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Do delivery orders rise in rain?",
+      "state": "repeat",
+      "factId": "channel",
+      "revealedFactIds": [
+        "channel"
+      ]
+    },
+    {
+      "question": "Did the recipe change?",
+      "state": "repeat",
+      "factId": "recipe",
+      "revealedFactIds": [
+        "recipe"
+      ]
+    },
+    {
+      "question": "What's on the delivery menu?",
+      "state": "repeat",
+      "factId": "menu",
+      "revealedFactIds": [
+        "menu"
+      ]
+    },
+    {
+      "question": "What do walk ins buy in the rain?",
+      "state": "repeat",
+      "factId": "walkins",
+      "revealedFactIds": [
+        "walkins",
+        "channel"
+      ]
+    },
+    {
+      "question": "Why do the staff think cold coffee sells?",
+      "state": "noLead",
+      "factId": "staff"
+    }
+  ]
+}
