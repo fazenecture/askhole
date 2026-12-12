@@ -104,7 +104,7 @@
     },
     {
       "id": "when",
-      "description": "When attendance at the 6 AM class started falling",
+      "description": "When attendance at the 6 AM class started falling, and how full the class was before that, such as in December",
       "answer": "From the first week of January. December was normal.",
       "shortFact": "Started first week of January",
       "isLead": true,
