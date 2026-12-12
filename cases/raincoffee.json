@@ -73,7 +73,7 @@
     },
     {
       "id": "where",
-      "description": "Whether the extra cold coffee on rainy days is sold by delivery or to walk in customers",
+      "description": "Who buys the extra cold coffee on rainy days: whether those cold coffee sales come through delivery apps or from walk in customers",
       "answer": "75% of the cold coffee sold on rainy days goes out by delivery.",
       "shortFact": "75% of rainy day cold coffee is delivery",
       "isLead": true,
@@ -101,7 +101,7 @@
     },
     {
       "id": "walkins",
-      "description": "What walk in customers order on rainy days, hot or cold drinks",
+      "description": "What walk in customers inside the café order on rainy days, hot drinks or cold drinks",
       "answer": "On rainy days, 60% of walk in drink orders are hot, and walk in cold coffee actually falls.",
       "shortFact": "Walk ins order hot drinks in rain",
       "isLead": true,

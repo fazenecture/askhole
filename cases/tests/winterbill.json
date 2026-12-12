@@ -219,8 +219,7 @@
     },
     {
       "question": "Is the room heater the problem?",
-      "state": "noLead",
-      "factId": "heater"
+      "state": "guess"
     }
   ]
 }

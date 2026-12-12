@@ -87,7 +87,7 @@
     },
     {
       "id": "who",
-      "description": "Which members stopped coming to the 6 AM class",
+      "description": "Which members stopped coming to the 6 AM class, for example whether the drivers or the walkers and two wheeler riders dropped out",
       "answer": "Members who drive stopped coming. Those who walk or ride two wheelers still come.",
       "shortFact": "Drivers stopped, walkers still come",
       "isLead": true,

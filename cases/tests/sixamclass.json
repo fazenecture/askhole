@@ -88,8 +88,7 @@
     },
     {
       "question": "Is the cold keeping people away?",
-      "state": "noLead",
-      "factId": "weather"
+      "state": "guess"
     },
     {
       "question": "Are mornings foggy this month?",

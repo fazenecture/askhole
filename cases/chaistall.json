@@ -88,14 +88,14 @@
     },
     {
       "id": "who",
-      "description": "Which customers stopped coming to the stall",
+      "description": "Which kinds of customers stopped coming and which still come, such as office commuters versus nearby shopkeepers and other regulars",
       "answer": "Office commuters are missing. Local shopkeepers still come.",
       "shortFact": "Commuters missing, shopkeepers still come",
       "isLead": true,
       "isKey": false,
       "tests": [],
       "phrasings": [
-        "Which customers stopped coming?",
+        "Which kind of customer is missing now?",
         "Are the regulars from nearby shops still coming?",
         "Is it the office crowd that's missing?"
       ]
