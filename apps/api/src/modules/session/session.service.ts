@@ -106,7 +106,7 @@ export class SessionService extends SessionHelper {
     return { hintNo, hint: session.hints[hintNo - 1], hintsLeft: session.hints.length - hintNo };
   }
 
-  /** Queues the answer for review. Allowed after the case is over too. It does not change the score. */
+  /** Queues the answer for review. Allowed after the case is over too. It never changes the score or uncounts the question. */
   protected async flagAnswerService({ sessionId, seq }: IQuestionReqObj): Promise<void> {
     const question = await this.fetchQuestionDbBySeq({ sessionId, seq });
     if (!question) throw new SessionNotFoundError('Question not found');
@@ -116,16 +116,21 @@ export class SessionService extends SessionHelper {
   protected async concludeService({ sessionId, conclusion }: IConcludeReqObj): Promise<IConclusionResult> {
     const session = await this.fetchActiveSession({ sessionId });
     const grade = await this.gradeConclusion({ session, conclusion });
+    const answers = { wrongAnswers: session.wrong_answers, closeAnswers: session.close_answers };
 
     if (grade.result === GradeTypes.Solved) {
       const score = await this.solveSession({ session });
-      return { ...grade, wrongAnswers: session.wrong_answers, score };
+      return { ...grade, ...answers, score };
     }
-    if (grade.result === GradeTypes.Close) return { ...grade, wrongAnswers: session.wrong_answers, score: null };
+    if (grade.result === GradeTypes.Close) {
+      const closeAnswers = await this.updateCloseAnswersDb({ sessionId });
+      if (closeAnswers === null) throw new SessionConflictError(CASE_OVER);
+      return { ...grade, ...answers, closeAnswers, score: null };
+    }
 
     const wrongAnswers = await this.updateWrongAnswersDb({ sessionId });
     if (wrongAnswers === null) throw new SessionConflictError(CASE_OVER);
-    return { ...grade, wrongAnswers, score: null };
+    return { ...grade, ...answers, wrongAnswers, score: null };
   }
 
   protected async giveUpService({ sessionId }: ISessionReqObj): Promise<IEndedSession> {

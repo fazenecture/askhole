@@ -28,6 +28,7 @@ export interface ISessionRow {
   status: SessionStatusTypes;
   hints_used: number;
   wrong_answers: number;
+  close_answers: number;
   score: number | null;
   title: string;
   par: number;
@@ -42,6 +43,7 @@ export interface ISessionLockRow {
   status: SessionStatusTypes;
   hints_used: number;
   wrong_answers: number;
+  close_answers: number;
 }
 
 export interface ISessionQuestionRow {
@@ -184,6 +186,7 @@ export interface IGrade {
 
 export interface IConclusionResult extends IGrade {
   wrongAnswers: number;
+  closeAnswers: number;
   /** Only once solved. */
   score: number | null;
 }
@@ -197,6 +200,7 @@ export interface IScoreReqObj {
   questions: number;
   par: number;
   wrongAnswers: number;
+  closeAnswers: number;
   guesses: number;
   hintsUsed: number;
   hunchesChecked: number;
@@ -264,6 +268,7 @@ export interface ISessionStats {
   hintsUsed: number;
   hintsTotal: number;
   wrongAnswers: number;
+  closeAnswers: number;
   score: number;
 }
 

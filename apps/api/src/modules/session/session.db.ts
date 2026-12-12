@@ -58,7 +58,7 @@ export class SessionDb extends Db {
 
   protected async fetchSessionDbById({ sessionId }: ISessionReqObj): Promise<ISessionRow | null> {
     const sql = this.format({
-      sql: `SELECT s.id, s.user_id, s.case_id, s.status, s.hints_used, s.wrong_answers, s.score,
+      sql: `SELECT s.id, s.user_id, s.case_id, s.status, s.hints_used, s.wrong_answers, s.close_answers, s.score,
               c.title, c.par, c.observation, c.hidden_cause, c.rubric, c.hints, c.ideal_path
             FROM case_sessions s JOIN cases c ON c.id = s.case_id WHERE s.id = %L`,
       values: [sessionId],
@@ -70,7 +70,7 @@ export class SessionDb extends Db {
   /** Only useful inside a transaction: makes other writers to this session wait for it to finish. */
   protected async lockSessionDbById({ sessionId }: ISessionReqObj): Promise<ISessionLockRow | null> {
     const sql = this.format({
-      sql: 'SELECT status, hints_used, wrong_answers FROM case_sessions WHERE id = %L FOR UPDATE',
+      sql: 'SELECT status, hints_used, wrong_answers, close_answers FROM case_sessions WHERE id = %L FOR UPDATE',
       values: [sessionId],
     });
     const rows = await this.query<ISessionLockRow>({ sql });
@@ -165,6 +165,17 @@ export class SessionDb extends Db {
     });
     const rows = await this.query<{ wrong_answers: number }>({ sql });
     return rows[0]?.wrong_answers ?? null;
+  }
+
+  /** Returns the new number of close answers, or null when the case is over. */
+  protected async updateCloseAnswersDb({ sessionId }: ISessionReqObj): Promise<number | null> {
+    const sql = this.format({
+      sql: `UPDATE case_sessions SET close_answers = close_answers + 1
+            WHERE id = %L AND status = %L RETURNING close_answers`,
+      values: [sessionId, SessionStatusTypes.Active],
+    });
+    const rows = await this.query<{ close_answers: number }>({ sql });
+    return rows[0]?.close_answers ?? null;
   }
 
   /** Returns false when the case was already over. */

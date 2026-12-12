@@ -6,11 +6,13 @@ import {
   GradeTypes,
   SessionStatusTypes,
   type IEndSessionReqObj,
+  type IFlagReqObj,
   type IHunchRow,
+  type IQuestionReqObj,
   type ISessionQuestionRow,
   type ISessionRow,
 } from '../../types/session.types.js';
-import { SessionConflictError, SessionService } from './session.service.js';
+import { SessionConflictError, SessionNotFoundError, SessionService } from './session.service.js';
 
 const SESSION_ID = 's';
 
@@ -18,12 +20,13 @@ const SESSION_ID = 's';
 class FakeSessionService extends SessionService {
   row: ISessionRow = {
     id: SESSION_ID, user_id: 'u', case_id: 'bus', status: SessionStatusTypes.Active, hints_used: 0, wrong_answers: 0,
-    score: null, title: 'Bus', par: 2, observation: 'The bus is late.', hidden_cause: 'A market on the road.',
+    close_answers: 0, score: null, title: 'Bus', par: 2, observation: 'The bus is late.', hidden_cause: 'A market on the road.',
     rubric: { solve: [['market'], ['road']], partial: [['road']], partialMessage: 'Close. Why Mondays?' },
     hints: ['a', 'b', 'c'], ideal_path: [],
   };
   questions: ISessionQuestionRow[] = [];
   hunches: IHunchRow[] = [];
+  flagged: string[] = [];
   modelCalls: ILlmChooseReqObj[] = [];
   modelSays: GradeTypes | Error = GradeTypes.Wrong;
 
@@ -39,6 +42,7 @@ class FakeSessionService extends SessionService {
   };
 
   conclude = (conclusion: string) => this.concludeService({ sessionId: SESSION_ID, conclusion });
+  flag = (seq: number) => this.flagAnswerService({ sessionId: SESSION_ID, seq });
   giveUp = () => this.giveUpService({ sessionId: SESSION_ID });
   debrief = () => this.fetchDebriefService({ sessionId: SESSION_ID });
 
@@ -49,13 +53,26 @@ class FakeSessionService extends SessionService {
     return { ...this.row };
   }
   protected async lockSessionDbById() {
-    return { status: this.row.status, hints_used: this.row.hints_used, wrong_answers: this.row.wrong_answers };
+    const { status, hints_used, wrong_answers, close_answers } = this.row;
+    return { status, hints_used, wrong_answers, close_answers };
   }
   protected async fetchQuestionsDbBySessionId() {
     return this.questions;
   }
   protected async fetchHunchesDbBySessionId() {
     return this.hunches;
+  }
+  protected async fetchOthersDbByCaseId() {
+    return { solves: 0, median_questions: null };
+  }
+  protected async fetchQuestionDbBySeq({ seq }: IQuestionReqObj) {
+    return this.questions.find((q) => q.seq === seq) ?? null;
+  }
+  protected async insertFlagDb({ questionId }: IFlagReqObj) {
+    this.flagged.push(questionId);
+  }
+  protected async updateCloseAnswersDb() {
+    return ++this.row.close_answers;
   }
   protected async updateWrongAnswersDb() {
     return ++this.row.wrong_answers;
@@ -90,12 +107,19 @@ describe('conclude', () => {
     expect(service.modelCalls).toHaveLength(0);
   });
 
-  it('close costs nothing and keeps the case open', async () => {
+  it('close keeps the case open and costs 5', async () => {
     expect(await service.conclude('The road changed')).toEqual({
-      result: GradeTypes.Close, message: 'Close. Why Mondays?', wrongAnswers: 0, score: null,
+      result: GradeTypes.Close, message: 'Close. Why Mondays?', wrongAnswers: 0, closeAnswers: 1, score: null,
     });
     expect(service.row.status).toBe(SessionStatusTypes.Active);
     expect(service.modelCalls).toHaveLength(0);
+    expect(await service.conclude('A market on the road')).toMatchObject({ closeAnswers: 1, score: 95 });
+  });
+
+  it('charges 5 when the model says close too', async () => {
+    service.modelSays = GradeTypes.Close;
+    expect(await service.conclude('Something blocks the lane')).toMatchObject({ closeAnswers: 1, wrongAnswers: 0 });
+    expect(await service.conclude('A market on the road')).toMatchObject({ score: 95 });
   });
 
   it('asks the model when keywords do not match, and charges 15 for wrong', async () => {
@@ -112,7 +136,22 @@ describe('conclude', () => {
   it('charges nothing when the model is down', async () => {
     service.modelSays = new LlmUnavailableError('down');
     await expect(service.conclude('The driver is slow')).rejects.toThrow(LlmUnavailableError);
-    expect(service.row).toMatchObject({ status: SessionStatusTypes.Active, wrong_answers: 0 });
+    expect(service.row).toMatchObject({ status: SessionStatusTypes.Active, wrong_answers: 0, close_answers: 0 });
+  });
+});
+
+describe('flags', () => {
+  it('queue the answer but never change the score or uncount a question', async () => {
+    service.questions = [1, 2, 3].map((no) => ({ ...ask(no, AnswerStateTypes.NoLead), seq: no }));
+    for (const seq of [1, 2, 3]) await service.flag(seq);
+    expect(service.flagged).toEqual(['1', '2', '3']);
+    // Three questions on a par of 2, flagged or not.
+    expect(await service.conclude('A market on the road')).toMatchObject({ score: 94 });
+    expect((await service.debrief()).stats.questions).toBe(3);
+  });
+
+  it('refuse a question that does not exist', async () => {
+    await expect(service.flag(9)).rejects.toThrow(SessionNotFoundError);
   });
 });
 

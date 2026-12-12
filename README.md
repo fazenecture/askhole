@@ -21,6 +21,7 @@ Requires Node 22.12 or newer (`nvm use` reads `.nvmrc`).
    ```
    npm install
    psql "$DATABASE_URL" -f db/migrations/001_init.sql
+   psql "$DATABASE_URL" -f db/migrations/002_close_answers.sql
    npm run load:cases
    ```
 
@@ -44,9 +45,9 @@ To try one question locally: `POST /cases/:caseId/classify` with `{ "question": 
 | --- | --- | --- |
 | `POST /cases/:caseId/sessions` | `userId?`, `coachingOn?` | Starts a case. Creates an anonymous player unless you send a `userId` from an earlier start |
 | `POST /sessions/:sessionId/questions` | `question`, `parentNo?` | Asks a question. `parentNo` is the counted question it branches from |
-| `POST /sessions/:sessionId/questions/:seq/flag` | none | Flags an answer as not fair, for review |
+| `POST /sessions/:sessionId/questions/:seq/flag` | none | Flags an answer as not fair, for review. Never changes the score |
 | `POST /sessions/:sessionId/hints` | none | Takes the next hint |
-| `POST /sessions/:sessionId/conclusions` | `conclusion` | Grades an answer: `solved`, `close` or `wrong` |
+| `POST /sessions/:sessionId/conclusions` | `conclusion` | Grades an answer: `solved`, `close` (costs 5 points) or `wrong` (costs 15) |
 | `POST /sessions/:sessionId/give-up` | none | Ends the case with a score of 0 |
 | `GET /sessions/:sessionId/debrief` | none | Cause, stats, path and feedback. Only once the case is over |
 

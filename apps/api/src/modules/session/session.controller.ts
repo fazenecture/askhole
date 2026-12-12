@@ -58,7 +58,7 @@ export class SessionController extends SessionService {
     }
     try {
       await this.flagAnswerService(parsed.data);
-      res.json({ flagged: true });
+      res.json({ flagged: true, message: "Thanks. We'll review this answer." });
     } catch (err) {
       this.sendError({ res, err, name: 'flagAnswerController' });
     }

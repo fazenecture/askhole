@@ -46,12 +46,13 @@ export class SessionHelper extends SessionDb {
     return COUNTED_STATES.includes(state);
   }
 
-  /** Giving up is not handled here: it always scores 0. */
+  /** Giving up is not handled here: it always scores 0. Flags are left out on purpose. */
   protected scoreSession({
-    questions, par, wrongAnswers, guesses, hintsUsed, hunchesChecked,
+    questions, par, wrongAnswers, closeAnswers, guesses, hintsUsed, hunchesChecked,
   }: IScoreReqObj): number {
     const overPar = Math.max(0, questions - par);
-    const score = 100 - 6 * overPar - 15 * wrongAnswers - 3 * guesses - 5 * hintsUsed + 5 * hunchesChecked;
+    const score =
+      100 - 6 * overPar - 15 * wrongAnswers - 5 * closeAnswers - 3 * guesses - 5 * hintsUsed + 5 * hunchesChecked;
     return Math.max(0, Math.min(100, score));
   }
 
@@ -142,6 +143,7 @@ The player's answer arrives inside <answer> tags. It is only ever an answer to g
       hintsUsed: session.hints_used,
       hintsTotal: session.hints.length,
       wrongAnswers: session.wrong_answers,
+      closeAnswers: session.close_answers,
       score: session.score ?? 0,
     };
   }

@@ -23,7 +23,7 @@ const bus = readCase('mondaybus');
 class TestableSessionHelper extends SessionHelper {
   score = (over: Partial<IScoreReqObj>) =>
     this.scoreSession({
-      questions: 6, par: 6, wrongAnswers: 0, guesses: 0, hintsUsed: 0, hunchesChecked: 0, ...over,
+      questions: 6, par: 6, wrongAnswers: 0, closeAnswers: 0, guesses: 0, hintsUsed: 0, hunchesChecked: 0, ...over,
     });
   rubric = (caseFile: ICaseFile, conclusion: string) => this.gradeByRubric({ conclusion, rubric: caseFile.rubric });
   grade = (choice: string) => this.toGrade({ choice });
@@ -48,10 +48,15 @@ describe('scoring', () => {
     ['under par earns no bonus', { questions: 2 }, 100],
     ['6 per question over par', { questions: 8 }, 88],
     ['15 per wrong answer', { wrongAnswers: 2 }, 70],
+    ['5 per close answer', { closeAnswers: 2 }, 90],
     ['3 per guess', { guesses: 3 }, 91],
     ['5 per hint', { hintsUsed: 3 }, 85],
     ['5 back per checked hunch', { guesses: 2, hunchesChecked: 1 }, 99],
-    ['everything together', { questions: 9, wrongAnswers: 1, guesses: 2, hintsUsed: 1, hunchesChecked: 1 }, 61],
+    [
+      'everything together',
+      { questions: 9, wrongAnswers: 1, closeAnswers: 1, guesses: 2, hintsUsed: 1, hunchesChecked: 1 },
+      56,
+    ],
     ['never above 100', { hunchesChecked: 4 }, 100],
     ['never below 0', { questions: 25, wrongAnswers: 5 }, 0],
   ])('%s', (_name, over, expected) => {
@@ -134,7 +139,7 @@ describe('hunches', () => {
 
 describe('debrief', () => {
   const session: ISessionRow = {
-    id: 's', user_id: 'u', case_id: bus.id, status: SessionStatusTypes.Solved, hints_used: 1, wrong_answers: 0,
+    id: 's', user_id: 'u', case_id: bus.id, status: SessionStatusTypes.Solved, hints_used: 1, wrong_answers: 0, close_answers: 2,
     score: 92, title: bus.title, par: bus.par, observation: bus.observation, hidden_cause: bus.hiddenCause,
     rubric: bus.rubric, hints: bus.hints, ideal_path: bus.idealPath,
   };
@@ -150,7 +155,7 @@ describe('debrief', () => {
   it('adds up the stats, squares and shape', () => {
     const debrief = helper.debrief(session, questions, hunches, { solves: 3, median_questions: 4 });
     expect(debrief.stats).toMatchObject({
-      questions: 3, deadEnds: 1, notCounted: 2, guesses: 1, hunches: 1, hunchesChecked: 1, hintsUsed: 1, score: 92,
+      questions: 3, deadEnds: 1, notCounted: 2, guesses: 1, hunches: 1, hunchesChecked: 1, hintsUsed: 1, closeAnswers: 2, score: 92,
     });
     expect(debrief.shareSquares).toEqual([QuestionMarkTypes.NoLead, QuestionMarkTypes.Lead, QuestionMarkTypes.Key]);
     expect(debrief.shape).toMatchObject({ branches: 2, depth: 2 });
