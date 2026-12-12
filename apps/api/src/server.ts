@@ -39,7 +39,11 @@ export const createApp = (): express.Express => {
   return app;
 };
 
-if (process.env.NODE_ENV !== 'test') {
+// Vercel runs the exported app as a function; everywhere else we listen ourselves.
+const app = createApp();
+export default app;
+
+if (process.env.NODE_ENV !== 'test' && !process.env.VERCEL) {
   const port = Number(process.env.PORT ?? 4000);
-  createApp().listen(port, () => console.log(`Askhole API on :${port}`));
+  app.listen(port, () => console.log(`Askhole API on :${port}`));
 }

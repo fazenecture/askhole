@@ -1,4 +1,7 @@
-import { pipeline, type FeatureExtractionPipeline } from '@huggingface/transformers';
+import { env, pipeline, type FeatureExtractionPipeline } from '@huggingface/transformers';
+
+// On Vercel only /tmp is writable, so the model is downloaded there once per instance.
+if (process.env.VERCEL) env.cacheDir = '/tmp/hf-cache';
 
 /**
  * Small open model that runs in our own process. Vectors are 384 wide, matching fact_phrasings.embedding.

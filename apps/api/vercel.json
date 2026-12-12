@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["bom1"],
+  "functions": {
+    "src/server.ts": {
+      "maxDuration": 60,
+      "excludeFiles": "{**/onnxruntime-node/bin/**/darwin/**,**/onnxruntime-node/bin/**/win32/**,**/onnxruntime-node/bin/**/linux/arm64/**,**/@img/**,**/*.test.ts}"
+    }
+  }
+}
