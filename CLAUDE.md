@@ -1,0 +1,23 @@
+# Askhole: instructions for Claude
+
+Read `BUILD_SPEC.md` first. It holds every product decision, the code conventions and the phase plan.
+
+## Current status
+
+- Phase 1 is done and verified end to end on the owner's machine: schema on Supabase, case loader, `GET /cases` and `GET /cases/:caseId`.
+- Next: Phase 2, the question classifier (4 tiers) plus a test set per case.
+
+## Environment
+
+- Node 22.12 or newer (`.nvmrc`). Monorepo with npm workspaces; the API lives in `apps/api`.
+- Database: Supabase project `askhole`, id `kleefkillwxzqruruxlz`, region ap-south-1. Migration `init` is applied. RLS is on for every table with no policies on purpose: only our server connects, as the `postgres` role through the Session pooler.
+- `.env` sits at the repo root and is loaded by the npm scripts with `--env-file-if-exists`. Never commit it and never ask for its values.
+- LLM: Anthropic Claude behind an adapter (`ANTHROPIC_API_KEY`). Hosting: Vercel (not set up yet).
+
+## Rules that matter most
+
+- Code style: class inheritance `Controller extends Service extends Helper extends Db`, one file per layer, one query per DB method via `this.format()` then `this.query()`, object params, names like `fetchCaseDbById`, interfaces `IXxxReqObj`, enums `XxxTypes`.
+- AI never writes fact text. The classifier returns `{ state, factId }` only, never sees the hidden cause, and key facts always need model confirmation.
+- No dashes as punctuation in user facing copy.
+- Run `npm run typecheck` and `npm test` before every commit. Keep migrations in `db/migrations` identical to what is applied on Supabase.
+- When a schema change is needed, add a new numbered migration file; never edit an applied one.
