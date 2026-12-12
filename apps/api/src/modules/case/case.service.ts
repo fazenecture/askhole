@@ -1,3 +1,5 @@
+import { embed } from '../../lib/embedder.js';
+import { normaliseText } from '../../lib/text.js';
 import { CaseHelper } from './case.helper.js';
 import type { ICaseReqObj, IParseCaseFileReqObj, IPublicCase } from '../../types/case.types.js';
 
@@ -19,11 +21,15 @@ export class CaseService extends CaseHelper {
   async loadCaseFileService({ raw }: IParseCaseFileReqObj): Promise<{ caseId: string; facts: number }> {
     const caseFile = this.parseCaseFile({ raw });
     await this.upsertCaseDb({ caseFile });
-    await this.deleteFactsDbByCaseId({ caseId: caseFile.id });
+    await this.deleteFactsDbNotIn({ caseId: caseFile.id, keepFactIds: caseFile.facts.map((f) => f.id) });
+    await this.deleteSeedPhrasingsDbByCaseId({ caseId: caseFile.id });
+    // Facts may have changed, so old verdicts can't be trusted.
+    await this.deleteCacheDbByCaseId({ caseId: caseFile.id });
     for (const [sortOrder, fact] of caseFile.facts.entries()) {
-      await this.insertFactDb({ caseId: caseFile.id, fact, sortOrder });
+      await this.upsertFactDb({ caseId: caseFile.id, fact, sortOrder });
       for (const phrasing of fact.phrasings) {
-        await this.insertPhrasingDb({ caseId: caseFile.id, factId: fact.id, phrasing });
+        const embedding = await embed({ text: normaliseText({ text: phrasing }) });
+        await this.insertPhrasingDb({ caseId: caseFile.id, factId: fact.id, phrasing, embedding });
       }
     }
     return { caseId: caseFile.id, facts: caseFile.facts.length };

@@ -3,6 +3,7 @@ import type {
   ICaseFileReqObj,
   ICaseReqObj,
   ICaseRow,
+  IDeleteFactsReqObj,
   IInsertFactReqObj,
   IInsertPhrasingReqObj,
 } from '../../types/case.types.js';
@@ -42,16 +43,38 @@ export class CaseDb extends Db {
     await this.query({ sql });
   }
 
-  protected async deleteFactsDbByCaseId({ caseId }: ICaseReqObj): Promise<void> {
-    const sql = this.format({ sql: 'DELETE FROM case_facts WHERE case_id = %L', values: [caseId] });
+  /** Removes facts that are no longer in the case file, along with their phrasings. */
+  protected async deleteFactsDbNotIn({ caseId, keepFactIds }: IDeleteFactsReqObj): Promise<void> {
+    const sql = this.format({
+      sql: 'DELETE FROM case_facts WHERE case_id = %L AND fact_id NOT IN (%L)',
+      values: [caseId, keepFactIds],
+    });
     await this.query({ sql });
   }
 
-  protected async insertFactDb({ caseId, fact, sortOrder }: IInsertFactReqObj): Promise<void> {
+  /** Leaves phrasings learned from players in place. */
+  protected async deleteSeedPhrasingsDbByCaseId({ caseId }: ICaseReqObj): Promise<void> {
+    const sql = this.format({
+      sql: "DELETE FROM fact_phrasings WHERE case_id = %L AND source = 'seed'",
+      values: [caseId],
+    });
+    await this.query({ sql });
+  }
+
+  protected async deleteCacheDbByCaseId({ caseId }: ICaseReqObj): Promise<void> {
+    const sql = this.format({ sql: 'DELETE FROM classifier_cache WHERE case_id = %L', values: [caseId] });
+    await this.query({ sql });
+  }
+
+  protected async upsertFactDb({ caseId, fact, sortOrder }: IInsertFactReqObj): Promise<void> {
     const sql = this.format({
       sql: `INSERT INTO case_facts (case_id, fact_id, description, answer_text, short_fact, is_lead, is_key,
               tests_words, sort_order)
-            VALUES (%L, %L, %L, %L, %L, %L, %L, %L::jsonb, %L)`,
+            VALUES (%L, %L, %L, %L, %L, %L, %L, %L::jsonb, %L)
+            ON CONFLICT (case_id, fact_id) DO UPDATE SET
+              description = EXCLUDED.description, answer_text = EXCLUDED.answer_text,
+              short_fact = EXCLUDED.short_fact, is_lead = EXCLUDED.is_lead, is_key = EXCLUDED.is_key,
+              tests_words = EXCLUDED.tests_words, sort_order = EXCLUDED.sort_order`,
       values: [
         caseId, fact.id, fact.description, fact.answer, fact.shortFact, fact.isLead, fact.isKey,
         JSON.stringify(fact.tests), sortOrder,
@@ -60,10 +83,11 @@ export class CaseDb extends Db {
     await this.query({ sql });
   }
 
-  protected async insertPhrasingDb({ caseId, factId, phrasing }: IInsertPhrasingReqObj): Promise<void> {
+  protected async insertPhrasingDb({ caseId, factId, phrasing, embedding }: IInsertPhrasingReqObj): Promise<void> {
     const sql = this.format({
-      sql: 'INSERT INTO fact_phrasings (case_id, fact_id, phrasing) VALUES (%L, %L, %L)',
-      values: [caseId, factId, phrasing],
+      sql: `INSERT INTO fact_phrasings (case_id, fact_id, phrasing, embedding)
+            VALUES (%L, %L, %L, %L::extensions.vector)`,
+      values: [caseId, factId, phrasing, JSON.stringify(embedding)],
     });
     await this.query({ sql });
   }

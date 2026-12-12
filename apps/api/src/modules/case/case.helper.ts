@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { CaseDb } from './case.db.js';
 import {
+  AnswerStateTypes,
   CaseCategoryTypes,
   DifficultyTypes,
   type ICaseFile,
@@ -42,6 +43,10 @@ const caseSchema = z
   .superRefine((c, ctx) => {
     const ids = c.facts.map((f) => f.id);
     if (new Set(ids).size !== ids.length) ctx.addIssue({ code: 'custom', message: 'Duplicate fact ids' });
+    // The classifier picks from fact ids and states in one list, so they must not collide.
+    if (ids.some((id) => (Object.values(AnswerStateTypes) as string[]).includes(id))) {
+      ctx.addIssue({ code: 'custom', message: 'A fact id cannot be an answer state name' });
+    }
     if (!c.facts.some((f) => f.isKey)) ctx.addIssue({ code: 'custom', message: 'A case needs at least one key fact' });
     if (c.facts.some((f) => f.isKey && !f.isLead)) {
       ctx.addIssue({ code: 'custom', message: 'Key facts must also be leads' });

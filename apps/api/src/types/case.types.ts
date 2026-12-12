@@ -100,6 +100,12 @@ export interface IInsertPhrasingReqObj {
   caseId: string;
   factId: string;
   phrasing: string;
+  embedding: number[];
+}
+
+export interface IDeleteFactsReqObj {
+  caseId: string;
+  keepFactIds: string[];
 }
 
 export interface IParseCaseFileReqObj {

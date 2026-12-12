@@ -1,5 +1,6 @@
 import express from 'express';
 import { CaseController } from './modules/case/case.controller.js';
+import { ClassifierController } from './modules/classifier/classifier.controller.js';
 
 export const createApp = (): express.Express => {
   const app = express();
@@ -11,6 +12,13 @@ export const createApp = (): express.Express => {
   });
   app.get('/cases', caseController.fetchCasesController);
   app.get('/cases/:caseId', caseController.fetchCaseController);
+
+  // Spends money per call and has no session or rate limit yet, so it stays local.
+  // The Phase 3 ask endpoint is what players will use.
+  if (process.env.NODE_ENV !== 'production') {
+    const classifierController = new ClassifierController();
+    app.post('/cases/:caseId/classify', classifierController.classifyQuestionController);
+  }
 
   return app;
 };
