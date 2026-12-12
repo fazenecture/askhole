@@ -1,0 +1,392 @@
+'use client';
+
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
+import { api, asApiError, type ApiError } from '../lib/api';
+import type { ICase, IConclusion } from '../lib/api.types';
+import { useIsPhone } from '../lib/hooks';
+import {
+  addAnswer, canConclude, coachLine, countedAnswers, isCapped, MAX_QUESTION_LENGTH, newPlay, responseLine,
+} from '../lib/play';
+import { clearPlay, loadCoaching, loadIntroSeen, loadPlay, saveCoaching, saveIntroSeen, savePlay } from '../lib/storage';
+import { BackIcon } from './BackIcon';
+import { ConcludeScreen } from './ConcludeScreen';
+import { Dialog } from './Dialog';
+import { HintList, Notebook } from './Notebook';
+import { ProblemBox } from './ProblemBox';
+import { NotCountedLog, QuestionList } from './QuestionList';
+import { TopBar } from './TopBar';
+
+const ANGLES = [
+  { label: 'Who exactly?', start: 'Which users ' },
+  { label: 'When?', start: 'When did ' },
+  { label: 'Where?', start: 'Where does it ' },
+  { label: 'What changed?', start: 'What changed ' },
+];
+
+const RESPONSE_CLASS = {
+  useful: 'r-useful', noLead: 'r-no', repeat: 'r-no', tooBroad: 'r-warn', guess: 'r-warn', cantCheck: 'r-warn',
+};
+
+type BusyWith = 'question' | 'hint' | 'conclusion' | 'giveUp';
+
+/** One case, from the first question to the conclusion. Browser only: it reads what was saved when it mounts. */
+export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
+  const router = useRouter();
+  const caseId = theCase.id;
+  const isConcluding = useSearchParams().get('view') === 'conclude';
+  const isPhone = useIsPhone();
+
+  const [play, setPlay] = useState(() => loadPlay({ caseId }) ?? newPlay({ caseId }));
+  const [coachingOn, setCoachingOn] = useState(loadCoaching);
+  const [question, setQuestion] = useState('');
+  const [conclusion, setConclusion] = useState('');
+  const [verdict, setVerdict] = useState<IConclusion | null>(null);
+  const [problem, setProblem] = useState<ApiError | null>(null);
+  const [busy, setBusy] = useState<BusyWith | null>(null);
+  const [flagThanks, setFlagThanks] = useState('');
+  const [introOpen, setIntroOpen] = useState(() => !loadIntroSeen());
+  const [introCoaching, setIntroCoaching] = useState(true);
+  const [confirming, setConfirming] = useState<'leave' | 'giveUp' | null>(null);
+
+  const busyRef = useRef(false);
+  const finishedRef = useRef(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const hintsRef = useRef<HTMLDivElement>(null);
+  const responseRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!finishedRef.current) savePlay({ play });
+  }, [play]);
+
+  const asked = countedAnswers({ play }).length;
+  const hintsLeft = theCase.hintCount - play.hints.length;
+  const last = play.answers.at(-1);
+  const capped = isCapped({ play });
+  const parentNo = isPhone ? null : play.parentNo;
+
+  const reveal = ({ element }: { element: HTMLElement | null }): void => {
+    requestAnimationFrame(() => element?.scrollIntoView({ block: 'nearest' }));
+  };
+
+  /** One thing at a time: a second tap while the first is on its way does nothing. */
+  const run = async ({ as, work }: { as: BusyWith; work: (req: { sessionId: string }) => Promise<void> }): Promise<void> => {
+    if (busyRef.current) return;
+    busyRef.current = true;
+    setBusy(as);
+    setProblem(null);
+    try {
+      let { sessionId } = play;
+      if (!sessionId) {
+        ({ sessionId } = await api.startSession({ caseId, coachingOn }));
+        setPlay((current) => ({ ...current, sessionId }));
+      }
+      await work({ sessionId });
+    } catch (err) {
+      setProblem(asApiError({ err }));
+      reveal({ element: responseRef.current });
+    } finally {
+      busyRef.current = false;
+      setBusy(null);
+    }
+  };
+
+  const openDebrief = ({ sessionId }: { sessionId: string }): void => {
+    finishedRef.current = true;
+    clearPlay({ caseId });
+    router.replace(`/debrief/${sessionId}`);
+  };
+
+  const showConclude = (): void => {
+    setProblem(null);
+    setVerdict(null);
+    router.push(`/cases/${caseId}?view=conclude`);
+  };
+  const showCase = (): void => {
+    setProblem(null);
+    router.push(`/cases/${caseId}`);
+  };
+
+  const ask = (): void => {
+    const text = question.trim();
+    if (!text) return;
+    void run({
+      as: 'question',
+      work: async ({ sessionId }) => {
+        const answer = await api.askQuestion({ sessionId, question: text, parentNo });
+        setPlay((current) => addAnswer({ play: current, answer }));
+        setFlagThanks('');
+        setQuestion('');
+        reveal({ element: responseRef.current });
+      },
+    });
+    inputRef.current?.focus();
+  };
+
+  const takeHint = (): void => {
+    void run({
+      as: 'hint',
+      work: async ({ sessionId }) => {
+        const { hint } = await api.takeHint({ sessionId });
+        setPlay((current) => ({ ...current, hints: [...current.hints, hint] }));
+        reveal({ element: hintsRef.current });
+      },
+    });
+  };
+
+  const lockAnswer = (): void => {
+    setVerdict(null);
+    void run({
+      as: 'conclusion',
+      work: async ({ sessionId }) => {
+        const result = await api.conclude({ sessionId, conclusion: conclusion.trim() });
+        if (result.result === 'solved') openDebrief({ sessionId });
+        else setVerdict(result);
+      },
+    });
+  };
+
+  const giveUp = (): void => {
+    setConfirming(null);
+    void run({
+      as: 'giveUp',
+      work: async ({ sessionId }) => {
+        await api.giveUp({ sessionId });
+        openDebrief({ sessionId });
+      },
+    });
+  };
+
+  /** Doesn't hold up questions. A failed flag can simply be tapped again. */
+  const flag = async ({ seq }: { seq: number }): Promise<void> => {
+    const { sessionId } = play;
+    if (!sessionId || play.flaggedSeqs.includes(seq)) return;
+    setPlay((current) => ({ ...current, flaggedSeqs: [...current.flaggedSeqs, seq] }));
+    setProblem(null);
+    try {
+      setFlagThanks(await api.flagAnswer({ sessionId, seq }));
+    } catch (err) {
+      setPlay((current) => ({ ...current, flaggedSeqs: current.flaggedSeqs.filter((s) => s !== seq) }));
+      setProblem(asApiError({ err }));
+    }
+    reveal({ element: responseRef.current });
+  };
+
+  const leave = (): void => {
+    finishedRef.current = true;
+    clearPlay({ caseId });
+    router.push('/');
+  };
+  const askToLeave = (): void => {
+    if (play.answers.length || play.hints.length) setConfirming('leave');
+    else leave();
+  };
+
+  const restart = (): void => {
+    setPlay(newPlay({ caseId }));
+    setProblem(null);
+    setVerdict(null);
+    if (isConcluding) showCase();
+  };
+
+  const toggleCoaching = ({ on }: { on: boolean }): void => {
+    setCoachingOn(on);
+    saveCoaching({ on });
+  };
+  const closeIntro = (): void => {
+    saveIntroSeen();
+    toggleCoaching({ on: introCoaching });
+    setIntroOpen(false);
+  };
+
+  const problemBox = problem && (
+    <ProblemBox
+      problem={problem}
+      onDebrief={() => play.sessionId && openDebrief({ sessionId: play.sessionId })}
+      onConclude={isConcluding ? undefined : showConclude}
+      onGiveUp={() => setConfirming('giveUp')}
+      onRestart={restart}
+    />
+  );
+
+  return (
+    <>
+      <TopBar onHome={askToLeave}>
+        <span className="mono wide">{asked} asked · par {theCase.par}</span>
+        <button type="button" className="btn" disabled={!hintsLeft || busy !== null} onClick={takeHint}>
+          <span className="wide">{hintsLeft ? `Hint · ${hintsLeft} left` : 'No hints left'}</span>
+          <span className="narrow">Hint {hintsLeft}</span>
+        </button>
+        <button type="button" className="btn sw" aria-pressed={coachingOn} aria-label="Coaching" onClick={() => toggleCoaching({ on: !coachingOn })}>
+          <i />
+          <span className="wide">Coaching</span>
+        </button>
+        <button type="button" className="btn dark" disabled={!canConclude({ play }) || isConcluding} onClick={showConclude}>
+          <span className="wide">Write conclusion</span>
+          <span className="narrow">Conclude</span>
+        </button>
+      </TopBar>
+
+      {isConcluding ? (
+        <ConcludeScreen
+          play={play}
+          hintCount={theCase.hintCount}
+          text={conclusion}
+          onText={({ text }) => setConclusion(text)}
+          verdict={verdict}
+          isBusy={busy === 'conclusion'}
+          problem={problemBox}
+          onLock={lockAnswer}
+          onBack={showCase}
+        />
+      ) : (
+        <main className="wrap">
+          <div className="row caseBar">
+            <button type="button" className="btn" onClick={askToLeave}><BackIcon />All cases</button>
+            <button type="button" className="btn danger" disabled={busy !== null} onClick={() => setConfirming('giveUp')}>
+              <span className="wide">Give up and see the answer</span>
+              <span className="narrow">Give up</span>
+            </button>
+          </div>
+          <div className="obs">
+            <div className="mono">OBSERVATION</div>
+            <h1>{theCase.observation}</h1>
+            <p className="soft">{theCase.roleLine}</p>
+          </div>
+          <div className="cols">
+            <Notebook play={play} />
+            <section className="card col colQ">
+              <div className="row">
+                <h2 className="mono">MY QUESTIONS</h2>
+                {asked > 0 && !isPhone && <span className="small">Tap a question to branch from it</span>}
+              </div>
+              <QuestionList
+                play={play}
+                observation={theCase.observation}
+                canBranch={!isPhone}
+                onBranch={({ questionNo }) => {
+                  setPlay((current) => ({ ...current, parentNo: current.parentNo === questionNo ? null : questionNo }));
+                  inputRef.current?.focus();
+                }}
+                onFlag={flag}
+              />
+              <NotCountedLog play={play} onFlag={flag} />
+              <div ref={hintsRef} className="stack"><HintList hints={play.hints} total={theCase.hintCount} /></div>
+              <div ref={responseRef} className="stack" aria-live="polite">
+                {last && (
+                  <div className={`resp ${RESPONSE_CLASS[last.state]}`}>
+                    <div className="asked">You asked: {last.question}</div>
+                    {last.fact && <div className="fAnswer">{last.fact.answer}</div>}
+                    <div>{responseLine({ answer: last })}</div>
+                    {!play.flaggedSeqs.includes(last.seq) && (
+                      <div className="acts"><button type="button" className="chip" onClick={() => flag({ seq: last.seq })}>That&apos;s not fair</button></div>
+                    )}
+                  </div>
+                )}
+                {flagThanks && <div className="small">{flagThanks}</div>}
+                {problemBox}
+              </div>
+              <form
+                className="askF"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  ask();
+                }}
+              >
+                {parentNo !== null && (
+                  <div className="branch">
+                    Branching from <b>Q{parentNo}</b>
+                    <button type="button" className="chip" onClick={() => setPlay((current) => ({ ...current, parentNo: null }))}>
+                      Start a new branch instead
+                    </button>
+                  </div>
+                )}
+                <label htmlFor="question">{asked ? 'Ask your next question' : 'Ask your first question'}</label>
+                <div className="ask">
+                  <input
+                    id="question"
+                    ref={inputRef}
+                    autoComplete="off"
+                    enterKeyHint="send"
+                    maxLength={MAX_QUESTION_LENGTH}
+                    placeholder={asked ? 'Type a question' : "What's the first thing you'd want to know?"}
+                    value={question}
+                    readOnly={busy === 'question' || capped}
+                    onChange={(event) => setQuestion(event.target.value)}
+                  />
+                  <button type="submit" className="btn pri" disabled={busy !== null || capped}>{busy === 'question' ? 'Asking' : 'Ask'}</button>
+                </div>
+                {capped && (
+                  <div className="resp r-warn">
+                    You&apos;ve asked everything one case allows. Write your conclusion, or give up to see the answer.
+                  </div>
+                )}
+                {coachingOn && !capped && (
+                  <>
+                    <div className="coach"><b>Coach:</b> {coachLine({ play, canBranch: !isPhone })}</div>
+                    <div className="chips">
+                      {ANGLES.map(({ label, start }) => (
+                        <button
+                          key={label}
+                          type="button"
+                          className="chip"
+                          onClick={() => {
+                            setQuestion(start);
+                            inputRef.current?.focus();
+                          }}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </form>
+            </section>
+          </div>
+        </main>
+      )}
+
+      {introOpen && (
+        <Dialog title="How it works" onClose={closeIntro}>
+          <div className="mono">FIRST TIME HERE</div>
+          <h2>You solve it by asking, not guessing</h2>
+          <div className="steps">
+            <div><b>1 · Ask</b>Each question gets a short, honest answer.</div>
+            <div><b>2 · Collect facts</b>Answers become facts. Follow ups grow a tree.</div>
+            <div><b>3 · Check your hunches</b>Guesses are saved as hunches and struck out once a question checks them.</div>
+          </div>
+          <div className="small">Fewer, sharper questions score higher. There&apos;s no timer.</div>
+          <div className="row">
+            <label>
+              <input type="checkbox" checked={introCoaching} onChange={(event) => setIntroCoaching(event.target.checked)} />
+              Turn on coaching
+            </label>
+            <button type="button" className="btn pri" autoFocus onClick={closeIntro}>Start the case</button>
+          </div>
+        </Dialog>
+      )}
+
+      {confirming && (
+        <Dialog
+          slim
+          title={confirming === 'leave' ? 'Leave this case?' : 'Give up on this case?'}
+          onClose={() => setConfirming(null)}
+        >
+          <h2>{confirming === 'leave' ? 'Leave this case?' : 'Give up on this case?'}</h2>
+          <p className="soft">
+            {confirming === 'leave'
+              ? `You've asked ${asked} ${asked === 1 ? 'question' : 'questions'}. Your progress on this case will be lost.`
+              : "You'll see the answer and the strong path. The case won't count as solved."}
+          </p>
+          <div className="ends">
+            <button type="button" className="btn" autoFocus onClick={() => setConfirming(null)}>Keep investigating</button>
+            <button type="button" className="btn dark" onClick={confirming === 'leave' ? leave : giveUp}>
+              {confirming === 'leave' ? 'Leave case' : 'Show me the answer'}
+            </button>
+          </div>
+        </Dialog>
+      )}
+    </>
+  );
+};

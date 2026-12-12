@@ -1,0 +1,121 @@
+import type { AnswerState, IAnswer } from './api.types';
+
+/** The API's limits (session.service.ts). It enforces them; we only use them to open the conclusion early. */
+export const MAX_COUNTED_QUESTIONS = 25;
+export const MAX_ATTEMPTS = 60;
+export const MAX_QUESTION_LENGTH = 300;
+export const MAX_CONCLUSION_LENGTH = 600;
+const MIN_QUESTIONS_TO_CONCLUDE = 2;
+
+export interface IHunch {
+  id: string;
+  text: string;
+  checkedByNo: number | null;
+}
+
+/** One case in progress, as this browser knows it. */
+export interface IPlay {
+  version: 1;
+  caseId: string;
+  /** Null until the first thing that needs the API, so looking at a case doesn't start it. */
+  sessionId: string | null;
+  answers: IAnswer[];
+  hints: string[];
+  hunches: IHunch[];
+  flaggedSeqs: number[];
+  /** The counted question the next one branches from. */
+  parentNo: number | null;
+}
+
+export interface IKnownFact {
+  id: string;
+  shortFact: string;
+  questionNo: number;
+}
+
+interface IPlayReqObj {
+  play: IPlay;
+}
+
+export const newPlay = ({ caseId }: { caseId: string }): IPlay => ({
+  version: 1, caseId, sessionId: null, answers: [], hints: [], hunches: [], flaggedSeqs: [], parentNo: null,
+});
+
+export const isPlay = (value: unknown): value is IPlay => {
+  const play = value as IPlay | null;
+  return (
+    !!play && play.version === 1 && typeof play.caseId === 'string' &&
+    [play.answers, play.hints, play.hunches, play.flaggedSeqs].every(Array.isArray)
+  );
+};
+
+export const addAnswer = ({ play, answer }: IPlayReqObj & { answer: IAnswer }): IPlay => {
+  const hunches = play.hunches.map((h) =>
+    answer.checkedHunchIds.includes(h.id) ? { ...h, checkedByNo: answer.questionNo } : h,
+  );
+  if (answer.hunch) hunches.push({ ...answer.hunch, checkedByNo: null });
+  return { ...play, answers: [...play.answers, answer], hunches };
+};
+
+export const isCounted = ({ answer }: { answer: IAnswer }): boolean => answer.questionNo !== null;
+export const countedAnswers = ({ play }: IPlayReqObj): IAnswer[] => play.answers.filter((answer) => isCounted({ answer }));
+export const uncountedAnswers = ({ play }: IPlayReqObj): IAnswer[] =>
+  play.answers.filter((answer) => !isCounted({ answer }));
+
+/** Includes facts from repeats, in case the first answer got lost on the way to this browser. */
+export const knownFacts = ({ play }: IPlayReqObj): IKnownFact[] => {
+  const facts = new Map<string, IKnownFact>();
+  for (const { fact, questionNo, repeatOfNo } of play.answers) {
+    const no = questionNo ?? repeatOfNo;
+    if (fact && no !== null && !facts.has(fact.id)) {
+      facts.set(fact.id, { id: fact.id, shortFact: fact.shortFact, questionNo: no });
+    }
+  }
+  return [...facts.values()];
+};
+
+export const canConclude = ({ play }: IPlayReqObj): boolean =>
+  countedAnswers({ play }).length >= MIN_QUESTIONS_TO_CONCLUDE || play.answers.length >= MAX_ATTEMPTS;
+
+export const isCapped = ({ play }: IPlayReqObj): boolean =>
+  countedAnswers({ play }).length >= MAX_COUNTED_QUESTIONS || play.answers.length >= MAX_ATTEMPTS;
+
+/** How an answer reads in the panel under the question list. */
+export const responseLine = ({ answer }: { answer: IAnswer }): string => {
+  const lines: Record<AnswerState, string> = {
+    useful: 'A lead. +1 fact',
+    noLead: 'No lead, but it rules something out. +1 fact',
+    tooBroad: 'Too broad. Narrow it to a group of people, a time, or a step. Not counted.',
+    guess:
+      "That's a guess, not a question. It's saved to your hunches. Now ask something that could check it. Not counted.",
+    cantCheck: "Nobody can check that directly. Ask about something they could look up or see. Not counted.",
+    repeat: `You already asked this${answer.repeatOfNo ? ` as Q${answer.repeatOfNo}` : ''}. Not counted.`,
+  };
+  return lines[answer.state];
+};
+
+export const uncountedLabel = ({ state }: { state: AnswerState }): string =>
+  ({ useful: 'Lead', noLead: 'No lead', tooBroad: 'Too broad', guess: 'Guess', cantCheck: "Can't be checked", repeat: 'Repeat' })[state];
+
+export const uncountedTip = ({ answer }: { answer: IAnswer }): string => {
+  if (answer.state === 'tooBroad') return 'Narrow it to who, when or where.';
+  if (answer.state === 'guess') return 'Saved as a hunch. Ask what would prove it.';
+  if (answer.state === 'repeat') return answer.repeatOfNo ? `Already answered as Q${answer.repeatOfNo}.` : 'Already answered.';
+  return 'Ask about something someone can look up or see.';
+};
+
+export const coachLine = ({ play, canBranch }: IPlayReqObj & { canBranch: boolean }): string => {
+  const counted = countedAnswers({ play });
+  const last = counted.at(-1);
+  if (play.answers.filter((a) => a.state === 'guess').length >= 2) {
+    return "You've guessed more than once. Split the problem first: who, when, where.";
+  }
+  if (!last) return "Don't guess the cause yet. Strong first questions split the problem into smaller pieces.";
+  if (last.state === 'useful') {
+    return canBranch
+      ? 'Good lead. Tap it to branch, and ask what changed or what is different here.'
+      : 'Good lead. Follow it up: ask what changed or what is different here.';
+  }
+  if (counted.some((a) => a.state === 'useful')) return 'Dead ends still count. They rule things out.';
+  return 'Try splitting by who, when or where.';
+};

@@ -1,3 +1,4 @@
+import cors from 'cors';
 import express from 'express';
 import { CaseController } from './modules/case/case.controller.js';
 import { ClassifierController } from './modules/classifier/classifier.controller.js';
@@ -8,6 +9,8 @@ export const createApp = (): express.Express => {
   const app = express();
   // Vercel sits in front of us, so the client IP comes from X-Forwarded-For.
   app.set('trust proxy', 1);
+  // First, so that errors and rate limits reach the browser too. Several origins can be listed with commas.
+  app.use(cors({ origin: (process.env.WEB_ORIGIN ?? 'http://localhost:3000').split(',').map((o) => o.trim()) }));
   app.use(express.json({ limit: '20kb' }));
 
   const caseController = new CaseController();

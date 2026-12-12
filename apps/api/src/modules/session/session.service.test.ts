@@ -3,6 +3,7 @@ import type { IDbTransactionReqObj } from '../../lib/db.js';
 import { LlmUnavailableError, type ILlmChooseReqObj } from '../../lib/llm/llm.types.js';
 import { AnswerStateTypes } from '../../types/case.types.js';
 import {
+  ErrorCodeTypes,
   GradeTypes,
   SessionStatusTypes,
   type IEndSessionReqObj,
@@ -193,11 +194,11 @@ describe('give up', () => {
   it('scores 0 and closes the case for good', async () => {
     expect(await service.giveUp()).toEqual({ status: SessionStatusTypes.GaveUp, score: 0 });
     await expect(service.conclude('A market on the road')).rejects.toThrow(SessionConflictError);
-    await expect(service.giveUp()).rejects.toThrow(SessionConflictError);
+    await expect(service.giveUp()).rejects.toMatchObject({ code: ErrorCodeTypes.CaseOver });
   });
 
   it('keeps the debrief, and the cause in it, locked until the case is over', async () => {
-    await expect(service.debrief()).rejects.toThrow(SessionConflictError);
+    await expect(service.debrief()).rejects.toMatchObject({ code: ErrorCodeTypes.NotOver });
   });
 });
 
@@ -210,7 +211,7 @@ describe('question limits', () => {
 
   it(`stop at ${MAX_ATTEMPTS} messages even when none of them counted`, async () => {
     service.questions = Array.from({ length: MAX_ATTEMPTS }, () => ask(null, AnswerStateTypes.TooBroad));
-    await expect(service.askQuestion('Why?')).rejects.toThrow(SessionConflictError);
+    await expect(service.askQuestion('Why?')).rejects.toMatchObject({ code: ErrorCodeTypes.QuestionCap });
     expect(service.classifierCalls).toBe(0);
   });
 });

@@ -2,6 +2,7 @@ import { ClaudeAdapter } from '../../lib/llm/claude.adapter.js';
 import type { ILlmAdapter } from '../../lib/llm/llm.types.js';
 import { AnswerStateTypes } from '../../types/case.types.js';
 import {
+  ErrorCodeTypes,
   GradeTypes,
   SessionStatusTypes,
   type IAnswer,
@@ -13,6 +14,7 @@ import {
   type IGrade,
   type IHint,
   type IQuestionReqObj,
+  type ISessionErrorReqObj,
   type ISessionQuestionRow,
   type ISessionReqObj,
   type ISessionRow,
@@ -24,12 +26,20 @@ import { ClassifierService } from '../classifier/classifier.service.js';
 import { SessionHelper } from './session.helper.js';
 
 /** The messages of these errors are shown to players. */
-export class SessionNotFoundError extends Error {}
-/** The request makes sense but not at this point of the session. */
-export class SessionConflictError extends Error {}
-export class SessionInputError extends Error {}
+export class SessionError extends Error {
+  readonly code?: ErrorCodeTypes;
 
-const CASE_OVER = 'This case is already over';
+  constructor({ message, code }: ISessionErrorReqObj) {
+    super(message);
+    this.code = code;
+  }
+}
+export class SessionNotFoundError extends SessionError {}
+/** The request makes sense but not at this point of the session. */
+export class SessionConflictError extends SessionError {}
+export class SessionInputError extends SessionError {}
+
+const CASE_OVER = { message: 'This case is already over', code: ErrorCodeTypes.CaseOver };
 /** From BUILD_SPEC: at most 25 counted questions per case. */
 export const MAX_COUNTED_QUESTIONS = 25;
 /** Everything typed, counted or not (guesses, too broad, repeats). Stops spam that never counts. */
@@ -44,7 +54,7 @@ export class SessionService extends SessionHelper {
     const found = await this.fetchPublishedCaseDbById({ caseId });
     if (!found) throw new CaseNotFoundError(`Case ${caseId} not found`);
     const user = userId ? await this.fetchAnonymousUserDbById({ userId }) : await this.insertAnonymousUserDb();
-    if (!user) throw new SessionNotFoundError('Player not found');
+    if (!user) throw new SessionNotFoundError({ message: 'Player not found', code: ErrorCodeTypes.PlayerNotFound });
     const session = await this.insertSessionDb({ caseId, userId: user.id, coachingOn });
     return { sessionId: session.id, userId: user.id, caseId, status: SessionStatusTypes.Active };
   }
@@ -55,7 +65,7 @@ export class SessionService extends SessionHelper {
     // Checked before classifying, so a capped session never costs a model call.
     this.assertUnderQuestionLimits({ questions: earlier });
     if (parentNo !== null && !earlier.some((q) => q.question_no === parentNo)) {
-      throw new SessionInputError('That question to branch from does not exist');
+      throw new SessionInputError({ message: 'That question to branch from does not exist' });
     }
     const { state, factId, tier } = await this.classifier.classifyQuestionService({
       caseId: session.case_id,
@@ -110,14 +120,14 @@ export class SessionService extends SessionHelper {
   protected async takeHintService({ sessionId }: ISessionReqObj): Promise<IHint> {
     const session = await this.fetchActiveSession({ sessionId });
     const hintNo = await this.updateHintsDbUsed({ sessionId });
-    if (hintNo === null) throw new SessionConflictError('No hints left');
+    if (hintNo === null) throw new SessionConflictError({ message: 'No hints left', code: ErrorCodeTypes.NoHintsLeft });
     return { hintNo, hint: session.hints[hintNo - 1], hintsLeft: session.hints.length - hintNo };
   }
 
   /** Queues the answer for review. Allowed after the case is over too. It never changes the score or uncounts the question. */
   protected async flagAnswerService({ sessionId, seq }: IQuestionReqObj): Promise<void> {
     const question = await this.fetchQuestionDbBySeq({ sessionId, seq });
-    if (!question) throw new SessionNotFoundError('Question not found');
+    if (!question) throw new SessionNotFoundError({ message: 'Question not found' });
     await this.insertFlagDb({ questionId: question.id });
   }
 
@@ -151,7 +161,10 @@ export class SessionService extends SessionHelper {
   protected async fetchDebriefService({ sessionId }: ISessionReqObj): Promise<IDebrief> {
     const session = await this.fetchSession({ sessionId });
     if (session.status === SessionStatusTypes.Active) {
-      throw new SessionConflictError('Solve the case or give up to see the debrief');
+      throw new SessionConflictError({
+        message: 'Solve the case or give up to see the debrief',
+        code: ErrorCodeTypes.NotOver,
+      });
     }
     const [questions, hunches, others] = await Promise.all([
       this.fetchQuestionsDbBySessionId({ sessionId }),
@@ -163,18 +176,22 @@ export class SessionService extends SessionHelper {
 
   private assertUnderQuestionLimits({ questions }: { questions: ISessionQuestionRow[] }): void {
     if (questions.filter((q) => this.isCounted(q)).length >= MAX_COUNTED_QUESTIONS) {
-      throw new SessionConflictError(
-        `You've asked ${MAX_COUNTED_QUESTIONS} questions, the most one case allows. Write your conclusion or give up.`,
-      );
+      throw new SessionConflictError({
+        message: `You've asked ${MAX_COUNTED_QUESTIONS} questions, the most one case allows. Write your conclusion or give up.`,
+        code: ErrorCodeTypes.QuestionCap,
+      });
     }
     if (questions.length >= MAX_ATTEMPTS) {
-      throw new SessionConflictError('That is the most messages one case allows. Write your conclusion or give up.');
+      throw new SessionConflictError({
+        message: 'That is the most messages one case allows. Write your conclusion or give up.',
+        code: ErrorCodeTypes.QuestionCap,
+      });
     }
   }
 
   private async fetchSession({ sessionId }: ISessionReqObj): Promise<ISessionRow> {
     const session = await this.fetchSessionDbById({ sessionId });
-    if (!session) throw new SessionNotFoundError('Session not found');
+    if (!session) throw new SessionNotFoundError({ message: 'Session not found' });
     return session;
   }
 

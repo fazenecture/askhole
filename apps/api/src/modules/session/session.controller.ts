@@ -120,11 +120,11 @@ export class SessionController extends SessionService {
     if (err instanceof CaseNotFoundError) {
       res.status(404).json({ error: 'Case not found' });
     } else if (err instanceof SessionNotFoundError) {
-      res.status(404).json({ error: err.message });
+      res.status(404).json({ error: err.message, code: err.code });
     } else if (err instanceof SessionConflictError) {
-      res.status(409).json({ error: err.message });
+      res.status(409).json({ error: err.message, code: err.code });
     } else if (err instanceof SessionInputError) {
-      res.status(400).json({ error: err.message });
+      res.status(400).json({ error: err.message, code: err.code });
     } else {
       console.error(name, err);
       if (err instanceof LlmUnavailableError) {

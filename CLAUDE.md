@@ -7,7 +7,8 @@ Read `BUILD_SPEC.md` first. It holds every product decision, the code convention
 - Phase 1 is done and verified end to end on the owner's machine: schema on Supabase, case loader, `GET /cases` and `GET /cases/:caseId`.
 - Phase 2 is built: the 4 tier classifier passes the 90% eval on both cases. Fact descriptions are shown only to the model, so they must name what each fact covers in plain words (see the Monday bus market fact).
 - Phase 3 is built: the session API in `apps/api/src/modules/session` (start, ask, hint, flag, conclude, give up, debrief). Migrations `init` and `close_answers` are applied on Supabase. Asking is capped at 25 counted questions and 60 messages per case, the session routes are rate limited per IP, and a conclusion is only solved when the model agrees. Writes that depend on earlier questions run in `this.transaction()` after `lockSessionDbById`, and model calls stay outside it.
-- Next: Phase 4, the Next.js frontend ported from the prototype.
+- Phase 4 is built: the Next.js frontend in `apps/web`, ported from `docs/prototype.html`. `apps/web/src/lib/api.ts` is the only place that calls the API and holds all error copy. Play in progress lives in localStorage (`lib/storage.ts`) because the API has no route to fetch it. The API allows browsers from `WEB_ORIGIN` only. `npm run dev` runs both.
+- Next: Phase 5, accounts, daily case, streaks and progress.
 
 ## Environment
 

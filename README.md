@@ -10,6 +10,8 @@ Phase 2 built: the 4 tier question classifier in `apps/api/src/modules/classifie
 
 Phase 3 built: the session API in `apps/api/src/modules/session`. A full case plays through it.
 
+Phase 4 built: the Next.js web app in `apps/web`, ported from `docs/prototype.html`.
+
 ## Setup
 
 Requires Node 22.12 or newer (`nvm use` reads `.nvmrc`).
@@ -25,7 +27,14 @@ Requires Node 22.12 or newer (`nvm use` reads `.nvmrc`).
    npm run load:cases
    ```
 
-4. Run the API: `npm run dev -w apps/api`, then open `http://localhost:4000/cases`.
+4. Run the API and the web app together: `npm run dev`, then open `http://localhost:3000`. The API is on `http://localhost:4000`.
+
+To run just one, use `npm run dev -w apps/api` or `npm run dev -w apps/web`.
+
+| Variable | Where | What it does |
+| --- | --- | --- |
+| `WEB_ORIGIN` | `.env` at the root | Origins the API answers in a browser, comma separated. Defaults to `http://localhost:3000` |
+| `NEXT_PUBLIC_API_URL` | `apps/web/.env.local` | Where the web app finds the API. Defaults to `http://localhost:4000` in development; a production build fails without it |
 
 ## Checks
 
@@ -51,7 +60,11 @@ To try one question locally: `POST /cases/:caseId/classify` with `{ "question": 
 | `POST /sessions/:sessionId/give-up` | none | Ends the case with a score of 0 |
 | `GET /sessions/:sessionId/debrief` | none | Cause, stats, path and feedback. Only once the case is over |
 
-Errors come back as `{ "error": "..." }`: 400 for bad input, 404 for something missing, 409 when the case is already over (or, for a debrief, not over yet), 503 when the model is unavailable. Nothing is counted on a 503.
+Errors come back as `{ "error": "..." }`: 400 for bad input, 404 for something missing, 409 when the case is already over, the question cap is reached, no hints are left or (for a debrief) the case is not over yet, 429 when one address asks too fast, 503 when the model is unavailable. Nothing is counted on a 503. Where one status has several causes, a `code` says which: see `ErrorCodeTypes` in `apps/api/src/types/session.types.ts`.
+
+## Web app
+
+Every API call goes through `apps/web/src/lib/api.ts`, which also turns API errors into the copy players see. The anonymous `userId` and the case in progress are kept in localStorage, so a refresh resumes a case in the same browser. The API has no route to fetch a case in progress, so clearing the browser's storage loses it.
 
 ## Adding a case
 

@@ -13,6 +13,20 @@ export enum GradeTypes {
   Wrong = 'wrong',
 }
 
+/** Sent next to the error message when the client has to react differently, not just show it. */
+export enum ErrorCodeTypes {
+  CaseOver = 'caseOver',
+  QuestionCap = 'questionCap',
+  NoHintsLeft = 'noHintsLeft',
+  NotOver = 'notOver',
+  PlayerNotFound = 'playerNotFound',
+}
+
+export interface ISessionErrorReqObj {
+  message: string;
+  code?: ErrorCodeTypes;
+}
+
 /** One square of the share card, and how a question is coloured on the map. */
 export enum QuestionMarkTypes {
   Key = 'key',
