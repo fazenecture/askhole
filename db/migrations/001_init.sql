@@ -1,6 +1,6 @@
--- Askhole initial schema
-CREATE EXTENSION IF NOT EXISTS vector;
-CREATE EXTENSION IF NOT EXISTS pgcrypto;
+-- Askhole initial schema. Applied to Supabase project askhole (kleefkillwxzqruruxlz) as migration "init".
+CREATE EXTENSION IF NOT EXISTS vector WITH SCHEMA extensions;
+CREATE EXTENSION IF NOT EXISTS pgcrypto WITH SCHEMA extensions;
 
 CREATE TABLE cases (
   id            TEXT PRIMARY KEY,
@@ -39,17 +39,18 @@ CREATE TABLE fact_phrasings (
   fact_id       TEXT NOT NULL,
   phrasing      TEXT NOT NULL,
   source        TEXT NOT NULL DEFAULT 'seed',
-  embedding     vector(384),
+  embedding     extensions.vector(384),
   created_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
   FOREIGN KEY (case_id, fact_id) REFERENCES case_facts(case_id, fact_id) ON DELETE CASCADE
 );
-CREATE INDEX fact_phrasings_case_idx ON fact_phrasings(case_id);
+CREATE INDEX fact_phrasings_case_idx ON fact_phrasings(case_id, fact_id);
 
 CREATE TABLE daily_cases (
   day_number    INT PRIMARY KEY,
   case_id       TEXT NOT NULL REFERENCES cases(id),
   play_date     DATE NOT NULL UNIQUE
 );
+CREATE INDEX daily_cases_case_idx ON daily_cases(case_id);
 
 CREATE TABLE users (
   id            UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -71,6 +72,7 @@ CREATE TABLE case_sessions (
   ended_at      TIMESTAMPTZ
 );
 CREATE INDEX case_sessions_user_idx ON case_sessions(user_id);
+CREATE INDEX case_sessions_case_idx ON case_sessions(case_id);
 
 CREATE TABLE session_questions (
   id            BIGSERIAL PRIMARY KEY,
@@ -84,6 +86,7 @@ CREATE TABLE session_questions (
   tier          INT NOT NULL,
   created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+CREATE INDEX session_questions_session_idx ON session_questions(session_id);
 
 CREATE TABLE session_hunches (
   id            BIGSERIAL PRIMARY KEY,
@@ -91,6 +94,7 @@ CREATE TABLE session_hunches (
   hunch_text    TEXT NOT NULL,
   checked_by_no INT
 );
+CREATE INDEX session_hunches_session_idx ON session_hunches(session_id);
 
 CREATE TABLE answer_flags (
   id            BIGSERIAL PRIMARY KEY,
@@ -98,6 +102,7 @@ CREATE TABLE answer_flags (
   status        TEXT NOT NULL DEFAULT 'open',
   created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+CREATE INDEX answer_flags_question_idx ON answer_flags(question_id);
 
 CREATE TABLE classifier_cache (
   case_id       TEXT NOT NULL REFERENCES cases(id) ON DELETE CASCADE,
