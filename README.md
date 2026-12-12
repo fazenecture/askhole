@@ -8,6 +8,8 @@ Phase 1 done: schema, case file format, case loader, case read API. Two cases (`
 
 ## Setup
 
+Requires Node 22.12 or newer (`nvm use` reads `.nvmrc`).
+
 1. Use the Supabase project `askhole`. Copy its Postgres connection string (Session pooler) into `DATABASE_URL`.
 2. Copy `.env.example` to `.env` and fill in `DATABASE_URL`.
 3. Install and migrate:

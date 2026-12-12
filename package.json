@@ -9,5 +9,8 @@
     "test": "npm test -w apps/api",
     "load:cases": "npm run load:cases -w apps/api"
   },
-  "type": "module"
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  }
 }
