@@ -52,18 +52,18 @@ Answer states: `useful`, `noLead`, `tooBroad`, `guess`, `cantCheck`, `repeat`. O
 
 ## Grading conclusions
 
-Keyword rubric first (`solve` groups, `partial` groups). LLM only when the rubric doesn't match. Results: `solved`, `close`, `wrong`. Wrong costs 15 points.
+Keyword rubric first (`solve` groups, `partial` groups). LLM only when the rubric doesn't match. Results: `solved`, `close`, `wrong`. Wrong costs 15 points. Close costs 5 points: enough that players can't probe for the answer by submitting half theories for free, small enough that the encouraging "Close" message still feels like progress.
 
 ## Scoring (plain code, never AI)
 
-`score = 100 - 6 x questionsOverPar - 15 x wrongAnswers - 3 x guesses - 5 x hints + 5 x hunchesChecked`, clamped 0 to 100. Giving up scores 0.
+`score = 100 - 6 x questionsOverPar - 15 x wrongAnswers - 5 x closeAnswers - 3 x guesses - 5 x hints + 5 x hunchesChecked`, clamped 0 to 100. Giving up scores 0. Flags never change the score.
 
 ## V1 feature list
 
 - Case library and daily case (`Askhole #N`)
 - Case screen: facts, hunches, question list with branching, not counted log, coaching toggle
 - Hint ladder (3 hints, 5 points each)
-- "That's not fair" flag on every answer, with a review queue
+- "That's not fair" flag on every answer, with a review queue. A flag does not change the score or uncount the question (otherwise players flag every answer they dislike and flags stop meaning anything). The confirmation copy is "Thanks. We'll review this answer." Upheld flags are fixed in the case (descriptions, phrasings) for future players.
 - Write conclusion, give up, leave case
 - Debrief: stats, share card (spoiler free squares), how others did (hidden until 50 solves), shape of thinking map, your path, work on next, strong path
 - Progress: question habits, questions to solve trend, solved by type
