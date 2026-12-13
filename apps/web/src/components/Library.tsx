@@ -33,7 +33,7 @@ export const Library = () => {
           <div className="grid3">
             {cases.map((c) => (
               <Link key={c.id} href={`/cases/${c.id}`} className="card cc">
-                <span className="mono">{`${kindCopy(c).short} · ${categoryLabel(c)}`.toUpperCase()}</span>
+                <span className={`pill cat-${c.category}`}>{`${kindCopy(c).short} · ${categoryLabel(c)}`.toUpperCase()}</span>
                 <h2>{c.title}</h2>
                 <p>{c.observation}</p>
                 <span className="meta">

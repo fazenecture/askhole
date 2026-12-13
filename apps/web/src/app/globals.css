@@ -1,6 +1,6 @@
 /* Ported from docs/prototype.html. A lab notebook you think in: plain paper, ink navy,
    blue for leads, highlighter yellow for hunches. */
-:root{color-scheme:light dark;--bg:light-dark(#FDFDFB,#12161D);--card:light-dark(#FFFFFF,#1A2029);--line:light-dark(#DCE2EA,#2C3440);--ink:light-dark(#1B2430,#E6EAF0);--soft:light-dark(#4A5568,#A9B3C2);--blue:light-dark(#1F4FA0,#7FA8F0);--onBlue:light-dark(#FFFFFF,#12161D);--blueBg:light-dark(#EAF0FA,#1D2A40);--grey:light-dark(#F3F4F6,#262C35);--yel:light-dark(#FFF6CC,#3A3212);--yelLine:light-dark(#E5D48A,#6B5A1E);--yelInk:light-dark(#6B5200,#E8CF7A);--gold:#C99A00;--green:light-dark(#1F6E4A,#7ED3A8);--red:light-dark(#B44B1C,#F0A07A)}
+:root{color-scheme:light dark;--bg:light-dark(#F7F7F2,#12161D);--card:light-dark(#FFFFFF,#1A2029);--line:light-dark(#E4E6EB,#2C3440);--ink:light-dark(#1B2430,#E6EAF0);--soft:light-dark(#5B6472,#A9B3C2);--blue:light-dark(#2F6BFF,#7FA8FF);--blueDeep:light-dark(#1F4FCF,#4F7FE8);--onBlue:light-dark(#FFFFFF,#12161D);--blueBg:light-dark(#EAF0FF,#1D2A45);--grey:light-dark(#F0F1F4,#262C35);--yel:light-dark(#FFF3C2,#3A3212);--yelLine:light-dark(#F2D46B,#6B5A1E);--yelInk:light-dark(#6B5200,#E8CF7A);--sun:#FFD84D;--sunDeep:#D9B21F;--gold:#F5B800;--green:light-dark(#138A50,#7ED3A8);--greenBg:light-dark(#DDF6E9,#173326);--orange:#FF7A2F;--orangeBg:light-dark(#FFE7D6,#3A2416);--red:light-dark(#C0392B,#F0A07A);--purpleBg:light-dark(#F1EAFF,#2A2140);--purple:light-dark(#6B3FC4,#C4A8FF)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color:var(--ink);font:15px/1.5 var(--sans),system-ui,sans-serif;background:var(--bg);overflow-x:clip;min-height:100vh}
 button,input,textarea{font:inherit;color:inherit}
@@ -239,3 +239,74 @@ dialog::backdrop{background:rgba(18,22,29,.6)}
 .solvedCard span{color:var(--soft);font-size:14px}
 @media(prefers-reduced-motion:no-preference){.tick{stroke-dasharray:24;stroke-dashoffset:24;animation:draw .45s ease-out .2s forwards}}
 @keyframes draw{to{stroke-dashoffset:0}}
+
+
+/* Playful theme: rounded type, bright colour, chunky buttons that press in. */
+body{font-weight:600}
+h1,h2,.title,.logo{font-weight:900;letter-spacing:-.01em}
+.top{background:var(--card);border-bottom:2px solid var(--line)}
+.logo{font-size:20px}
+.card{border:2px solid var(--line);border-radius:18px}
+.btn{border-radius:14px;border:2px solid var(--line);font-weight:800;box-shadow:0 4px 0 var(--line);transition:transform .08s ease,box-shadow .08s ease,background-color .15s ease}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:var(--onBlue);box-shadow:0 4px 0 var(--blueDeep)}
+.btn.pri:active:not(:disabled){box-shadow:0 1px 0 var(--blueDeep)}
+.btn.dark{background:var(--sun);border-color:var(--sun);color:#1B2430;box-shadow:0 4px 0 var(--sunDeep)}
+.btn.dark:active:not(:disabled){box-shadow:0 1px 0 var(--sunDeep)}
+.btn.danger{color:var(--red)}
+.btn:disabled{box-shadow:none}
+.chip{border:2px solid var(--line);font-weight:700;box-shadow:0 2px 0 var(--line)}
+.mono{font-weight:600}
+
+/* Library */
+.feat{background:var(--sun);color:#1B2430;border:0;border-radius:24px;box-shadow:0 6px 0 var(--sunDeep)}
+.feat .mono{color:#5C4600}
+.feat p{color:#4A3A00;font-weight:700}
+.feat .btn{background:#1B2430;color:#FFFFFF;border:0;box-shadow:0 4px 0 #000000;min-height:52px;padding:0 24px;font-size:16px}
+.cc{border-radius:20px;box-shadow:0 4px 0 var(--line)}
+.cc:hover{border-color:var(--blue);box-shadow:0 6px 0 var(--blue)}
+.cc h2{font-size:19px}
+.cc .meta{border-top:2px solid var(--grey)}
+.pill{align-self:flex-start;font-size:11px;font-weight:900;letter-spacing:.03em;border-radius:7px;padding:3px 8px;background:var(--grey);color:var(--soft)}
+.cat-dailyLife{background:var(--orangeBg);color:light-dark(#B3470F,#FFB98A)}
+.cat-shopping{background:var(--orangeBg);color:light-dark(#B3470F,#FFB98A)}
+.cat-work,.cat-product,.cat-business{background:var(--blueBg);color:var(--blueDeep)}
+.cat-money,.cat-trading{background:var(--purpleBg);color:var(--purple)}
+
+/* Case */
+.obs h1{font-size:clamp(21px,2.8vw,28px)}
+.troot{background:#1B2430;color:#FFFFFF;border:0;border-radius:14px}
+.troot .mono{color:var(--sun)}
+.ask input{border:2px solid var(--line);border-radius:14px;background:var(--bg);font-weight:700}
+.ask input:focus{border-color:var(--blue)}
+.ask .btn{min-height:50px}
+.resp{border-radius:16px}
+.stamped{position:relative;padding-top:20px;margin-top:10px}
+.stamp{position:absolute;top:-12px;right:14px;transform:rotate(3deg);font-size:13px;font-weight:900;letter-spacing:.02em;border-radius:9px;padding:3px 10px;background:var(--grey);color:var(--soft)}
+.r-useful{background:var(--blueBg);border:2px solid var(--blue)}
+.r-useful .stamp{background:var(--blue);color:var(--onBlue);box-shadow:0 3px 0 var(--blueDeep)}
+.r-no{background:var(--card);border:2px solid var(--line)}
+.r-no .stamp{background:#9AA2AE;color:#FFFFFF}
+.r-warn{border:2px solid var(--yelLine)}
+.r-warn .stamp{background:var(--sun);color:#1B2430;box-shadow:0 3px 0 var(--sunDeep)}
+.r-pending{border:2px dashed var(--blue)}
+.fact.new{border-radius:8px}
+.hunch{border-radius:14px}
+.tag{border-radius:6px;font-weight:800}
+.t-lead{background:var(--blue)}
+.t-key{background:var(--sun)}
+.coach{border-radius:12px;border:2px solid var(--blueBg)}
+.node.sel{border:2px solid var(--blue)}
+.kids{border-left:3px solid var(--blue)}
+.milestone{border-top:2px dashed currentColor}
+
+/* Conclusion and debrief */
+textarea{border-radius:14px;font-weight:700}
+.conf button[aria-pressed=true]{box-shadow:0 4px 0 var(--blueDeep)}
+.debTop h1{font-size:clamp(28px,3.6vw,40px)}
+.stat{border-radius:18px;box-shadow:0 4px 0 var(--line)}
+.stat b{font-family:var(--sans),system-ui,sans-serif;font-weight:900;font-size:30px}
+.stat:last-child b{color:var(--blue)}
+.ass{background:var(--yel)}
+.toast{border-radius:14px}
+@media(prefers-color-scheme:dark){.logo svg{border-radius:9px;box-shadow:0 0 0 2px #3A4352}}

@@ -27,6 +27,10 @@ const ANGLES = [
   { label: 'What changed?', start: 'What changed ' },
 ];
 
+const STAMP = {
+  useful: 'LEAD!', noLead: 'DEAD END', tooBroad: 'TOO BROAD', guess: 'HUNCH SAVED', cantCheck: "CAN'T CHECK", repeat: 'ASKED ALREADY',
+};
+
 const RESPONSE_CLASS = {
   useful: 'r-useful', noLead: 'r-no', repeat: 'r-no', tooBroad: 'r-warn', guess: 'r-warn', cantCheck: 'r-warn',
 };
@@ -292,7 +296,8 @@ export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
                 {busy === 'hint' && <PendingAnswer label="Getting your hint" />}
                 {busy === 'giveUp' && <PendingAnswer label="Opening the answer" />}
                 {last && !busy && (
-                  <div key={last.seq} className={`resp rise ${RESPONSE_CLASS[last.state]}`}>
+                  <div key={last.seq} className={`resp rise stamped ${RESPONSE_CLASS[last.state]}`}>
+                    <span className="stamp" aria-hidden="true">{STAMP[last.state]}</span>
                     <div className="asked">You asked: {last.question}</div>
                     {last.fact && <div className="fAnswer">{last.fact.answer}</div>}
                     <div>{responseLine({ answer: last })}</div>
