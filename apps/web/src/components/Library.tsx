@@ -4,13 +4,14 @@ import Link from 'next/link';
 import { api } from '../lib/api';
 import { useLoad } from '../lib/hooks';
 import { categoryLabel, difficultyLabel, kindCopy } from '../lib/labels';
+import { groupCases } from '../lib/library';
 import { Notice } from './Notice';
 import { LibrarySkeleton } from './Skeleton';
 import { TopBar } from './TopBar';
 
 export const Library = () => {
   const { data: cases, error, retry } = useLoad({ load: api.fetchCases });
-  const featured = cases?.[0];
+  const { featured, sections } = groupCases({ cases: cases ?? [] });
 
   return (
     <>
@@ -23,26 +24,29 @@ export const Library = () => {
           <div className="feat">
             <div>
               <div className="mono">
-                {['Start here', kindCopy(featured).short, categoryLabel(featured), difficultyLabel(featured), `Par ${featured.par}`].join(' · ').toUpperCase()}
+                {['Start here', categoryLabel(featured), difficultyLabel(featured)].join(' · ').toUpperCase()}
               </div>
               <h1>{featured.observation}</h1>
               <p>{kindCopy(featured).tagline}</p>
             </div>
             <Link href={`/cases/${featured.id}`} className="btn">Start case</Link>
           </div>
-          <div className="grid3">
-            {cases.map((c) => (
-              <Link key={c.id} href={`/cases/${c.id}`} className="card cc">
-                <span className={`pill cat-${c.category}`}>{`${kindCopy(c).short} · ${categoryLabel(c)}`.toUpperCase()}</span>
-                <h2>{c.title}</h2>
-                <p>{c.observation}</p>
-                <span className="meta">
-                  <span>{difficultyLabel(c)} · par {c.par}</span>
-                  <span>Play</span>
-                </span>
-              </Link>
-            ))}
-          </div>
+          {sections.map((section) => (
+            <section key={section.key} className="shelf" aria-labelledby={`shelf-${section.key}`}>
+              <div className="shelfHead">
+                <h2 id={`shelf-${section.key}`}>{section.title}</h2>
+                <span>{section.blurb}</span>
+              </div>
+              <div className="shelfRow">
+                {section.cases.map((c) => (
+                  <Link key={c.id} href={`/cases/${c.id}`} className={`card mini cat-${section.key === 'mystery' ? 'mystery' : c.category}`}>
+                    <h3>{c.title}</h3>
+                    <span className="meta">{difficultyLabel(c)} · par {c.par}</span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          ))}
         </main>
       )}
     </>
