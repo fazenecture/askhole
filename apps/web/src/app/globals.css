@@ -368,3 +368,6 @@ textarea:focus{border-color:var(--blue);outline:3px solid var(--blueBg);outline-
   .stat{border-right:0;border-bottom:1px solid var(--line)}
 }
 @media(prefers-color-scheme:dark){.logo svg{border-radius:9px;box-shadow:0 0 0 2px #3A4352}}
+.caseBar{margin:0 0 4px;gap:8px}
+.back{padding:0 12px 0 6px;margin-left:-6px}
+.caseTools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}

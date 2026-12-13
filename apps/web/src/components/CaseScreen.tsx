@@ -10,6 +10,7 @@ import {
   addAnswer, canConclude, coachLine, countedAnswers, isCapped, MAX_QUESTION_LENGTH, milestoneLine, newPlay, responseLine,
 } from '../lib/play';
 import { clearPlay, loadCoaching, loadIntroSeen, loadPlay, saveCoaching, saveIntroSeen, savePlay } from '../lib/storage';
+import { BackIcon } from './BackIcon';
 import { ConcludeScreen } from './ConcludeScreen';
 import { Dialog } from './Dialog';
 import { HintList, Notebook } from './Notebook';
@@ -254,6 +255,18 @@ export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
         />
       ) : (
         <main className="wrap">
+          <div className="row caseBar">
+            <button type="button" className="btn ghost back" onClick={askToLeave}><BackIcon />All cases</button>
+            <div className="caseTools">
+              <button type="button" className="switch" aria-pressed={coachingOn} onClick={() => toggleCoaching({ on: !coachingOn })}>
+                <i />Coaching
+              </button>
+              <button type="button" className="btn ghost danger" disabled={busy !== null} onClick={() => setConfirming('giveUp')}>
+                <span className="wide">Give up and see the answer</span>
+                <span className="narrow">Give up</span>
+              </button>
+            </div>
+          </div>
           <div className="obs">
             <div className="label">{kindCopy(theCase).label}</div>
             <h1>{theCase.observation}</h1>
@@ -360,14 +373,6 @@ export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
                   </>
                 )}
               </form>
-              <div className="panelFoot">
-                <button type="button" className="switch" aria-pressed={coachingOn} onClick={() => toggleCoaching({ on: !coachingOn })}>
-                  <i />Coaching
-                </button>
-                <button type="button" className="link danger" disabled={busy !== null} onClick={() => setConfirming('giveUp')}>
-                  Give up and see the answer
-                </button>
-              </div>
             </section>
           </div>
         </main>
