@@ -1,0 +1,197 @@
+{
+  "id": "officereturn",
+  "title": "Back to office, 5 days",
+  "kind": "statement",
+  "category": "work",
+  "difficulty": "medium",
+  "par": 5,
+  "observation": "Your boss announces in the team meeting: \"Productivity has dropped since we went hybrid, so from next month everyone is in office 5 days a week.\"",
+  "roleLine": "You're on the team. You can ask your boss, check the team dashboards, and talk to HR and other teams.",
+  "shortLabel": "Productivity drop, 5 days back",
+  "hiddenCause": "The drop is real but hybrid didn't cause it. Productivity here means tickets closed per week, and only the support team's number fell. It fell in August, when two senior support people left and were not replaced, five months after hybrid began in March. People close the same number of tickets on office days and home days.",
+  "rubric": {
+    "solve": [
+      [
+        "two",
+        "left",
+        "resigned",
+        "quit",
+        "headcount",
+        "short staffed",
+        "understaffed",
+        "attrition",
+        "replaced",
+        "people leaving",
+        "seniors"
+      ]
+    ],
+    "partial": [
+      [
+        "support",
+        "one team",
+        "tickets",
+        "august"
+      ]
+    ],
+    "partialMessage": "Close. You found where and when it dropped. What else changed at that time?"
+  },
+  "hints": [
+    "Ask how productivity is being measured.",
+    "Ask when the drop started, and compare it with when hybrid began.",
+    "Ask what else changed in that team around the time of the drop."
+  ],
+  "idealPath": [
+    "How is productivity measured here?",
+    "Which teams saw the drop?",
+    "When did the drop start compared with going hybrid?",
+    "What else changed in that team at that time?"
+  ],
+  "published": true,
+  "facts": [
+    {
+      "id": "metric",
+      "description": "How productivity is being measured: which number or dashboard the boss is looking at",
+      "answer": "It is tickets closed per week, from the support dashboard.",
+      "shortFact": "Measured as tickets closed per week",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "metric",
+        "measure",
+        "kpi"
+      ],
+      "phrasings": [
+        "How is productivity measured?",
+        "Which number shows the drop?",
+        "What metric are we looking at?"
+      ]
+    },
+    {
+      "id": "whichteam",
+      "description": "Which teams saw the drop in productivity and which did not",
+      "answer": "Only the support team's number fell. Engineering and sales are flat or up.",
+      "shortFact": "Only support's numbers fell",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "team",
+        "which team",
+        "everyone"
+      ],
+      "phrasings": [
+        "Did every team drop?",
+        "Which team saw the fall?",
+        "Are engineering and sales also down?"
+      ]
+    },
+    {
+      "id": "when",
+      "description": "When the drop started compared with when hybrid work began",
+      "answer": "Hybrid started in March. The drop started in August.",
+      "shortFact": "Hybrid began in March, drop began in August",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "when",
+        "since",
+        "timeline"
+      ],
+      "phrasings": [
+        "When did the drop start?",
+        "When did we go hybrid?",
+        "Did productivity fall right after hybrid began?"
+      ]
+    },
+    {
+      "id": "headcount",
+      "description": "Changes in the affected team's people: resignations, exits, hiring and headcount",
+      "answer": "Two senior support people left in August and have not been replaced. The team went from 8 to 6.",
+      "shortFact": "Two seniors left in August, not replaced",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "left",
+        "resigned",
+        "headcount",
+        "hiring"
+      ],
+      "phrasings": [
+        "Did anyone leave the support team?",
+        "Has the team size changed?",
+        "Were any resignations not backfilled?"
+      ]
+    },
+    {
+      "id": "officevshome",
+      "description": "Output on office days compared with work from home days",
+      "answer": "Tickets closed per person are the same on office days and home days.",
+      "shortFact": "Same output at home and in office",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "home",
+        "office days",
+        "wfh days"
+      ],
+      "phrasings": [
+        "Do people close fewer tickets at home?",
+        "How does output compare on office and home days?",
+        "Is the WFH day output lower?"
+      ]
+    },
+    {
+      "id": "volume",
+      "description": "How many tickets come in: incoming demand compared with last year",
+      "answer": "Incoming tickets are steady, about the same as last year.",
+      "shortFact": "Incoming tickets steady",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "volume",
+        "incoming",
+        "demand"
+      ],
+      "phrasings": [
+        "Are more tickets coming in?",
+        "Has the ticket volume changed?",
+        "Is demand higher than last year?"
+      ]
+    },
+    {
+      "id": "tools",
+      "description": "Changes to software tools or work processes this year",
+      "answer": "No tool or process changes this year.",
+      "shortFact": "No tool or process changes",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "tool",
+        "process",
+        "software"
+      ],
+      "phrasings": [
+        "Did we change any tools?",
+        "Was there a new process introduced?",
+        "Did the ticketing software change?"
+      ]
+    },
+    {
+      "id": "decision",
+      "description": "Who decided the 5 day office rule and whether it applies to the whole company",
+      "answer": "The leadership team decided it, and it applies to every team.",
+      "shortFact": "Leadership decided, applies to all teams",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "decided",
+        "policy",
+        "company wide"
+      ],
+      "phrasings": [
+        "Who made this decision?",
+        "Does the 5 day rule apply to everyone?",
+        "Is this a company wide policy?"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "id": "ctcoffer",
+  "title": "The 12 LPA offer",
+  "kind": "statement",
+  "category": "work",
+  "difficulty": "medium",
+  "par": 5,
+  "observation": "A recruiter calls with an offer: \"It's 12 LPA CTC. That's a 50% hike on your current 8 LPA.\"",
+  "roleLine": "You're the candidate. You can ask the recruiter, read the offer letter and talk to a friend who works there.",
+  "shortLabel": "12 LPA CTC offer",
+  "hiddenCause": "The 12 LPA is not what you would earn. Only 8.9 lakh of it is fixed salary. The rest is 1.8 lakh of variable pay, of which the company paid only 60% last year, a 1 lakh joining bonus you must return if you leave within a year, and employer PF and insurance. Against your current 8 LPA, which is all fixed, the real hike is about 11 to 15%, not 50%.",
+  "rubric": {
+    "solve": [
+      [
+        "variable",
+        "bonus",
+        "fixed",
+        "in hand",
+        "inhand",
+        "take home",
+        "takehome",
+        "joining",
+        "pf",
+        "one time",
+        "onetime",
+        "components",
+        "breakup",
+        "not 50"
+      ]
+    ],
+    "partial": [
+      [
+        "tax",
+        "deduction",
+        "less",
+        "lower",
+        "smaller"
+      ]
+    ],
+    "partialMessage": "Close. Something is smaller than it looks, but which parts of the 12 make it smaller?"
+  },
+  "hints": [
+    "Ask what the 12 is made of.",
+    "Some parts of a CTC are only paid if something happens.",
+    "Ask how much of it is fixed, and compare that with what you earn now."
+  ],
+  "idealPath": [
+    "What is the fixed part of the 12 LPA?",
+    "How much is variable, and how much was actually paid last year?",
+    "Is any part paid only once?",
+    "Is my current 8 LPA all fixed?"
+  ],
+  "published": true,
+  "facts": [
+    {
+      "id": "breakup",
+      "description": "How the 12 LPA CTC is split into fixed salary, variable pay, joining bonus, employer PF, gratuity and insurance",
+      "answer": "Fixed salary is 8.9 lakh. The rest is 1.8 lakh variable pay, a 1 lakh joining bonus, about 25,000 employer PF and gratuity, and 25,000 for insurance.",
+      "shortFact": "Fixed is only 8.9 of the 12 lakh",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "breakup",
+        "fixed",
+        "components",
+        "structure"
+      ],
+      "phrasings": [
+        "What is the breakup of the CTC?",
+        "How much of the 12 lakh is fixed salary?",
+        "What are the components of this offer?"
+      ]
+    },
+    {
+      "id": "variable",
+      "description": "How the variable pay works, whether it is guaranteed, and how much of it the company actually paid out last year",
+      "answer": "Variable pay is 1.8 lakh, paid once a year based on company and personal targets. Last year the company paid 60% of it.",
+      "shortFact": "Variable pay: only 60% paid out last year",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "variable",
+        "bonus",
+        "performance",
+        "guaranteed"
+      ],
+      "phrasings": [
+        "Is the variable pay guaranteed?",
+        "How much variable was paid out last year?",
+        "How is the performance bonus decided?"
+      ]
+    },
+    {
+      "id": "joining",
+      "description": "The joining bonus: whether it is paid once and whether it has to be returned if you leave early",
+      "answer": "The 1 lakh joining bonus is paid once, in the first month. You must return it if you leave within 12 months.",
+      "shortFact": "1 lakh joining bonus, returned if you leave in a year",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "joining",
+        "one time",
+        "clawback",
+        "return"
+      ],
+      "phrasings": [
+        "Is there a joining bonus in this?",
+        "Do I have to return the joining bonus if I leave?",
+        "Is any part of the CTC paid only once?"
+      ]
+    },
+    {
+      "id": "inhand",
+      "description": "The monthly take home salary that reaches the bank account after tax and deductions",
+      "answer": "Around 62,000 a month after tax, PF and professional tax.",
+      "shortFact": "In hand about 62,000 a month",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "in hand",
+        "take home",
+        "monthly"
+      ],
+      "phrasings": [
+        "What will my in hand salary be every month?",
+        "How much reaches my account monthly?",
+        "What is the take home after tax?"
+      ]
+    },
+    {
+      "id": "current",
+      "description": "The candidate's own current salary: how much of the current 8 LPA is fixed and how much is variable",
+      "answer": "Your current 8 LPA is all fixed, with no variable pay.",
+      "shortFact": "Your current 8 LPA is all fixed",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "current",
+        "present",
+        "existing"
+      ],
+      "phrasings": [
+        "Is my current 8 LPA all fixed?",
+        "How is my present salary structured?",
+        "Does my current package have any variable part?"
+      ]
+    },
+    {
+      "id": "hikecycle",
+      "description": "When salary revisions happen at the new company and the usual hike percentage",
+      "answer": "Revisions happen every April. The average hike last year was 9%.",
+      "shortFact": "Yearly revision in April, about 9%",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "appraisal",
+        "revision",
+        "increment"
+      ],
+      "phrasings": [
+        "When is the appraisal cycle?",
+        "How much is the yearly increment usually?",
+        "When will my salary be revised next?"
+      ]
+    },
+    {
+      "id": "notice",
+      "description": "The notice period and the joining date they expect",
+      "answer": "Notice period is 60 days. They want you to join within 30 days.",
+      "shortFact": "60 day notice, join in 30 days",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "notice",
+        "joining date"
+      ],
+      "phrasings": [
+        "What is the notice period there?",
+        "How soon do they want me to join?",
+        "What is the expected joining date?"
+      ]
+    },
+    {
+      "id": "benefits",
+      "description": "Other benefits: leave, work from home policy, and health cover for family",
+      "answer": "24 days of leave, hybrid work, and health cover for you and your parents.",
+      "shortFact": "24 leaves, hybrid work, family health cover",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "leave",
+        "wfh",
+        "health",
+        "insurance"
+      ],
+      "phrasings": [
+        "How many leaves do I get?",
+        "Is it work from home or office?",
+        "Does the health insurance cover my parents?"
+      ]
+    },
+    {
+      "id": "role",
+      "description": "The job title, level, team and responsibilities in the new role",
+      "answer": "Senior developer in the payments team, the same level as your current role.",
+      "shortFact": "Same level role, payments team",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "role",
+        "title",
+        "team",
+        "designation"
+      ],
+      "phrasings": [
+        "What is the designation?",
+        "Which team will I join?",
+        "Is this a promotion in level?"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 {
   "id": "sixamclass",
   "title": "The empty 6 AM class",
+  "kind": "mystery",
   "category": "dailyLife",
   "difficulty": "easy",
   "par": 4,
@@ -49,7 +50,7 @@
     "What changed about getting here in January?",
     "Did parking rules or costs change?"
   ],
-  "published": true,
+  "published": false,
   "facts": [
     {
       "id": "parking",

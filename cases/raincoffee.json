@@ -1,6 +1,7 @@
 {
   "id": "raincoffee",
   "title": "Rain and cold coffee",
+  "kind": "mystery",
   "category": "dailyLife",
   "difficulty": "medium",
   "par": 5,

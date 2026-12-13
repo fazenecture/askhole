@@ -1,0 +1,195 @@
+{
+  "id": "metroflat",
+  "title": "The metro is coming",
+  "kind": "statement",
+  "category": "money",
+  "difficulty": "hard",
+  "par": 6,
+  "observation": "A property agent shows you a 2 BHK in a new society and says: \"Prices here will double in 3 years. The metro is coming.\"",
+  "roleLine": "You're thinking of buying. You can ask the agent, check government and metro announcements, and talk to people who live in the area.",
+  "shortLabel": "Metro is coming, prices double",
+  "hiddenCause": "The metro line is approved but has no tender and no construction date, and the nearest planned station is about 4 km away. The same metro was promised here in 2019, and prices since then have risen about 4% a year, not doubled. With 3,000 new flats being built nearby, a doubling in 3 years has little to stand on.",
+  "rubric": {
+    "solve": [
+      [
+        "approved",
+        "no tender",
+        "not started",
+        "no date",
+        "4 km",
+        "far",
+        "2019",
+        "before",
+        "promised",
+        "4%",
+        "slow"
+      ]
+    ],
+    "partial": [
+      [
+        "metro"
+      ]
+    ],
+    "partialMessage": "Close. You're onto the metro, but what exactly is its status, and how close is it?"
+  },
+  "hints": [
+    "Ask what stage the metro project is at.",
+    "Ask how far the nearest station would be from this flat.",
+    "Ask whether this promise has been made before, and what prices did then."
+  ],
+  "idealPath": [
+    "What stage is the metro project at?",
+    "Where would the nearest station be?",
+    "Has this metro been promised before?",
+    "How have prices here moved over the last five years?"
+  ],
+  "published": true,
+  "facts": [
+    {
+      "id": "stage",
+      "description": "The current status of the metro project: approved, tendered, under construction, or a completion date",
+      "answer": "The line was approved in 2022. No tender has been issued and there is no construction date.",
+      "shortFact": "Metro approved, no tender, no date",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "status",
+        "stage",
+        "construction",
+        "tender"
+      ],
+      "phrasings": [
+        "What stage is the metro at?",
+        "Has metro construction started?",
+        "Is there a completion date for the metro?"
+      ]
+    },
+    {
+      "id": "distance",
+      "description": "Where the nearest planned metro station is and how far it is from this society",
+      "answer": "The nearest planned station is about 4 km away.",
+      "shortFact": "Nearest planned station is 4 km away",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "station",
+        "distance",
+        "how far"
+      ],
+      "phrasings": [
+        "How far is the nearest metro station?",
+        "Where will the station be?",
+        "Is the metro stop walking distance?"
+      ]
+    },
+    {
+      "id": "history",
+      "description": "Whether a metro was promised for this area before, and when",
+      "answer": "The same line was announced in 2019 too. Builders here have used it in their ads since then.",
+      "shortFact": "Same metro was promised in 2019",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "before",
+        "promised",
+        "announced"
+      ],
+      "phrasings": [
+        "Was this metro announced before?",
+        "Have builders promised the metro earlier?",
+        "When was the metro first talked about?"
+      ]
+    },
+    {
+      "id": "pricetrend",
+      "description": "How property prices in this area have moved over the past years",
+      "answer": "Prices rose about 4% a year since 2019, about 22% in total.",
+      "shortFact": "Prices up about 4% a year since 2019",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "prices",
+        "appreciation",
+        "trend",
+        "rate"
+      ],
+      "phrasings": [
+        "How have prices moved here in five years?",
+        "What was the rate per square foot in 2019?",
+        "How fast do prices rise in this area?"
+      ]
+    },
+    {
+      "id": "supply",
+      "description": "How many new flats and societies are being built nearby",
+      "answer": "Four more societies with about 3,000 flats are under construction within 2 km.",
+      "shortFact": "3,000 new flats being built nearby",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "supply",
+        "new projects",
+        "construction nearby"
+      ],
+      "phrasings": [
+        "How many new projects are coming nearby?",
+        "Are other societies being built around here?",
+        "How much new supply is in this area?"
+      ]
+    },
+    {
+      "id": "agentpay",
+      "description": "How the agent earns money from this sale",
+      "answer": "The agent gets 1% of the price from the builder on each sale.",
+      "shortFact": "Agent earns 1% from the builder",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "commission",
+        "brokerage",
+        "agent"
+      ],
+      "phrasings": [
+        "How does the agent get paid?",
+        "Does the agent earn a commission from the builder?",
+        "What does the agent make on this sale?"
+      ]
+    },
+    {
+      "id": "possession",
+      "description": "Possession status and the builder's track record",
+      "answer": "Ready to move in. The builder has delivered 5 projects on time.",
+      "shortFact": "Ready to move, builder delivers on time",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "possession",
+        "builder",
+        "delivery"
+      ],
+      "phrasings": [
+        "Is the flat ready to move in?",
+        "Has this builder delivered on time before?",
+        "When is possession?"
+      ]
+    },
+    {
+      "id": "rent",
+      "description": "What similar flats in the society rent for",
+      "answer": "Similar flats rent for about ₹22,000 a month.",
+      "shortFact": "Similar flats rent for about ₹22,000",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "rent",
+        "rental",
+        "yield"
+      ],
+      "phrasings": [
+        "What would this flat rent for?",
+        "How much rent do similar flats get?",
+        "What is the rental yield here?"
+      ]
+    }
+  ]
+}

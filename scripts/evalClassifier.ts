@@ -81,7 +81,7 @@ class EvalClassifierService extends ClassifierService {
   }
 
   protected async fetchClassifierCaseDbById(): Promise<IClassifierCaseRow> {
-    return { id: this.caseFile.id, observation: this.caseFile.observation };
+    return { id: this.caseFile.id, kind: this.caseFile.kind, observation: this.caseFile.observation };
   }
 
   protected async fetchFactsDbByCaseId(): Promise<IClassifierFactRow[]> {

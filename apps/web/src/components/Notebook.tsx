@@ -33,7 +33,7 @@ export const Notebook = ({ play }: { play: IPlay }) => {
         <h2 className="mono">MY HUNCHES{play.hunches.length > 0 && ` · ${checked} OF ${play.hunches.length} CHECKED`}</h2>
         {play.hunches.map((hunch) => <HunchItem key={hunch.id} hunch={hunch} />)}
         {!play.hunches.length && (
-          <div className="a"><span>When you guess a cause, it&apos;s saved here. It gets struck out once a question checks it.</span></div>
+          <div className="a"><span>When you guess an answer, it&apos;s saved here. It gets struck out once a question checks it.</span></div>
         )}
       </div>
     </section>

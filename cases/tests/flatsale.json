@@ -1,0 +1,226 @@
+{
+  "caseId": "flatsale",
+  "questions": [
+    {
+      "question": "Does the whole store have 70% off?",
+      "state": "useful",
+      "factId": "coverage"
+    },
+    {
+      "question": "Which racks are at 70?",
+      "state": "useful",
+      "factId": "coverage"
+    },
+    {
+      "question": "What is the discount on the other items?",
+      "state": "useful",
+      "factId": "coverage"
+    },
+    {
+      "question": "sab kuch 70% off hai kya?",
+      "state": "useful",
+      "factId": "coverage"
+    },
+    {
+      "question": "Was the price on this tag higher before?",
+      "state": "useful",
+      "factId": "mrp"
+    },
+    {
+      "question": "What did this shirt cost in September?",
+      "state": "useful",
+      "factId": "mrp"
+    },
+    {
+      "question": "Did the MRP go up before the sale?",
+      "state": "useful",
+      "factId": "mrp"
+    },
+    {
+      "question": "Was this sale on last weekend?",
+      "state": "useful",
+      "factId": "duration"
+    },
+    {
+      "question": "How many weeks has the banner been up?",
+      "state": "useful",
+      "factId": "duration"
+    },
+    {
+      "question": "Is today really the last day?",
+      "state": "useful",
+      "factId": "duration"
+    },
+    {
+      "question": "How much is this shirt on their website?",
+      "state": "useful",
+      "factId": "online"
+    },
+    {
+      "question": "Can I get it cheaper on the app?",
+      "state": "useful",
+      "factId": "online"
+    },
+    {
+      "question": "What is the price online every day?",
+      "state": "useful",
+      "factId": "online"
+    },
+    {
+      "question": "Can I get my money back on sale items?",
+      "state": "noLead",
+      "factId": "returns"
+    },
+    {
+      "question": "Can I exchange a sale shirt?",
+      "state": "noLead",
+      "factId": "returns"
+    },
+    {
+      "question": "Are these items from an old season?",
+      "state": "noLead",
+      "factId": "quality"
+    },
+    {
+      "question": "Is anything damaged on the sale rack?",
+      "state": "noLead",
+      "factId": "quality"
+    },
+    {
+      "question": "Do any bank cards give more off?",
+      "state": "noLead",
+      "factId": "payment"
+    },
+    {
+      "question": "Is there extra discount on credit card?",
+      "state": "noLead",
+      "factId": "payment"
+    },
+    {
+      "question": "Is the MRP on the sale rack genuine?",
+      "state": "useful",
+      "factId": "mrp"
+    },
+    {
+      "question": "How many items are actually at 70%?",
+      "state": "useful",
+      "factId": "coverage"
+    },
+    {
+      "question": "Is the website cheaper than the store?",
+      "state": "useful",
+      "factId": "online"
+    },
+    {
+      "question": "Will the sale be back next week?",
+      "state": "useful",
+      "factId": "duration"
+    },
+    {
+      "question": "What is the refund rule on discounted items?",
+      "state": "noLead",
+      "factId": "returns"
+    },
+    {
+      "question": "Is it true?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's the catch?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Should I trust this?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's really going on?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Tell me everything",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Explain this to me",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Maybe the MRP is fake",
+      "state": "guess"
+    },
+    {
+      "question": "I think only a few items are on sale",
+      "state": "guess"
+    },
+    {
+      "question": "It's probably a trick",
+      "state": "guess"
+    },
+    {
+      "question": "My guess is the prices were inflated",
+      "state": "guess"
+    },
+    {
+      "question": "Is it because they want to clear stock?",
+      "state": "guess"
+    },
+    {
+      "question": "Probably today only is a lie",
+      "state": "guess"
+    },
+    {
+      "question": "Where is the food court?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What brand is the mall owned by?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What time does the mall close?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Who designed these shirts?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "How many stores are in this mall?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Is everything in the store at 70%?",
+      "state": "repeat",
+      "factId": "coverage",
+      "revealedFactIds": [
+        "coverage"
+      ]
+    },
+    {
+      "question": "Was the MRP changed recently?",
+      "state": "repeat",
+      "factId": "mrp",
+      "revealedFactIds": [
+        "mrp"
+      ]
+    },
+    {
+      "question": "Can I return sale items?",
+      "state": "repeat",
+      "factId": "returns",
+      "revealedFactIds": [
+        "returns"
+      ]
+    },
+    {
+      "question": "Is it cheaper online?",
+      "state": "repeat",
+      "factId": "online",
+      "revealedFactIds": [
+        "online",
+        "coverage"
+      ]
+    }
+  ]
+}

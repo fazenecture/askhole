@@ -1,0 +1,226 @@
+{
+  "caseId": "metroflat",
+  "questions": [
+    {
+      "question": "Has the metro tender been issued?",
+      "state": "useful",
+      "factId": "stage"
+    },
+    {
+      "question": "When will metro work begin?",
+      "state": "useful",
+      "factId": "stage"
+    },
+    {
+      "question": "Is the metro actually under construction?",
+      "state": "useful",
+      "factId": "stage"
+    },
+    {
+      "question": "metro ka kaam shuru hua kya?",
+      "state": "useful",
+      "factId": "stage"
+    },
+    {
+      "question": "How many km to the proposed station?",
+      "state": "useful",
+      "factId": "distance"
+    },
+    {
+      "question": "Can I walk to the metro from here?",
+      "state": "useful",
+      "factId": "distance"
+    },
+    {
+      "question": "Did builders talk about this metro in 2019 too?",
+      "state": "useful",
+      "factId": "history"
+    },
+    {
+      "question": "Is this the first time the metro was announced?",
+      "state": "useful",
+      "factId": "history"
+    },
+    {
+      "question": "How long has this metro been promised?",
+      "state": "useful",
+      "factId": "history"
+    },
+    {
+      "question": "What did flats here cost five years ago?",
+      "state": "useful",
+      "factId": "pricetrend"
+    },
+    {
+      "question": "How much have prices gone up since 2019?",
+      "state": "useful",
+      "factId": "pricetrend"
+    },
+    {
+      "question": "What is the yearly price growth here?",
+      "state": "useful",
+      "factId": "pricetrend"
+    },
+    {
+      "question": "How many flats are being built around here?",
+      "state": "useful",
+      "factId": "supply"
+    },
+    {
+      "question": "Are there more societies coming up nearby?",
+      "state": "useful",
+      "factId": "supply"
+    },
+    {
+      "question": "Does the agent get a cut from the builder?",
+      "state": "useful",
+      "factId": "agentpay"
+    },
+    {
+      "question": "What commission does the agent earn?",
+      "state": "useful",
+      "factId": "agentpay"
+    },
+    {
+      "question": "Can I move in right away?",
+      "state": "noLead",
+      "factId": "possession"
+    },
+    {
+      "question": "What is the builder's delivery record?",
+      "state": "noLead",
+      "factId": "possession"
+    },
+    {
+      "question": "How much would I get as rent?",
+      "state": "noLead",
+      "factId": "rent"
+    },
+    {
+      "question": "What do tenants pay for a 2 BHK here?",
+      "state": "noLead",
+      "factId": "rent"
+    },
+    {
+      "question": "Where exactly is the station planned?",
+      "state": "useful",
+      "factId": "distance"
+    },
+    {
+      "question": "How much new housing is coming within 2 km?",
+      "state": "useful",
+      "factId": "supply"
+    },
+    {
+      "question": "Who pays the agent?",
+      "state": "useful",
+      "factId": "agentpay"
+    },
+    {
+      "question": "Is it ready to move?",
+      "state": "noLead",
+      "factId": "possession"
+    },
+    {
+      "question": "Is it true?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's the catch?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Should I trust this?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's really going on?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Tell me everything",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Explain this to me",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Maybe the metro will never come",
+      "state": "guess"
+    },
+    {
+      "question": "I think the agent is lying",
+      "state": "guess"
+    },
+    {
+      "question": "Probably prices will not double",
+      "state": "guess"
+    },
+    {
+      "question": "It's just a sales pitch",
+      "state": "guess"
+    },
+    {
+      "question": "My guess is the metro is far away",
+      "state": "guess"
+    },
+    {
+      "question": "Is it because he wants commission?",
+      "state": "guess"
+    },
+    {
+      "question": "What is the colour of the building?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Which school is the best in Delhi?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What is the agent's name?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "How tall is the tower?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What is the GDP of India?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What stage is the metro at?",
+      "state": "repeat",
+      "factId": "stage",
+      "revealedFactIds": [
+        "stage"
+      ]
+    },
+    {
+      "question": "How fast do prices rise in this area?",
+      "state": "repeat",
+      "factId": "pricetrend",
+      "revealedFactIds": [
+        "pricetrend"
+      ]
+    },
+    {
+      "question": "What would this flat rent for?",
+      "state": "repeat",
+      "factId": "rent",
+      "revealedFactIds": [
+        "rent"
+      ]
+    },
+    {
+      "question": "How far is the nearest metro station?",
+      "state": "repeat",
+      "factId": "distance",
+      "revealedFactIds": [
+        "distance",
+        "stage"
+      ]
+    }
+  ]
+}

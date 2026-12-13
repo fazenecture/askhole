@@ -4,7 +4,7 @@ The single source of truth for building Askhole. Every build session starts by r
 
 ## What Askhole is
 
-A web app that trains people to ask better questions. A player gets an observation ("Orders in Delhi dropped 18%"), asks questions, collects facts, checks their hunches, then names the cause. The debrief shows the shape of their thinking and what to work on.
+A web app that trains people to ask better questions. Most cases are statements from everyday life ("The offer is 12 LPA CTC", "Flat 70% off"): the player questions what someone told them, collects facts, checks their hunches, then says what the real picture is. Some cases are mysteries ("Orders in Delhi dropped 18%") where the player finds the cause. The debrief shows the shape of their thinking and what to work on.
 
 Reference prototype: the "Askhole prototype" artifact on claude.ai (single HTML file). The case content lives in the "Question Drill case bank" doc.
 
@@ -95,3 +95,9 @@ AI suggested questions, user written cases, live multiplayer, voice, native apps
 ## Content
 
 At least 30 reviewed cases before beta. Each case is a JSON file in `cases/`, validated by `scripts/loadCases.ts`. Every case needs a test set of about 50 questions with expected states.
+
+Each case has a `kind`:
+- `statement` (the main mode): something a boss, salesperson, landlord, ad or friend says. `observation` holds who said it and their exact words, `hiddenCause` holds the real picture with its main catch first. Two or three cases in every ten must be statements that hold up, or hold up only on a condition, so players learn to question rather than to dismiss.
+- `mystery`: something odd happens and the player finds why. We keep only the strongest few live.
+
+The classifier and grader prompts change their framing by kind. The web app labels a statement "What they said" and asks "What's the real picture?" at the end.

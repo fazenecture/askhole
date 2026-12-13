@@ -1,6 +1,7 @@
 {
   "id": "winterbill",
   "title": "The winter electricity bill",
+  "kind": "mystery",
   "category": "dailyLife",
   "difficulty": "medium",
   "par": 5,
@@ -49,7 +50,7 @@
     "Is any of them behaving differently from last year?",
     "Does the geyser switch itself off once the water is hot?"
   ],
-  "published": true,
+  "published": false,
   "facts": [
     {
       "id": "geyser",

@@ -3,6 +3,7 @@ import { CaseDb } from './case.db.js';
 import {
   AnswerStateTypes,
   CaseCategoryTypes,
+  CaseKindTypes,
   DifficultyTypes,
   type ICaseFile,
   type IParseCaseFileReqObj,
@@ -27,6 +28,7 @@ const caseSchema = z
   .object({
     id: z.string().regex(/^[a-z0-9]+$/),
     title: z.string().min(3),
+    kind: z.nativeEnum(CaseKindTypes),
     category: z.nativeEnum(CaseCategoryTypes),
     difficulty: z.nativeEnum(DifficultyTypes),
     par: z.number().int().min(2).max(12),
@@ -63,6 +65,7 @@ export class CaseHelper extends CaseDb {
     return {
       id: row.id,
       title: row.title,
+      kind: row.kind,
       category: row.category,
       difficulty: row.difficulty,
       par: row.par,

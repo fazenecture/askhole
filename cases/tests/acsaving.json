@@ -1,0 +1,226 @@
+{
+  "caseId": "acsaving",
+  "questions": [
+    {
+      "question": "Saving compared to what exactly?",
+      "state": "useful",
+      "factId": "baseline"
+    },
+    {
+      "question": "What was the 60% tested against?",
+      "state": "useful",
+      "factId": "baseline"
+    },
+    {
+      "question": "60% kis AC ke comparison mein hai?",
+      "state": "useful",
+      "factId": "baseline"
+    },
+    {
+      "question": "What conditions was the saving measured under?",
+      "state": "useful",
+      "factId": "baseline"
+    },
+    {
+      "question": "Is my AC at home an inverter one?",
+      "state": "useful",
+      "factId": "yourac"
+    },
+    {
+      "question": "What year is my current AC from?",
+      "state": "useful",
+      "factId": "yourac"
+    },
+    {
+      "question": "What type is the AC I have now?",
+      "state": "useful",
+      "factId": "yourac"
+    },
+    {
+      "question": "What would a 3 star inverter save me?",
+      "state": "useful",
+      "factId": "cheaper"
+    },
+    {
+      "question": "Is there a cheaper model with an inverter?",
+      "state": "useful",
+      "factId": "cheaper"
+    },
+    {
+      "question": "How much is the 3 star inverter AC?",
+      "state": "useful",
+      "factId": "cheaper"
+    },
+    {
+      "question": "How many years to earn back the extra price?",
+      "state": "useful",
+      "factId": "payback"
+    },
+    {
+      "question": "What is the yearly saving of 5 star over 3 star?",
+      "state": "useful",
+      "factId": "payback"
+    },
+    {
+      "question": "Is the 5 star premium worth it?",
+      "state": "useful",
+      "factId": "payback"
+    },
+    {
+      "question": "What is my bill in summer months?",
+      "state": "noLead",
+      "factId": "usage"
+    },
+    {
+      "question": "How long do I run the AC each night?",
+      "state": "noLead",
+      "factId": "usage"
+    },
+    {
+      "question": "How many years warranty on the compressor?",
+      "state": "noLead",
+      "factId": "warranty"
+    },
+    {
+      "question": "Is the unit under warranty?",
+      "state": "noLead",
+      "factId": "warranty"
+    },
+    {
+      "question": "Do I pay for installation?",
+      "state": "noLead",
+      "factId": "install"
+    },
+    {
+      "question": "Is copper piping included in installation?",
+      "state": "noLead",
+      "factId": "install"
+    },
+    {
+      "question": "How many units per year does the star label show?",
+      "state": "noLead",
+      "factId": "label"
+    },
+    {
+      "question": "What does the BEE sticker say?",
+      "state": "noLead",
+      "factId": "label"
+    },
+    {
+      "question": "How much power do I use running it?",
+      "state": "noLead",
+      "factId": "usage"
+    },
+    {
+      "question": "How does the cheaper inverter compare on savings?",
+      "state": "useful",
+      "factId": "cheaper"
+    },
+    {
+      "question": "What does the guarantee cover?",
+      "state": "noLead",
+      "factId": "warranty"
+    },
+    {
+      "question": "Is it true?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's the catch?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Should I trust this?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's really going on?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Tell me everything",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Explain this to me",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Maybe the 60% is fake",
+      "state": "guess"
+    },
+    {
+      "question": "I think he's just trying to sell the expensive one",
+      "state": "guess"
+    },
+    {
+      "question": "Probably all ACs save the same",
+      "state": "guess"
+    },
+    {
+      "question": "It's marketing",
+      "state": "guess"
+    },
+    {
+      "question": "My guess is the 5 star is not worth it",
+      "state": "guess"
+    },
+    {
+      "question": "Is it because he gets a commission?",
+      "state": "guess"
+    },
+    {
+      "question": "What colour options are there?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Who manufactures the compressor?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "How heavy is the indoor unit?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Does the store sell fridges too?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What is the weather forecast for summer?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What is the 60% compared with?",
+      "state": "repeat",
+      "factId": "baseline",
+      "revealedFactIds": [
+        "baseline"
+      ]
+    },
+    {
+      "question": "Is there a cheaper inverter model?",
+      "state": "repeat",
+      "factId": "cheaper",
+      "revealedFactIds": [
+        "cheaper"
+      ]
+    },
+    {
+      "question": "Is installation free?",
+      "state": "repeat",
+      "factId": "install",
+      "revealedFactIds": [
+        "install"
+      ]
+    },
+    {
+      "question": "How old is my current AC?",
+      "state": "repeat",
+      "factId": "yourac",
+      "revealedFactIds": [
+        "yourac",
+        "baseline"
+      ]
+    }
+  ]
+}

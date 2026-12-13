@@ -1,0 +1,190 @@
+{
+  "id": "allinclusive",
+  "title": "All inclusive rent",
+  "kind": "statement",
+  "category": "dailyLife",
+  "difficulty": "medium",
+  "par": 5,
+  "observation": "A landlord showing you a 1 BHK says: \"Rent is ₹18,000 a month, all inclusive. Just two months' deposit.\"",
+  "roleLine": "You're looking for a flat. You can ask the landlord, read the draft rent agreement, and talk to the current tenant and the society office.",
+  "shortLabel": "₹18,000 all inclusive",
+  "hiddenCause": "'All inclusive' covers only rent and water. Electricity comes from the landlord's sub meter at ₹10 a unit, well above the government rate of about ₹7, and society maintenance of ₹2,500 a month is added from the second month. One month of the deposit is kept as painting charges when you leave. The current tenant pays about ₹23,000 a month in all.",
+  "rubric": {
+    "solve": [
+      [
+        "electricity",
+        "maintenance",
+        "not included",
+        "excluded",
+        "extra",
+        "sub meter",
+        "submeter",
+        "per unit",
+        "water only",
+        "23"
+      ]
+    ],
+    "partial": [
+      [
+        "deposit",
+        "painting"
+      ]
+    ],
+    "partialMessage": "Close. That is a catch when you leave. What about every month?"
+  },
+  "hints": [
+    "Ask exactly what 'all inclusive' covers.",
+    "Ask how electricity is billed and at what rate.",
+    "Read what the agreement says about the deposit."
+  ],
+  "idealPath": [
+    "What exactly does 'all inclusive' cover?",
+    "How is electricity billed, and at what rate?",
+    "Is society maintenance included?",
+    "How much of the deposit comes back?"
+  ],
+  "published": true,
+  "facts": [
+    {
+      "id": "covers",
+      "description": "What exactly 'all inclusive' covers: whether rent, water, electricity and maintenance are part of the ₹18,000",
+      "answer": "It covers rent and water only.",
+      "shortFact": "'All inclusive' is rent and water only",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "include",
+        "covers",
+        "all inclusive"
+      ],
+      "phrasings": [
+        "What does all inclusive cover?",
+        "Is electricity included in the rent?",
+        "What is part of the ₹18,000?"
+      ]
+    },
+    {
+      "id": "electricity",
+      "description": "How electricity is billed to the tenant, through which meter, and the rate charged per unit",
+      "answer": "Electricity comes from the landlord's sub meter at ₹10 a unit. The government rate is about ₹7.",
+      "shortFact": "Electricity is ₹10 a unit via sub meter",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "electricity",
+        "meter",
+        "unit rate"
+      ],
+      "phrasings": [
+        "How is electricity charged?",
+        "What is the per unit rate for electricity?",
+        "Is there a separate meter?"
+      ]
+    },
+    {
+      "id": "maintenance",
+      "description": "Society maintenance charges and who pays them",
+      "answer": "A society maintenance charge of ₹2,500 a month is added from the second month.",
+      "shortFact": "₹2,500 maintenance from the second month",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "maintenance",
+        "society charges"
+      ],
+      "phrasings": [
+        "Is maintenance included?",
+        "Who pays the society maintenance?",
+        "How much is the maintenance charge?"
+      ]
+    },
+    {
+      "id": "deposit",
+      "description": "What happens to the deposit when the tenant leaves",
+      "answer": "One month of the deposit is kept as painting charges when you leave.",
+      "shortFact": "One month's deposit kept for painting",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "deposit",
+        "refund",
+        "painting"
+      ],
+      "phrasings": [
+        "How much deposit do I get back?",
+        "Is the deposit fully refundable?",
+        "Are there deductions from the deposit?"
+      ]
+    },
+    {
+      "id": "tenant",
+      "description": "What the current tenant actually pays in total each month",
+      "answer": "The current tenant pays about ₹23,000 a month in all.",
+      "shortFact": "Current tenant pays about ₹23,000 in all",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "tenant",
+        "current tenant",
+        "total"
+      ],
+      "phrasings": [
+        "How much does the current tenant pay in total?",
+        "What is the tenant's monthly bill?",
+        "What does the person living here now pay?"
+      ]
+    },
+    {
+      "id": "lockin",
+      "description": "Agreement length, lock in period and notice period",
+      "answer": "An 11 month agreement with 1 month notice.",
+      "shortFact": "11 month agreement, 1 month notice",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "lock in",
+        "agreement",
+        "notice"
+      ],
+      "phrasings": [
+        "Is there a lock in period?",
+        "How long is the agreement?",
+        "What is the notice period?"
+      ]
+    },
+    {
+      "id": "furnishing",
+      "description": "Furnishing and appliances in the flat",
+      "answer": "Semi furnished: wardrobes, fans, lights and a geyser.",
+      "shortFact": "Semi furnished with a geyser",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "furnished",
+        "appliances"
+      ],
+      "phrasings": [
+        "Is the flat furnished?",
+        "What appliances come with it?",
+        "Is there a geyser?"
+      ]
+    },
+    {
+      "id": "parking",
+      "description": "Parking for the tenant",
+      "answer": "One covered car parking spot is included.",
+      "shortFact": "One covered parking spot included",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "parking",
+        "car"
+      ],
+      "phrasings": [
+        "Is parking included?",
+        "Is there space for my car?",
+        "Do I get covered parking?"
+      ]
+    }
+  ]
+}

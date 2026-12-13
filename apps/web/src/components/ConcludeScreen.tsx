@@ -1,7 +1,8 @@
 'use client';
 
 import { useRef, useState, type ReactNode } from 'react';
-import type { IConclusion } from '../lib/api.types';
+import type { ICase, IConclusion } from '../lib/api.types';
+import { kindCopy } from '../lib/labels';
 import { knownFacts, MAX_CONCLUSION_LENGTH, type IPlay } from '../lib/play';
 import { BackIcon } from './BackIcon';
 import { HintList, HunchItem } from './Notebook';
@@ -12,6 +13,7 @@ const CONFIDENCE = ['A hunch', 'Fairly sure', 'Certain'];
 interface IConcludeScreenProps {
   play: IPlay;
   hintCount: number;
+  kind: ICase['kind'];
   text: string;
   onText: (req: { text: string }) => void;
   /** The last answer that didn't solve it. */
@@ -25,7 +27,7 @@ interface IConcludeScreenProps {
 }
 
 export const ConcludeScreen = ({
-  play, hintCount, text, onText, verdict, isBusy, tries, problem, onLock, onBack,
+  play, hintCount, kind, text, onText, verdict, isBusy, tries, problem, onLock, onBack,
 }: IConcludeScreenProps) => {
   const inputRef = useRef<HTMLTextAreaElement>(null);
   // Confidence and facts are there to make the player pause and check. They stay on this screen.
@@ -46,14 +48,14 @@ export const ConcludeScreen = ({
           }}
         >
           <div className="mono">YOUR CONCLUSION</div>
-          <label htmlFor="conclusion">What is causing it?</label>
+          <label htmlFor="conclusion">{kindCopy({ kind }).prompt}</label>
           <textarea
             id="conclusion"
             ref={inputRef}
             rows={4}
             autoFocus
             maxLength={MAX_CONCLUSION_LENGTH}
-            placeholder="Write the cause in a sentence or two"
+            placeholder={kindCopy({ kind }).placeholder}
             value={text}
             readOnly={isBusy}
             onChange={(event) => onText({ text: event.target.value })}

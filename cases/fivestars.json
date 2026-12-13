@@ -1,6 +1,7 @@
 {
   "id": "fivestars",
   "title": "Five stars, no sales",
+  "kind": "mystery",
   "category": "product",
   "difficulty": "medium",
   "par": 6,
@@ -50,7 +51,7 @@
     "Why is the delivery estimate so long?",
     "Did the stock location change?"
   ],
-  "published": true,
+  "published": false,
   "facts": [
     {
       "id": "delivery",

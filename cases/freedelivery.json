@@ -1,0 +1,177 @@
+{
+  "id": "freedelivery",
+  "title": "Free delivery",
+  "kind": "statement",
+  "category": "shopping",
+  "difficulty": "easy",
+  "par": 4,
+  "observation": "Your food app shows a green banner on your order: \"Yay! Free delivery on this order.\" Your cart total is ₹340.",
+  "roleLine": "You're ordering dinner. You can look at the bill details, compare menu prices, and check the app's terms.",
+  "shortLabel": "Free delivery on ₹340",
+  "hiddenCause": "The delivery is free but the order isn't cheap. A ₹15 platform fee and a ₹40 packaging charge are added at checkout, and the app's menu prices are about 20% higher than the restaurant's own menu. You pay ₹409 on the app for food that costs about ₹300 ordered directly, delivery included. Free delivery is also standard on every order above ₹199 this month.",
+  "rubric": {
+    "solve": [
+      [
+        "platform",
+        "packaging",
+        "fee",
+        "fees",
+        "menu price",
+        "higher price",
+        "marked up",
+        "markup",
+        "charges",
+        "directly",
+        "restaurant price"
+      ]
+    ],
+    "partial": [
+      [
+        "cost more",
+        "costs more",
+        "expensive",
+        "more"
+      ]
+    ],
+    "partialMessage": "Close. It does cost more, but where does the extra money come from?"
+  },
+  "hints": [
+    "Look at every line of the bill, not just delivery.",
+    "Compare the menu prices with the restaurant's own menu.",
+    "Add it all up and compare it with ordering directly."
+  ],
+  "idealPath": [
+    "What other charges are on the bill?",
+    "Are the menu prices the same as at the restaurant?",
+    "What would the same order cost ordered directly?"
+  ],
+  "published": true,
+  "facts": [
+    {
+      "id": "fees",
+      "description": "Other charges added at checkout, such as a platform fee, packaging charge or small order fee",
+      "answer": "A ₹15 platform fee and a ₹40 packaging charge are added at checkout.",
+      "shortFact": "₹15 platform fee and ₹40 packaging added",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "fee",
+        "charges",
+        "packaging",
+        "platform"
+      ],
+      "phrasings": [
+        "What other charges are on the bill?",
+        "Is there a platform fee?",
+        "Do they charge for packaging?"
+      ]
+    },
+    {
+      "id": "menuprice",
+      "description": "How the app's menu prices compare with the restaurant's own menu prices",
+      "answer": "Prices on the app are about 20% higher than the restaurant's own menu. Your ₹340 cart is ₹283 at the restaurant.",
+      "shortFact": "App menu prices are 20% higher",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "menu price",
+        "restaurant price",
+        "marked up"
+      ],
+      "phrasings": [
+        "Are the app prices the same as at the restaurant?",
+        "What does this food cost at the restaurant itself?",
+        "Is the menu marked up on the app?"
+      ]
+    },
+    {
+      "id": "total",
+      "description": "The final amount to pay on the app, and what the same order costs ordered directly from the restaurant",
+      "answer": "You pay ₹409 on the app with GST. The same order direct from the restaurant is about ₹300, including GST and their ₹20 delivery.",
+      "shortFact": "₹409 on the app, about ₹300 direct",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "total",
+        "final",
+        "directly"
+      ],
+      "phrasings": [
+        "What is the final amount I pay?",
+        "What would it cost if I ordered from the restaurant directly?",
+        "How much is the total bill?"
+      ]
+    },
+    {
+      "id": "threshold",
+      "description": "The rule for when delivery is free on the app",
+      "answer": "Delivery is free on every order above ₹199 this month, for everyone.",
+      "shortFact": "Free delivery on all orders above ₹199",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "free delivery",
+        "minimum",
+        "above"
+      ],
+      "phrasings": [
+        "When is delivery free?",
+        "Is free delivery special to my order?",
+        "What is the minimum for free delivery?"
+      ]
+    },
+    {
+      "id": "distance",
+      "description": "Distance to the restaurant and delivery time",
+      "answer": "The restaurant is 3 km away. Estimated time is 35 minutes.",
+      "shortFact": "3 km away, 35 minutes",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "distance",
+        "time",
+        "how far"
+      ],
+      "phrasings": [
+        "How far is the restaurant?",
+        "How long will delivery take?",
+        "What is the delivery time?"
+      ]
+    },
+    {
+      "id": "gst",
+      "description": "Taxes on the order",
+      "answer": "There is 5% GST on the food, as everywhere.",
+      "shortFact": "5% GST on food",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "gst",
+        "tax"
+      ],
+      "phrasings": [
+        "Is GST added?",
+        "How much tax is on the order?",
+        "What is the tax rate on food?"
+      ]
+    },
+    {
+      "id": "membership",
+      "description": "Whether the app's paid membership would change the charges",
+      "answer": "Membership waives delivery fees, which you aren't paying anyway, but not the platform or packaging fee.",
+      "shortFact": "Membership wouldn't remove these fees",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "membership",
+        "subscription",
+        "pass"
+      ],
+      "phrasings": [
+        "Would a membership remove the fees?",
+        "Does the subscription waive the platform fee?",
+        "Should I buy the app pass?"
+      ]
+    }
+  ]
+}

@@ -210,7 +210,7 @@ export class SessionService extends SessionHelper {
     // A keyword solve is only a shortcut to the model, which has the final say.
     if (byRubric && byRubric.result !== GradeTypes.Solved) return byRubric;
     const { choice } = await this.llm.choose({
-      system: this.buildGraderPrompt({ observation: session.observation, hiddenCause: session.hidden_cause }),
+      system: this.buildGraderPrompt({ kind: session.kind, observation: session.observation, hiddenCause: session.hidden_cause }),
       user: `<answer>${conclusion}</answer>`,
       options: Object.values(GradeTypes),
     });

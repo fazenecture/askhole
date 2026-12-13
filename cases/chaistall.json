@@ -1,6 +1,7 @@
 {
   "id": "chaistall",
   "title": "The quiet chai stall",
+  "kind": "mystery",
   "category": "dailyLife",
   "difficulty": "medium",
   "par": 5,

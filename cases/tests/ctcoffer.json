@@ -1,0 +1,226 @@
+{
+  "caseId": "ctcoffer",
+  "questions": [
+    {
+      "question": "how much of this is fixed pay",
+      "state": "useful",
+      "factId": "breakup"
+    },
+    {
+      "question": "Can you break the 12 lakh down for me?",
+      "state": "useful",
+      "factId": "breakup"
+    },
+    {
+      "question": "What makes up the CTC?",
+      "state": "useful",
+      "factId": "breakup"
+    },
+    {
+      "question": "ctc ka breakup kya hai?",
+      "state": "useful",
+      "factId": "breakup"
+    },
+    {
+      "question": "Is the bonus part assured?",
+      "state": "useful",
+      "factId": "variable"
+    },
+    {
+      "question": "What percent of the variable did people actually get last year?",
+      "state": "useful",
+      "factId": "variable"
+    },
+    {
+      "question": "How much of the package depends on targets?",
+      "state": "useful",
+      "factId": "variable"
+    },
+    {
+      "question": "Is there a one time component in the 12?",
+      "state": "useful",
+      "factId": "joining"
+    },
+    {
+      "question": "What happens to the joining amount if I quit in 6 months?",
+      "state": "useful",
+      "factId": "joining"
+    },
+    {
+      "question": "What will hit my bank account each month?",
+      "state": "useful",
+      "factId": "inhand"
+    },
+    {
+      "question": "monthly salary after deductions kitni hogi",
+      "state": "useful",
+      "factId": "inhand"
+    },
+    {
+      "question": "What is my net monthly pay?",
+      "state": "useful",
+      "factId": "inhand"
+    },
+    {
+      "question": "Does my current job pay any bonus?",
+      "state": "useful",
+      "factId": "current"
+    },
+    {
+      "question": "How much of my existing 8 is fixed?",
+      "state": "useful",
+      "factId": "current"
+    },
+    {
+      "question": "Is my present salary fully fixed?",
+      "state": "useful",
+      "factId": "current"
+    },
+    {
+      "question": "When do they give raises?",
+      "state": "noLead",
+      "factId": "hikecycle"
+    },
+    {
+      "question": "What was the average hike there last year?",
+      "state": "noLead",
+      "factId": "hikecycle"
+    },
+    {
+      "question": "How many days notice do they have?",
+      "state": "noLead",
+      "factId": "notice"
+    },
+    {
+      "question": "When should I join?",
+      "state": "noLead",
+      "factId": "notice"
+    },
+    {
+      "question": "Are my parents covered under health insurance?",
+      "state": "noLead",
+      "factId": "benefits"
+    },
+    {
+      "question": "Is it hybrid?",
+      "state": "noLead",
+      "factId": "benefits"
+    },
+    {
+      "question": "What will my title be?",
+      "state": "noLead",
+      "factId": "role"
+    },
+    {
+      "question": "Is the level higher than my current job?",
+      "state": "noLead",
+      "factId": "role"
+    },
+    {
+      "question": "How many paid leaves are there?",
+      "state": "noLead",
+      "factId": "benefits"
+    },
+    {
+      "question": "Is it true?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's the catch?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Should I trust this?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's really going on?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Tell me everything",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Explain this to me",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Maybe the recruiter is inflating the number",
+      "state": "guess"
+    },
+    {
+      "question": "I think most of it is bonus",
+      "state": "guess"
+    },
+    {
+      "question": "It's probably a lowball offer",
+      "state": "guess"
+    },
+    {
+      "question": "My guess is the in hand is much lower",
+      "state": "guess"
+    },
+    {
+      "question": "Is it because they include PF?",
+      "state": "guess"
+    },
+    {
+      "question": "Probably the 50% hike is fake",
+      "state": "guess"
+    },
+    {
+      "question": "What is the CEO's name?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "How big is the office?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What laptop will I get?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Is the canteen food good?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What is the company's revenue?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What is the breakup of the CTC?",
+      "state": "repeat",
+      "factId": "breakup",
+      "revealedFactIds": [
+        "breakup"
+      ]
+    },
+    {
+      "question": "Is the variable pay guaranteed?",
+      "state": "repeat",
+      "factId": "variable",
+      "revealedFactIds": [
+        "variable"
+      ]
+    },
+    {
+      "question": "What is the notice period there?",
+      "state": "repeat",
+      "factId": "notice",
+      "revealedFactIds": [
+        "notice"
+      ]
+    },
+    {
+      "question": "What is the take home after tax?",
+      "state": "repeat",
+      "factId": "inhand",
+      "revealedFactIds": [
+        "inhand",
+        "breakup"
+      ]
+    }
+  ]
+}

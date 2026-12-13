@@ -3,6 +3,15 @@ export enum CaseCategoryTypes {
   Product = 'product',
   Trading = 'trading',
   Business = 'business',
+  Work = 'work',
+  Money = 'money',
+  Shopping = 'shopping',
+}
+
+/** A mystery asks why something odd happens. A statement asks what is really behind something someone said. */
+export enum CaseKindTypes {
+  Mystery = 'mystery',
+  Statement = 'statement',
 }
 
 export enum DifficultyTypes {
@@ -40,6 +49,7 @@ export interface ICaseFactFile {
 export interface ICaseFile {
   id: string;
   title: string;
+  kind: CaseKindTypes;
   category: CaseCategoryTypes;
   difficulty: DifficultyTypes;
   par: number;
@@ -57,6 +67,7 @@ export interface ICaseFile {
 export interface ICaseRow {
   id: string;
   title: string;
+  kind: CaseKindTypes;
   category: CaseCategoryTypes;
   difficulty: DifficultyTypes;
   par: number;
@@ -73,6 +84,7 @@ export interface ICaseRow {
 export interface IPublicCase {
   id: string;
   title: string;
+  kind: CaseKindTypes;
   category: CaseCategoryTypes;
   difficulty: DifficultyTypes;
   par: number;

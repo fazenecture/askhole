@@ -18,7 +18,7 @@ export class ClassifierDb extends Db {
   /** Selects only what the classifier may see. The hidden cause must never be added here. */
   protected async fetchClassifierCaseDbById({ caseId }: IClassifierCaseReqObj): Promise<IClassifierCaseRow | null> {
     const sql = this.format({
-      sql: 'SELECT id, observation FROM cases WHERE id = %L AND is_published = TRUE',
+      sql: 'SELECT id, kind, observation FROM cases WHERE id = %L AND is_published = TRUE',
       values: [caseId],
     });
     const rows = await this.query<IClassifierCaseRow>({ sql });

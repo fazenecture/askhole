@@ -1,0 +1,179 @@
+{
+  "id": "tradingwin",
+  "title": "₹50,000 in a week",
+  "kind": "statement",
+  "category": "money",
+  "difficulty": "medium",
+  "par": 5,
+  "observation": "A college friend messages you a screenshot: \"Made ₹50,000 this week on this trading app. Join with my link, it's easy money.\"",
+  "roleLine": "It's your friend. You can ask them, look at the app's details, and check what the market regulator publishes.",
+  "shortLabel": "₹50,000 in a week",
+  "hiddenCause": "The screenshot shows one good week. Over the month your friend is down about ₹80,000, trading weekly index options with ₹3 lakh. The link is a referral link that pays them ₹500 for every friend who signs up and trades. A SEBI study found about 9 in 10 individual F&O traders lose money in a year.",
+  "rubric": {
+    "solve": [
+      [
+        "lost",
+        "loss",
+        "losses",
+        "down",
+        "month",
+        "overall",
+        "one week",
+        "referral",
+        "commission",
+        "9 in 10",
+        "most lose",
+        "most people lose"
+      ]
+    ],
+    "partial": [
+      [
+        "risky",
+        "risk",
+        "options",
+        "gamble"
+      ]
+    ],
+    "partialMessage": "Close. It is risky, but what does the screenshot leave out?"
+  },
+  "hints": [
+    "Ask what the screenshot doesn't show.",
+    "Ask about the whole month, not just this week.",
+    "Ask what your friend gets if you join."
+  ],
+  "idealPath": [
+    "How did the rest of the month go?",
+    "What did they trade to make this?",
+    "What do they get if I join with their link?",
+    "How do most people do with this kind of trading?"
+  ],
+  "published": true,
+  "facts": [
+    {
+      "id": "month",
+      "description": "The friend's results over the whole month or longer, including losses",
+      "answer": "Over the month they are down about ₹80,000. This was one good week.",
+      "shortFact": "Down ₹80,000 over the month",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "month",
+        "overall",
+        "losses",
+        "total"
+      ],
+      "phrasings": [
+        "How did the whole month go?",
+        "Are they in profit overall?",
+        "Did they lose money in other weeks?"
+      ]
+    },
+    {
+      "id": "referral",
+      "description": "What the friend earns if you sign up using their link",
+      "answer": "It is a referral link. They get ₹500 for each friend who signs up and trades.",
+      "shortFact": "Friend gets ₹500 for each sign up",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "referral",
+        "link",
+        "commission"
+      ],
+      "phrasings": [
+        "What do they get if I join with their link?",
+        "Is that a referral link?",
+        "Does my friend earn from my signing up?"
+      ]
+    },
+    {
+      "id": "what",
+      "description": "What they traded and how much money they had in the account",
+      "answer": "Weekly index options, with about ₹3 lakh in the account.",
+      "shortFact": "Weekly index options, ₹3 lakh capital",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "options",
+        "traded",
+        "capital"
+      ],
+      "phrasings": [
+        "What did they trade?",
+        "How much capital did they use?",
+        "Was it options or stocks?"
+      ]
+    },
+    {
+      "id": "odds",
+      "description": "How most retail traders do in futures and options, according to official data",
+      "answer": "A SEBI study found about 9 in 10 individual F&O traders lost money in a year.",
+      "shortFact": "About 9 in 10 F&O traders lose money",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "sebi",
+        "most traders",
+        "data"
+      ],
+      "phrasings": [
+        "How do most people do in options trading?",
+        "What does SEBI data say about F&O traders?",
+        "What share of traders make money?"
+      ]
+    },
+    {
+      "id": "charges",
+      "description": "Brokerage and charges paid on the trades",
+      "answer": "They pay ₹20 per order plus taxes, about ₹9,000 in charges this month.",
+      "shortFact": "About ₹9,000 in charges this month",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "brokerage",
+        "charges",
+        "fees"
+      ],
+      "phrasings": [
+        "How much do they pay in brokerage?",
+        "What are the charges per trade?",
+        "How much went in fees this month?"
+      ]
+    },
+    {
+      "id": "experience",
+      "description": "How long the friend has been trading",
+      "answer": "About 8 months.",
+      "shortFact": "Trading for about 8 months",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "experience",
+        "how long"
+      ],
+      "phrasings": [
+        "How long have they been trading?",
+        "When did my friend start trading?",
+        "Are they an experienced trader?"
+      ]
+    },
+    {
+      "id": "app",
+      "description": "Whether the app is a registered broker",
+      "answer": "Yes, it is a SEBI registered broker.",
+      "shortFact": "App is a SEBI registered broker",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "registered",
+        "legit",
+        "broker"
+      ],
+      "phrasings": [
+        "Is the app registered with SEBI?",
+        "Is this app a legit broker?",
+        "Is the platform regulated?"
+      ]
+    }
+  ]
+}

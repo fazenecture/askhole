@@ -1,0 +1,176 @@
+{
+  "id": "clientdeck",
+  "title": "The client hated our deck",
+  "kind": "statement",
+  "category": "work",
+  "difficulty": "easy",
+  "par": 4,
+  "observation": "Your colleague walks back from a client call and says: \"The client hated our deck. We need to redo the whole thing by Friday.\"",
+  "roleLine": "You built the deck together. You can ask your colleague, read the call notes and the client's email, and talk to your manager.",
+  "shortLabel": "The client hated our deck",
+  "hiddenCause": "One person on the client's side, a junior analyst, said the chart on slide 7 was confusing. Nobody commented on the other 23 slides, and their decision maker asked for the pricing appendix, which is a good sign. Nobody asked for a redo, and the Friday deadline was your colleague's own guess.",
+  "rubric": {
+    "solve": [
+      [
+        "one slide",
+        "slide 7",
+        "one person",
+        "chart",
+        "junior",
+        "only one",
+        "just one",
+        "nobody asked",
+        "not the whole",
+        "appendix",
+        "small"
+      ]
+    ],
+    "partial": [
+      [
+        "friday",
+        "deadline"
+      ]
+    ],
+    "partialMessage": "Close. The deadline isn't real, but what did the client actually say?"
+  },
+  "hints": [
+    "Ask who said what on the call.",
+    "Ask which parts of the deck were mentioned.",
+    "Ask who set the Friday deadline."
+  ],
+  "idealPath": [
+    "Who on the client's side didn't like it?",
+    "Which part of the deck did they mention?",
+    "What did their decision maker say?",
+    "Who asked for a redo by Friday?"
+  ],
+  "published": true,
+  "facts": [
+    {
+      "id": "who",
+      "description": "Who on the client's side gave the negative feedback, and their role",
+      "answer": "A junior analyst on their side said one chart was confusing.",
+      "shortFact": "One junior analyst raised it",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "who",
+        "person",
+        "analyst"
+      ],
+      "phrasings": [
+        "Who on their side said they hated it?",
+        "Which person gave the feedback?",
+        "Was it the decision maker who complained?"
+      ]
+    },
+    {
+      "id": "what",
+      "description": "Which slides or part of the deck the feedback was about, and whether anything else was criticised",
+      "answer": "Only the chart on slide 7. Nobody commented on the other 23 slides.",
+      "shortFact": "Only slide 7's chart was criticised",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "which slide",
+        "part",
+        "section"
+      ],
+      "phrasings": [
+        "Which slide did they have a problem with?",
+        "What exactly did they not like?",
+        "Was the feedback about the whole deck?"
+      ]
+    },
+    {
+      "id": "decider",
+      "description": "What the client's decision maker said during the call",
+      "answer": "Their head of operations said nothing negative and asked you to send the pricing appendix.",
+      "shortFact": "Decision maker asked for the pricing appendix",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "decision maker",
+        "head",
+        "boss"
+      ],
+      "phrasings": [
+        "What did their head say?",
+        "How did the decision maker react?",
+        "Did the senior person say anything?"
+      ]
+    },
+    {
+      "id": "deadline",
+      "description": "Who set the Friday deadline, and whether the client asked for a redo",
+      "answer": "The client didn't ask for a redo or a date. Friday was your colleague's own guess.",
+      "shortFact": "No redo asked for; Friday was a guess",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "friday",
+        "deadline",
+        "redo"
+      ],
+      "phrasings": [
+        "Did the client ask for a redo?",
+        "Who set the Friday deadline?",
+        "Is Friday the client's date?"
+      ]
+    },
+    {
+      "id": "email",
+      "description": "The client's follow up email after the call",
+      "answer": "Their email thanks you for the walkthrough and asks for the appendix by next week.",
+      "shortFact": "Client email: thanks, send the appendix",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "email",
+        "follow up",
+        "mail"
+      ],
+      "phrasings": [
+        "Did the client send an email after the call?",
+        "What did their follow up mail say?",
+        "Is there anything in writing from them?"
+      ]
+    },
+    {
+      "id": "mood",
+      "description": "How the call felt to your colleague and how long it ran",
+      "answer": "Your colleague presented, and says the call felt tense because it ran 15 minutes over.",
+      "shortFact": "Call felt tense, ran 15 minutes over",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "tense",
+        "mood",
+        "long"
+      ],
+      "phrasings": [
+        "How did the call feel?",
+        "Did the call run long?",
+        "Why does my colleague think it went badly?"
+      ]
+    },
+    {
+      "id": "history",
+      "description": "Past feedback from this client on earlier decks",
+      "answer": "This client approved the last two decks after one round of small changes.",
+      "shortFact": "Approved past decks after small changes",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "past",
+        "before",
+        "earlier"
+      ],
+      "phrasings": [
+        "How did this client react to earlier decks?",
+        "Have they rejected our work before?",
+        "What happened with the last deck?"
+      ]
+    }
+  ]
+}

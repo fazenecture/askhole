@@ -1,0 +1,226 @@
+{
+  "caseId": "toppers",
+  "questions": [
+    {
+      "question": "Does the 95% count every student who joined?",
+      "state": "useful",
+      "factId": "counted"
+    },
+    {
+      "question": "Which students are in the 95% figure?",
+      "state": "useful",
+      "factId": "counted"
+    },
+    {
+      "question": "How many students is the 95% based on?",
+      "state": "useful",
+      "factId": "counted"
+    },
+    {
+      "question": "95% mein kaun kaun count hua?",
+      "state": "useful",
+      "factId": "counted"
+    },
+    {
+      "question": "How many students enrolled in total?",
+      "state": "useful",
+      "factId": "enrolled"
+    },
+    {
+      "question": "Out of all who joined, how many cleared?",
+      "state": "useful",
+      "factId": "enrolled"
+    },
+    {
+      "question": "What is the success rate for everyone enrolled?",
+      "state": "useful",
+      "factId": "enrolled"
+    },
+    {
+      "question": "Are weak students shifted out of the main batch?",
+      "state": "useful",
+      "factId": "dropouts"
+    },
+    {
+      "question": "What happens if a student fails the monthly tests?",
+      "state": "useful",
+      "factId": "dropouts"
+    },
+    {
+      "question": "How many students leave midway?",
+      "state": "useful",
+      "factId": "dropouts"
+    },
+    {
+      "question": "Does cleared mean they got admission?",
+      "state": "useful",
+      "factId": "cleared"
+    },
+    {
+      "question": "How many got seats in top colleges?",
+      "state": "useful",
+      "factId": "cleared"
+    },
+    {
+      "question": "What counts as clearing the exam?",
+      "state": "useful",
+      "factId": "cleared"
+    },
+    {
+      "question": "What share of all candidates clear the exam?",
+      "state": "useful",
+      "factId": "national"
+    },
+    {
+      "question": "What is the national success rate?",
+      "state": "useful",
+      "factId": "national"
+    },
+    {
+      "question": "Did any teachers leave last year?",
+      "state": "noLead",
+      "factId": "faculty"
+    },
+    {
+      "question": "How many years of experience do teachers have?",
+      "state": "noLead",
+      "factId": "faculty"
+    },
+    {
+      "question": "Is there any refund if he leaves?",
+      "state": "noLead",
+      "factId": "fees"
+    },
+    {
+      "question": "Can we pay the fee in parts?",
+      "state": "noLead",
+      "factId": "fees"
+    },
+    {
+      "question": "How many students per batch?",
+      "state": "noLead",
+      "factId": "batch"
+    },
+    {
+      "question": "How many hours of class daily?",
+      "state": "noLead",
+      "factId": "batch"
+    },
+    {
+      "question": "How many students joined at the start of the year?",
+      "state": "useful",
+      "factId": "enrolled"
+    },
+    {
+      "question": "How does the institute compare with the national average?",
+      "state": "useful",
+      "factId": "national"
+    },
+    {
+      "question": "Is cleared the same as getting a seat?",
+      "state": "useful",
+      "factId": "cleared"
+    },
+    {
+      "question": "Is it true?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's the catch?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Should I trust this?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's really going on?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Tell me everything",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Explain this to me",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Maybe the 95% is fake",
+      "state": "guess"
+    },
+    {
+      "question": "I think they only count toppers",
+      "state": "guess"
+    },
+    {
+      "question": "It's probably manipulated",
+      "state": "guess"
+    },
+    {
+      "question": "My guess is they hide the failures",
+      "state": "guess"
+    },
+    {
+      "question": "Is it because they filter students?",
+      "state": "guess"
+    },
+    {
+      "question": "Probably the ad is misleading",
+      "state": "guess"
+    },
+    {
+      "question": "Where is the institute located?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What is the founder's name?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Does the building have a lift?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What colour is their logo?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Which newspaper printed the ad?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Who is counted in the 95%?",
+      "state": "repeat",
+      "factId": "counted",
+      "revealedFactIds": [
+        "counted"
+      ]
+    },
+    {
+      "question": "Is the fee refundable?",
+      "state": "repeat",
+      "factId": "fees",
+      "revealedFactIds": [
+        "fees"
+      ]
+    },
+    {
+      "question": "What is the national pass rate?",
+      "state": "repeat",
+      "factId": "national",
+      "revealedFactIds": [
+        "national"
+      ]
+    },
+    {
+      "question": "How many students were in the course in total?",
+      "state": "repeat",
+      "factId": "enrolled",
+      "revealedFactIds": [
+        "enrolled",
+        "counted"
+      ]
+    }
+  ]
+}

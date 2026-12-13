@@ -38,7 +38,7 @@ describe('public case view', () => {
     const raw = JSON.parse(readFileSync(path.join(casesDir, files[0]), 'utf8'));
     const c = helper.parse(raw);
     const row: ICaseRow = {
-      id: c.id, title: c.title, category: c.category, difficulty: c.difficulty, par: c.par,
+      id: c.id, title: c.title, kind: c.kind, category: c.category, difficulty: c.difficulty, par: c.par,
       observation: c.observation, role_line: c.roleLine, short_label: c.shortLabel,
       hidden_cause: c.hiddenCause, rubric: c.rubric, hints: c.hints, ideal_path: c.idealPath,
       is_published: true,

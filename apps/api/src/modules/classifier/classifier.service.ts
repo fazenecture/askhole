@@ -12,7 +12,7 @@ export class ClassifierService extends ClassifierHelper {
   async classifyQuestionService({ caseId, question, revealedFactIds }: IClassifyReqObj): Promise<IClassifyResult> {
     const found = await this.fetchClassifierCaseDbById({ caseId });
     if (!found) throw new CaseNotFoundError(`Case ${caseId} not found`);
-    const { observation } = found;
+    const { observation, kind } = found;
     const normText = this.normaliseQuestion({ text: question });
 
     const ruled = this.matchRules({ normText, observation });
@@ -36,7 +36,7 @@ export class ClassifierService extends ClassifierHelper {
     if (matched) return this.applyRepeat({ verdict: matched, tier: ClassifierTierTypes.Embedding, revealedFactIds });
 
     const { choice } = await this.llm.choose({
-      system: this.buildClassifierPrompt({ observation, facts }),
+      system: this.buildClassifierPrompt({ kind, observation, facts }),
       user: `<question>${question}</question>`,
       options: this.buildClassifierOptions({ facts }),
     });

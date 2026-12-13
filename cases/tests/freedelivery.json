@@ -1,0 +1,226 @@
+{
+  "caseId": "freedelivery",
+  "questions": [
+    {
+      "question": "What extra fees are added at checkout?",
+      "state": "useful",
+      "factId": "fees"
+    },
+    {
+      "question": "Is there a packaging charge?",
+      "state": "useful",
+      "factId": "fees"
+    },
+    {
+      "question": "What is the platform fee on this order?",
+      "state": "useful",
+      "factId": "fees"
+    },
+    {
+      "question": "bill mein aur kya charges hain?",
+      "state": "useful",
+      "factId": "fees"
+    },
+    {
+      "question": "Is the app menu more expensive than the restaurant?",
+      "state": "useful",
+      "factId": "menuprice"
+    },
+    {
+      "question": "What does the restaurant charge for the same dishes?",
+      "state": "useful",
+      "factId": "menuprice"
+    },
+    {
+      "question": "Are dish prices marked up on the app?",
+      "state": "useful",
+      "factId": "menuprice"
+    },
+    {
+      "question": "What is the grand total?",
+      "state": "useful",
+      "factId": "total"
+    },
+    {
+      "question": "How much would I pay ordering from the restaurant?",
+      "state": "useful",
+      "factId": "total"
+    },
+    {
+      "question": "What is the final bill amount?",
+      "state": "useful",
+      "factId": "total"
+    },
+    {
+      "question": "Is free delivery for all orders above some amount?",
+      "state": "useful",
+      "factId": "threshold"
+    },
+    {
+      "question": "Why is delivery free on my order?",
+      "state": "useful",
+      "factId": "threshold"
+    },
+    {
+      "question": "What is the cutoff for free delivery?",
+      "state": "useful",
+      "factId": "threshold"
+    },
+    {
+      "question": "How far away is this restaurant?",
+      "state": "noLead",
+      "factId": "distance"
+    },
+    {
+      "question": "When will the food arrive?",
+      "state": "noLead",
+      "factId": "distance"
+    },
+    {
+      "question": "How much GST is on food?",
+      "state": "noLead",
+      "factId": "gst"
+    },
+    {
+      "question": "Are taxes included?",
+      "state": "noLead",
+      "factId": "gst"
+    },
+    {
+      "question": "Would the paid plan remove the platform fee?",
+      "state": "noLead",
+      "factId": "membership"
+    },
+    {
+      "question": "Is the membership worth it for these fees?",
+      "state": "noLead",
+      "factId": "membership"
+    },
+    {
+      "question": "Are there any hidden charges?",
+      "state": "useful",
+      "factId": "fees"
+    },
+    {
+      "question": "How much is my cart at the restaurant's price?",
+      "state": "useful",
+      "factId": "menuprice"
+    },
+    {
+      "question": "What does it come to with everything added?",
+      "state": "useful",
+      "factId": "total"
+    },
+    {
+      "question": "Is everyone getting free delivery this month?",
+      "state": "useful",
+      "factId": "threshold"
+    },
+    {
+      "question": "How long is the delivery?",
+      "state": "noLead",
+      "factId": "distance"
+    },
+    {
+      "question": "Is it true?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's the catch?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Should I trust this?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's really going on?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Tell me everything",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Explain this to me",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Maybe the fees are hidden",
+      "state": "guess"
+    },
+    {
+      "question": "I think the app is overcharging",
+      "state": "guess"
+    },
+    {
+      "question": "It's probably not really free",
+      "state": "guess"
+    },
+    {
+      "question": "My guess is the menu is inflated",
+      "state": "guess"
+    },
+    {
+      "question": "Is it because of hidden fees?",
+      "state": "guess"
+    },
+    {
+      "question": "Probably they add packaging charges",
+      "state": "guess"
+    },
+    {
+      "question": "What is the chef's name?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Is the restaurant vegetarian?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Who founded the app?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What is the rating of the delivery partner?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Does the restaurant have parking?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Is there a platform fee?",
+      "state": "repeat",
+      "factId": "fees",
+      "revealedFactIds": [
+        "fees"
+      ]
+    },
+    {
+      "question": "Is the menu marked up on the app?",
+      "state": "repeat",
+      "factId": "menuprice",
+      "revealedFactIds": [
+        "menuprice"
+      ]
+    },
+    {
+      "question": "Is GST added?",
+      "state": "repeat",
+      "factId": "gst",
+      "revealedFactIds": [
+        "gst"
+      ]
+    },
+    {
+      "question": "What is the final amount I pay?",
+      "state": "repeat",
+      "factId": "total",
+      "revealedFactIds": [
+        "total",
+        "fees"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "id": "megapixel",
+  "title": "The 200 MP camera",
+  "kind": "statement",
+  "category": "shopping",
+  "difficulty": "medium",
+  "par": 5,
+  "observation": "At a phone shop, the salesperson says: \"This one has a 200 MP camera. Best camera you'll get under ₹25,000.\"",
+  "roleLine": "You want a phone with a good camera. You can ask the salesperson, read the spec sheet, and look at sample photos and reviews.",
+  "shortLabel": "200 MP, best under ₹25,000",
+  "hiddenCause": "Megapixels don't make it the best camera. The 200 MP sensor combines 16 pixels into one and saves photos at 12.5 MP by default, and its sensor is smaller than the one in a rival 50 MP phone at the same price. The rival also has optical stabilisation and takes better low light photos in side by side reviews. The shop gets a ₹600 incentive on every unit of this model this month.",
+  "rubric": {
+    "solve": [
+      [
+        "sensor",
+        "sensor size",
+        "12",
+        "binning",
+        "combines",
+        "ois",
+        "stabilisation",
+        "stabilization",
+        "low light",
+        "megapixel",
+        "mp",
+        "rival"
+      ]
+    ],
+    "partial": [
+      [
+        "incentive",
+        "commission"
+      ]
+    ],
+    "partialMessage": "Close. That explains why it's pushed. But is the camera actually the best?"
+  },
+  "hints": [
+    "Ask what resolution the photos are actually saved at.",
+    "Ask about the sensor size, not just the megapixels.",
+    "Compare low light sample photos with a rival phone."
+  ],
+  "idealPath": [
+    "What resolution are photos saved at by default?",
+    "How big is the sensor compared with rivals?",
+    "Does the camera have optical stabilisation?",
+    "How do its low light photos compare with a rival?"
+  ],
+  "published": true,
+  "facts": [
+    {
+      "id": "output",
+      "description": "The resolution photos are saved at by default, and whether pixels are combined (pixel binning)",
+      "answer": "The camera combines 16 pixels into one and saves photos at 12.5 MP by default.",
+      "shortFact": "Saves 12.5 MP photos by default",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "resolution",
+        "saved",
+        "binning",
+        "output"
+      ],
+      "phrasings": [
+        "What resolution are the photos saved at?",
+        "Do photos come out at 200 MP?",
+        "Does it combine pixels?"
+      ]
+    },
+    {
+      "id": "sensor",
+      "description": "The physical size of the camera sensor compared with rival phones",
+      "answer": "Its sensor is smaller than the 50 MP sensor in the rival phone at the same price.",
+      "shortFact": "Smaller sensor than the 50 MP rival",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "sensor",
+        "size"
+      ],
+      "phrasings": [
+        "How big is the camera sensor?",
+        "Is the sensor bigger than other phones?",
+        "What is the sensor size?"
+      ]
+    },
+    {
+      "id": "ois",
+      "description": "Whether the camera has optical image stabilisation (OIS)",
+      "answer": "It has no OIS. The rival phone has OIS.",
+      "shortFact": "No OIS; the rival has it",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "ois",
+        "stabilisation",
+        "shake"
+      ],
+      "phrasings": [
+        "Does it have OIS?",
+        "Is there optical image stabilisation?",
+        "How does it handle shaky hands?"
+      ]
+    },
+    {
+      "id": "lowlight",
+      "description": "Low light and night photo quality in reviews and side by side comparisons",
+      "answer": "In side by side reviews, the rival's night photos are sharper with less noise.",
+      "shortFact": "Rival wins in low light tests",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "night",
+        "low light",
+        "dark"
+      ],
+      "phrasings": [
+        "How are the night photos?",
+        "How does it do in low light?",
+        "What do reviews say about dark scenes?"
+      ]
+    },
+    {
+      "id": "commission",
+      "description": "Whether the shop gets an extra incentive for selling this model",
+      "answer": "The brand pays shops a ₹600 incentive on each unit this month.",
+      "shortFact": "Shop gets ₹600 per unit sold",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "incentive",
+        "commission",
+        "push"
+      ],
+      "phrasings": [
+        "Does the shop get extra for selling this phone?",
+        "Is there a sales incentive on this model?",
+        "Why is this phone being recommended?"
+      ]
+    },
+    {
+      "id": "daylight",
+      "description": "Daylight photo quality",
+      "answer": "In good daylight both phones take similar, sharp photos.",
+      "shortFact": "Daylight photos are similar on both",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "daylight",
+        "outdoor"
+      ],
+      "phrasings": [
+        "How are the daylight photos?",
+        "Is it good outdoors in sunlight?",
+        "Are day photos sharp?"
+      ]
+    },
+    {
+      "id": "video",
+      "description": "Video recording resolution and frame rate",
+      "answer": "Both phones record 4K at 30 fps.",
+      "shortFact": "Both record 4K at 30 fps",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "video",
+        "4k"
+      ],
+      "phrasings": [
+        "Can it record 4K video?",
+        "What is the video frame rate?",
+        "How good is the video recording?"
+      ]
+    },
+    {
+      "id": "battery",
+      "description": "Battery size and charging speed",
+      "answer": "5,000 mAh with 67W charging.",
+      "shortFact": "5,000 mAh, 67W charging",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "battery",
+        "charging"
+      ],
+      "phrasings": [
+        "How big is the battery?",
+        "How fast does it charge?",
+        "What is the battery life like?"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 {
   "id": "quietthursday",
   "title": "The quiet Thursday",
+  "kind": "mystery",
   "category": "trading",
   "difficulty": "hard",
   "par": 6,
@@ -44,7 +45,7 @@
     "Which day is expiry now?",
     "How much of the week's volume usually trades on expiry day?"
   ],
-  "published": true,
+  "published": false,
   "facts": [
     {
       "id": "expiry",

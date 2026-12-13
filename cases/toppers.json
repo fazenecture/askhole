@@ -1,0 +1,202 @@
+{
+  "id": "toppers",
+  "title": "95% cleared",
+  "kind": "statement",
+  "category": "dailyLife",
+  "difficulty": "medium",
+  "par": 5,
+  "observation": "A coaching institute's newspaper ad says: \"95% of our students cleared the entrance exam last year.\" The course costs ₹1.4 lakh.",
+  "roleLine": "You're choosing a coaching centre for your younger brother. You can ask the institute, talk to past students, and check the exam's official results.",
+  "shortLabel": "95% of students cleared",
+  "hiddenCause": "The 95% only counts the 120 students who finished the institute's final test series, out of about 1,000 who enrolled. Students who score low in monthly tests are moved to a 'foundation' batch and left out of the results. Of everyone who enrolled, about 11% cleared, close to the national rate of about 9%. 'Cleared' also means passing the qualifying cut off, and only about 30 got a seat in a top college.",
+  "rubric": {
+    "solve": [
+      [
+        "finished",
+        "completed",
+        "test series",
+        "only counted",
+        "only count",
+        "dropped",
+        "drop out",
+        "enrolled",
+        "out of",
+        "120",
+        "1000",
+        "1,000",
+        "filtered",
+        "foundation",
+        "11"
+      ]
+    ],
+    "partial": [
+      [
+        "cut off",
+        "cutoff",
+        "seat",
+        "admission",
+        "qualif"
+      ]
+    ],
+    "partialMessage": "Close. That is one catch, but who is in the 95% to begin with?"
+  },
+  "hints": [
+    "Ask who exactly counts as 'our students'.",
+    "Ask how many students joined at the start of the year.",
+    "Ask what 'cleared' means here."
+  ],
+  "idealPath": [
+    "Who counts as 'our students' in the 95%?",
+    "How many students enrolled at the start?",
+    "What happened to students who struggled during the year?",
+    "What does 'cleared' mean here?"
+  ],
+  "published": true,
+  "facts": [
+    {
+      "id": "counted",
+      "description": "Which students are counted in the 95%: everyone who enrolled, or only a certain group",
+      "answer": "Only students who finished the final test series are counted. That was 120 students.",
+      "shortFact": "Only the 120 who finished the test series count",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "counted",
+        "who",
+        "our students"
+      ],
+      "phrasings": [
+        "Who is counted in the 95%?",
+        "Who are 'our students' in this ad?",
+        "Does the 95% include everyone who joined?"
+      ]
+    },
+    {
+      "id": "enrolled",
+      "description": "How many students enrolled at the start of the year, and what share of all of them cleared",
+      "answer": "About 1,000 enrolled. Of all of them, about 110 cleared, around 11%.",
+      "shortFact": "1,000 enrolled, about 11% of them cleared",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "enrolled",
+        "joined",
+        "total"
+      ],
+      "phrasings": [
+        "How many students joined last year?",
+        "What share of all enrolled students cleared?",
+        "How many students were in the course in total?"
+      ]
+    },
+    {
+      "id": "dropouts",
+      "description": "What happens to students who score low or struggle during the year",
+      "answer": "Students who score low in monthly tests are moved to a 'foundation' batch and are not counted in results.",
+      "shortFact": "Weak students are moved out and not counted",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "drop",
+        "weak",
+        "struggle",
+        "left"
+      ],
+      "phrasings": [
+        "What happens to students who do badly in tests?",
+        "Do weak students get moved to another batch?",
+        "How many students drop out during the year?"
+      ]
+    },
+    {
+      "id": "cleared",
+      "description": "What 'cleared' means: passing the qualifying cut off, or getting an admission seat",
+      "answer": "Cleared means scoring above the qualifying cut off. Only about 30 got a seat in a top college.",
+      "shortFact": "'Cleared' means the cut off; about 30 got seats",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "cleared",
+        "cut off",
+        "seat",
+        "admission"
+      ],
+      "phrasings": [
+        "What does 'cleared' mean here?",
+        "How many got admission to a good college?",
+        "Does cleared mean they got a seat?"
+      ]
+    },
+    {
+      "id": "national",
+      "description": "The national pass rate for the entrance exam across all candidates",
+      "answer": "About 9% of all candidates nationally cleared last year.",
+      "shortFact": "National clear rate is about 9%",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "national",
+        "overall",
+        "average"
+      ],
+      "phrasings": [
+        "What is the national pass rate?",
+        "How many candidates clear the exam overall?",
+        "What percentage of all students clear it?"
+      ]
+    },
+    {
+      "id": "faculty",
+      "description": "The teachers: their experience and how many left",
+      "answer": "Most teachers have over 5 years of experience. Two left last year.",
+      "shortFact": "Experienced teachers, two left last year",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "teachers",
+        "faculty"
+      ],
+      "phrasings": [
+        "How experienced are the teachers?",
+        "Did any faculty leave recently?",
+        "Who teaches the classes?"
+      ]
+    },
+    {
+      "id": "fees",
+      "description": "The fee structure, instalments and refund rules",
+      "answer": "₹1.4 lakh in three instalments. No refund after the first month.",
+      "shortFact": "3 instalments, no refund after a month",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "fee",
+        "refund",
+        "instalment"
+      ],
+      "phrasings": [
+        "Can the fee be paid in instalments?",
+        "Is the fee refundable?",
+        "What is the refund policy?"
+      ]
+    },
+    {
+      "id": "batch",
+      "description": "Batch size and class timings",
+      "answer": "Batches of 60 students, 4 hours a day.",
+      "shortFact": "Batches of 60, 4 hours a day",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "batch",
+        "timing",
+        "class size"
+      ],
+      "phrasings": [
+        "How big are the batches?",
+        "What are the class timings?",
+        "How many students sit in one class?"
+      ]
+    }
+  ]
+}

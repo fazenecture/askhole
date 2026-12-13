@@ -1,0 +1,203 @@
+{
+  "id": "chandigarhtrain",
+  "title": "Train beats the flight",
+  "kind": "statement",
+  "category": "work",
+  "difficulty": "medium",
+  "par": 5,
+  "observation": "Your manager, booking your trip to a client meeting in Chandigarh, says: \"Take the Shatabdi. It's faster than flying.\"",
+  "roleLine": "You're the one travelling. You can ask your manager, check train and flight timings, and look up how far the stations and airports are.",
+  "shortLabel": "Shatabdi faster than flying",
+  "hiddenCause": "It's true, door to door. The Shatabdi takes about 3 hours 20 minutes, but New Delhi station is 20 minutes from your office and Chandigarh station is 10 minutes from the client, so the whole trip is about 4 hours. The flight is only an hour in the air, but Delhi airport is 70 minutes away, you must arrive an hour early, and Chandigarh airport is 45 minutes from the client, so it adds up to about 4 hours 20 minutes. The train is also about ₹1,700 cheaper.",
+  "rubric": {
+    "solve": [
+      [
+        "true",
+        "right",
+        "correct",
+        "faster",
+        "holds",
+        "agree"
+      ],
+      [
+        "airport",
+        "station",
+        "door",
+        "total",
+        "overall",
+        "check in",
+        "early",
+        "reach",
+        "far"
+      ]
+    ],
+    "partial": [
+      [
+        "true",
+        "right",
+        "correct",
+        "faster",
+        "holds",
+        "agree"
+      ]
+    ],
+    "partialMessage": "Close. You agree it is faster, but why, when the flight is only an hour?"
+  },
+  "hints": [
+    "Don't compare only the time in the air or on the track.",
+    "Ask how far the stations and airports are from where you start and end.",
+    "Add up the whole trip, door to door, for both."
+  ],
+  "idealPath": [
+    "How long does the train take, station to station?",
+    "How far are the stations from my office and the client?",
+    "How long before the flight must I reach the airport, and how far is it?",
+    "What does each option add up to, door to door?"
+  ],
+  "published": true,
+  "facts": [
+    {
+      "id": "traintime",
+      "description": "How long the Shatabdi takes, station to station",
+      "answer": "About 3 hours 20 minutes, New Delhi to Chandigarh.",
+      "shortFact": "Train: 3h 20m station to station",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "train time",
+        "journey",
+        "duration"
+      ],
+      "phrasings": [
+        "How long does the Shatabdi take?",
+        "What is the train journey time?",
+        "When does the train reach Chandigarh?"
+      ]
+    },
+    {
+      "id": "stations",
+      "description": "How far the train stations are from your office and from the client's office",
+      "answer": "New Delhi station is 20 minutes from your office. Chandigarh station is 10 minutes from the client.",
+      "shortFact": "Stations are 20 and 10 minutes away",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "station",
+        "how far",
+        "reach station"
+      ],
+      "phrasings": [
+        "How far is the station from my office?",
+        "How far is Chandigarh station from the client?",
+        "How long to get to New Delhi station?"
+      ]
+    },
+    {
+      "id": "airports",
+      "description": "How far the airports are from your office and from the client, and how early you must reach the airport",
+      "answer": "Delhi airport is 70 minutes from your office, and you must be there an hour early. Chandigarh airport is 45 minutes from the client.",
+      "shortFact": "Airports 70 and 45 minutes away, plus 1 hour early",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "airport",
+        "check in",
+        "early"
+      ],
+      "phrasings": [
+        "How far is the airport from my office?",
+        "How early do I need to reach the airport?",
+        "How far is Chandigarh airport from the client?"
+      ]
+    },
+    {
+      "id": "total",
+      "description": "The total door to door time for the train and for the flight",
+      "answer": "Train: about 4 hours door to door. Flight: about 4 hours 20 minutes.",
+      "shortFact": "Door to door: train 4h, flight 4h 20m",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "door to door",
+        "total",
+        "overall"
+      ],
+      "phrasings": [
+        "What is the total door to door time for each?",
+        "Which is faster end to end?",
+        "How long is the whole trip by air?"
+      ]
+    },
+    {
+      "id": "cost",
+      "description": "Ticket prices for the train and the flight",
+      "answer": "The Shatabdi chair car is about ₹1,100. The Monday morning flight is about ₹2,800.",
+      "shortFact": "Train ₹1,100, flight ₹2,800",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "price",
+        "fare",
+        "cost"
+      ],
+      "phrasings": [
+        "How much is the train ticket?",
+        "What does the flight cost?",
+        "Which is cheaper?"
+      ]
+    },
+    {
+      "id": "flighttime",
+      "description": "How long the flight is in the air",
+      "answer": "The flight is about 1 hour.",
+      "shortFact": "Flight: 1 hour in the air",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "flight time",
+        "in the air"
+      ],
+      "phrasings": [
+        "How long is the flight?",
+        "What is the flying time?",
+        "How many hours in the air?"
+      ]
+    },
+    {
+      "id": "delays",
+      "description": "How often the train or the flight runs late",
+      "answer": "Both run on time most days. In winter, fog can delay both.",
+      "shortFact": "Both mostly on time; fog can delay both",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "delay",
+        "late",
+        "fog"
+      ],
+      "phrasings": [
+        "Does the train run late often?",
+        "Are flights delayed in winter?",
+        "Which is more punctual?"
+      ]
+    },
+    {
+      "id": "work",
+      "description": "Whether you can work during the journey",
+      "answer": "The Shatabdi has tables and charging points, so you can work most of the way.",
+      "shortFact": "You can work on the train",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "work",
+        "laptop",
+        "charging"
+      ],
+      "phrasings": [
+        "Can I work on the train?",
+        "Are there charging points?",
+        "Can I use my laptop on board?"
+      ]
+    }
+  ]
+}

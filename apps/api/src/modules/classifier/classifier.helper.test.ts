@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { normaliseText } from '../../lib/text.js';
-import { AnswerStateTypes, type ICaseFile } from '../../types/case.types.js';
+import { AnswerStateTypes, CaseKindTypes, type ICaseFile } from '../../types/case.types.js';
 import { ClassifierTierTypes, type IClassifierFactRow, type IFactMatchRow } from '../../types/classifier.types.js';
 import { ClassifierHelper } from './classifier.helper.js';
 
@@ -16,8 +16,8 @@ class TestableClassifierHelper extends ClassifierHelper {
     });
   pick = (matches: IFactMatchRow[], text = 'is the bus taking a different road') =>
     this.pickEmbeddingMatch({ normText: this.normaliseQuestion({ text }), matches, facts });
-  prompt = (observation: string, rows: IClassifierFactRow[]) =>
-    this.buildClassifierPrompt({ observation, facts: rows });
+  prompt = (observation: string, rows: IClassifierFactRow[], kind = CaseKindTypes.Mystery) =>
+    this.buildClassifierPrompt({ kind, observation, facts: rows });
   verdict = (match: string) => this.toVerdict({ match, facts });
   repeat = (factId: string | null, state: AnswerStateTypes, revealedFactIds: string[]) =>
     this.applyRepeat({ verdict: { state, factId }, tier: ClassifierTierTypes.Llm, revealedFactIds });
@@ -90,11 +90,20 @@ describe('tier 4 prompt and verdict', () => {
       const prompt = helper.prompt(
         c.observation,
         c.facts.map((f) => ({ fact_id: f.id, description: f.description, is_lead: f.isLead, is_key: f.isKey })),
+        c.kind,
       );
       expect(prompt).not.toContain(c.hiddenCause);
       for (const f of c.facts) expect(prompt).not.toContain(f.answer);
       expect(prompt).not.toMatch(/is_key|is_lead|isKey|isLead/);
     }
+  });
+
+  it('frames a statement as something to question, not a cause to find', () => {
+    const statement = helper.prompt('The recruiter says 12 LPA.', [], CaseKindTypes.Statement);
+    expect(statement).toContain('<statement>');
+    expect(statement).toContain("What's the catch?");
+    expect(statement).not.toContain('<observation>');
+    expect(helper.prompt('The bus is late.', [])).toContain('<observation>');
   });
 
   it('works out useful and noLead from the fact, and refuses unknown values', () => {

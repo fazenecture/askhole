@@ -1,4 +1,4 @@
-import type { AnswerStateTypes, IRubric } from './case.types.js';
+import type { AnswerStateTypes, CaseKindTypes, IRubric } from './case.types.js';
 import type { ClassifierTierTypes } from './classifier.types.js';
 
 export enum SessionStatusTypes {
@@ -45,6 +45,7 @@ export interface ISessionRow {
   close_answers: number;
   score: number | null;
   title: string;
+  kind: CaseKindTypes;
   par: number;
   observation: string;
   hidden_cause: string;
@@ -236,6 +237,7 @@ export interface IGradeByRubricReqObj {
 }
 
 export interface IGraderPromptReqObj {
+  kind: CaseKindTypes;
   observation: string;
   hiddenCause: string;
 }
@@ -324,6 +326,7 @@ export interface IPathStep {
 export interface IDebrief {
   caseId: string;
   title: string;
+  kind: CaseKindTypes;
   status: SessionStatusTypes;
   cause: string;
   stats: ISessionStats;

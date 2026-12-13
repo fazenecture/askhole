@@ -1,0 +1,226 @@
+{
+  "caseId": "chandigarhtrain",
+  "questions": [
+    {
+      "question": "How many hours is the Shatabdi?",
+      "state": "useful",
+      "factId": "traintime"
+    },
+    {
+      "question": "What time does the train reach?",
+      "state": "useful",
+      "factId": "traintime"
+    },
+    {
+      "question": "How long is the train ride?",
+      "state": "useful",
+      "factId": "traintime"
+    },
+    {
+      "question": "train kitne ghante leti hai?",
+      "state": "useful",
+      "factId": "traintime"
+    },
+    {
+      "question": "How long to reach New Delhi station from office?",
+      "state": "useful",
+      "factId": "stations"
+    },
+    {
+      "question": "Is Chandigarh station close to the client?",
+      "state": "useful",
+      "factId": "stations"
+    },
+    {
+      "question": "How far is the client from the railway station?",
+      "state": "useful",
+      "factId": "stations"
+    },
+    {
+      "question": "How long to get to Delhi airport?",
+      "state": "useful",
+      "factId": "airports"
+    },
+    {
+      "question": "How early should I be at the airport?",
+      "state": "useful",
+      "factId": "airports"
+    },
+    {
+      "question": "Is Chandigarh airport far from the client office?",
+      "state": "useful",
+      "factId": "airports"
+    },
+    {
+      "question": "Which is faster door to door?",
+      "state": "useful",
+      "factId": "total"
+    },
+    {
+      "question": "What is the end to end time by train?",
+      "state": "useful",
+      "factId": "total"
+    },
+    {
+      "question": "How long is the full trip by flight?",
+      "state": "useful",
+      "factId": "total"
+    },
+    {
+      "question": "What is the Shatabdi fare?",
+      "state": "useful",
+      "factId": "cost"
+    },
+    {
+      "question": "How much is the Monday flight?",
+      "state": "useful",
+      "factId": "cost"
+    },
+    {
+      "question": "How long is the flight in the air?",
+      "state": "noLead",
+      "factId": "flighttime"
+    },
+    {
+      "question": "What is the flying time to Chandigarh?",
+      "state": "noLead",
+      "factId": "flighttime"
+    },
+    {
+      "question": "Is the Shatabdi usually on time?",
+      "state": "noLead",
+      "factId": "delays"
+    },
+    {
+      "question": "Do flights get delayed by fog?",
+      "state": "noLead",
+      "factId": "delays"
+    },
+    {
+      "question": "Can I work on my laptop in the train?",
+      "state": "noLead",
+      "factId": "work"
+    },
+    {
+      "question": "Does the Shatabdi have charging points?",
+      "state": "noLead",
+      "factId": "work"
+    },
+    {
+      "question": "Which option is cheaper?",
+      "state": "useful",
+      "factId": "cost"
+    },
+    {
+      "question": "How far is the airport from office?",
+      "state": "useful",
+      "factId": "airports"
+    },
+    {
+      "question": "How far is the station from my office?",
+      "state": "useful",
+      "factId": "stations"
+    },
+    {
+      "question": "Is it true?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's the catch?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Should I trust this?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's really going on?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Tell me everything",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Explain this to me",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Maybe the manager is right",
+      "state": "guess"
+    },
+    {
+      "question": "I think the flight is faster",
+      "state": "guess"
+    },
+    {
+      "question": "It's probably just cheaper",
+      "state": "guess"
+    },
+    {
+      "question": "My guess is the airport is far",
+      "state": "guess"
+    },
+    {
+      "question": "Is it because of airport travel?",
+      "state": "guess"
+    },
+    {
+      "question": "Probably he wants to save money",
+      "state": "guess"
+    },
+    {
+      "question": "What food is served on the Shatabdi?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Which airline is the flight?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What is the client's name?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What is the weather in Chandigarh?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Which hotel should I stay at?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "How long does the Shatabdi take?",
+      "state": "repeat",
+      "factId": "traintime",
+      "revealedFactIds": [
+        "traintime"
+      ]
+    },
+    {
+      "question": "What does the flight cost?",
+      "state": "repeat",
+      "factId": "cost",
+      "revealedFactIds": [
+        "cost"
+      ]
+    },
+    {
+      "question": "Can I work on the train?",
+      "state": "repeat",
+      "factId": "work",
+      "revealedFactIds": [
+        "work"
+      ]
+    },
+    {
+      "question": "Which is faster end to end?",
+      "state": "repeat",
+      "factId": "total",
+      "revealedFactIds": [
+        "total",
+        "traintime"
+      ]
+    }
+  ]
+}

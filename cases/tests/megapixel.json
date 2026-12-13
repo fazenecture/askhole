@@ -1,0 +1,226 @@
+{
+  "caseId": "megapixel",
+  "questions": [
+    {
+      "question": "Are photos really 200 MP?",
+      "state": "useful",
+      "factId": "output"
+    },
+    {
+      "question": "What size are the pictures by default?",
+      "state": "useful",
+      "factId": "output"
+    },
+    {
+      "question": "Does it do pixel binning?",
+      "state": "useful",
+      "factId": "output"
+    },
+    {
+      "question": "photo kitne MP mein save hoti hai?",
+      "state": "useful",
+      "factId": "output"
+    },
+    {
+      "question": "Is the sensor large?",
+      "state": "useful",
+      "factId": "sensor"
+    },
+    {
+      "question": "How does its sensor compare with the 50 MP phone?",
+      "state": "useful",
+      "factId": "sensor"
+    },
+    {
+      "question": "What size is the image sensor?",
+      "state": "useful",
+      "factId": "sensor"
+    },
+    {
+      "question": "Does it have optical stabilisation?",
+      "state": "useful",
+      "factId": "ois"
+    },
+    {
+      "question": "Will videos be shaky without OIS?",
+      "state": "useful",
+      "factId": "ois"
+    },
+    {
+      "question": "Does the rival phone have OIS?",
+      "state": "useful",
+      "factId": "ois"
+    },
+    {
+      "question": "How good are night shots?",
+      "state": "useful",
+      "factId": "lowlight"
+    },
+    {
+      "question": "Which phone wins in low light reviews?",
+      "state": "useful",
+      "factId": "lowlight"
+    },
+    {
+      "question": "Are dark photos noisy?",
+      "state": "useful",
+      "factId": "lowlight"
+    },
+    {
+      "question": "Do you get a bonus for selling this model?",
+      "state": "useful",
+      "factId": "commission"
+    },
+    {
+      "question": "Is the brand paying shops to push this?",
+      "state": "useful",
+      "factId": "commission"
+    },
+    {
+      "question": "Are outdoor photos good?",
+      "state": "noLead",
+      "factId": "daylight"
+    },
+    {
+      "question": "How does it do in sunlight?",
+      "state": "noLead",
+      "factId": "daylight"
+    },
+    {
+      "question": "Does it shoot 4K?",
+      "state": "noLead",
+      "factId": "video"
+    },
+    {
+      "question": "What fps for video?",
+      "state": "noLead",
+      "factId": "video"
+    },
+    {
+      "question": "What is the battery capacity?",
+      "state": "noLead",
+      "factId": "battery"
+    },
+    {
+      "question": "How many watts is the charger?",
+      "state": "noLead",
+      "factId": "battery"
+    },
+    {
+      "question": "Is the sensor bigger than the rival's?",
+      "state": "useful",
+      "factId": "sensor"
+    },
+    {
+      "question": "How does it perform at night?",
+      "state": "useful",
+      "factId": "lowlight"
+    },
+    {
+      "question": "Does the shop earn extra on this phone?",
+      "state": "useful",
+      "factId": "commission"
+    },
+    {
+      "question": "Is it true?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's the catch?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Should I trust this?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's really going on?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Tell me everything",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Explain this to me",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Maybe megapixels don't matter",
+      "state": "guess"
+    },
+    {
+      "question": "I think the other phone is better",
+      "state": "guess"
+    },
+    {
+      "question": "It's probably marketing",
+      "state": "guess"
+    },
+    {
+      "question": "My guess is the sensor is small",
+      "state": "guess"
+    },
+    {
+      "question": "Is it because he gets a commission?",
+      "state": "guess"
+    },
+    {
+      "question": "Probably the photos are not 200 MP",
+      "state": "guess"
+    },
+    {
+      "question": "What colour is the phone?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Who is the brand ambassador?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "How thick is the phone?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Does the shop do repairs?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What is the brand's market share?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Do photos come out at 200 MP?",
+      "state": "repeat",
+      "factId": "output",
+      "revealedFactIds": [
+        "output"
+      ]
+    },
+    {
+      "question": "Does it have OIS?",
+      "state": "repeat",
+      "factId": "ois",
+      "revealedFactIds": [
+        "ois"
+      ]
+    },
+    {
+      "question": "How big is the battery?",
+      "state": "repeat",
+      "factId": "battery",
+      "revealedFactIds": [
+        "battery"
+      ]
+    },
+    {
+      "question": "How big is the camera sensor?",
+      "state": "repeat",
+      "factId": "sensor",
+      "revealedFactIds": [
+        "sensor",
+        "output"
+      ]
+    }
+  ]
+}

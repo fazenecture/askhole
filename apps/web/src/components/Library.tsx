@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { api } from '../lib/api';
 import { useLoad } from '../lib/hooks';
-import { categoryLabel, difficultyLabel } from '../lib/labels';
+import { categoryLabel, difficultyLabel, kindCopy } from '../lib/labels';
 import { Notice } from './Notice';
 import { LibrarySkeleton } from './Skeleton';
 import { TopBar } from './TopBar';
@@ -23,17 +23,17 @@ export const Library = () => {
           <div className="feat">
             <div>
               <div className="mono">
-                {['Start here', categoryLabel(featured), difficultyLabel(featured), `Par ${featured.par}`].join(' · ').toUpperCase()}
+                {['Start here', kindCopy(featured).short, categoryLabel(featured), difficultyLabel(featured), `Par ${featured.par}`].join(' · ').toUpperCase()}
               </div>
               <h1>{featured.observation}</h1>
-              <p>Find the cause by asking, not guessing.</p>
+              <p>{kindCopy(featured).tagline}</p>
             </div>
             <Link href={`/cases/${featured.id}`} className="btn">Start case</Link>
           </div>
           <div className="grid3">
             {cases.map((c) => (
               <Link key={c.id} href={`/cases/${c.id}`} className="card cc">
-                <span className="mono">{categoryLabel(c).toUpperCase()}</span>
+                <span className="mono">{`${kindCopy(c).short} · ${categoryLabel(c)}`.toUpperCase()}</span>
                 <h2>{c.title}</h2>
                 <p>{c.observation}</p>
                 <span className="meta">

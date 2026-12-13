@@ -6,6 +6,7 @@ import { api, ApiErrorTypes } from '../lib/api';
 import type { ICase, IDebrief } from '../lib/api.types';
 import { isSolved, pathLabel, plural, shareText, statCards, verdictLine } from '../lib/debrief';
 import { useCountUp, useLoad } from '../lib/hooks';
+import { kindCopy } from '../lib/labels';
 import { Notice } from './Notice';
 import { DebriefSkeleton } from './Skeleton';
 import { ThinkingMap } from './ThinkingMap';
@@ -76,7 +77,7 @@ const DebriefView = ({ debrief, cases }: { debrief: IDebrief; cases: ICase[] }) 
     <main className="wrap">
       <div className="debTop">
         <div className="mono" style={{ color: solved ? 'var(--green)' : 'var(--red)' }}>{solved ? 'SOLVED' : 'GAVE UP'}</div>
-        <h1>{solved ? `You found it in ${plural({ count: questions, one: 'question', many: 'questions' })}.` : "Here's what was going on."}</h1>
+        <h1>{solved ? `You found it in ${plural({ count: questions, one: 'question', many: 'questions' })}.` : kindCopy(debrief).reveal}</h1>
         <p>{debrief.cause}</p>
         <p className="verdict">{verdictLine({ debrief })}</p>
       </div>

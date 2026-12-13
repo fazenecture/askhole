@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { AnswerStateTypes, type ICaseFile } from '../../types/case.types.js';
+import { AnswerStateTypes, CaseKindTypes, type ICaseFile } from '../../types/case.types.js';
 import {
   GradeTypes,
   QuestionMarkTypes,
@@ -27,7 +27,8 @@ class TestableSessionHelper extends SessionHelper {
     });
   rubric = (caseFile: ICaseFile, conclusion: string) => this.gradeByRubric({ conclusion, rubric: caseFile.rubric });
   grade = (choice: string) => this.toGrade({ choice });
-  prompt = (observation: string, hiddenCause: string) => this.buildGraderPrompt({ observation, hiddenCause });
+  prompt = (observation: string, hiddenCause: string, kind = CaseKindTypes.Mystery) =>
+    this.buildGraderPrompt({ kind, observation, hiddenCause });
   hunch = (question: string) => this.toHunchText({ question });
   checked = (hunches: IHunchRow[], testsWords: string[]) => this.findCheckedHunches({ hunches, testsWords });
   shape = (questions: ISessionQuestionRow[]) => this.toShape({ questions });
@@ -111,6 +112,12 @@ describe('grading by the model', () => {
   it('gives the grader the cause', () => {
     expect(helper.prompt(bus.observation, bus.hiddenCause)).toContain(bus.hiddenCause);
   });
+
+  it('grades a statement against the real picture', () => {
+    const prompt = helper.prompt('The recruiter says 12 LPA.', 'Only 8.9 lakh is fixed.', CaseKindTypes.Statement);
+    expect(prompt).toContain('<real_picture>\nOnly 8.9 lakh is fixed.\n</real_picture>');
+    expect(prompt).not.toContain('<true_cause>');
+  });
 });
 
 describe('hunches', () => {
@@ -140,7 +147,7 @@ describe('hunches', () => {
 describe('debrief', () => {
   const session: ISessionRow = {
     id: 's', user_id: 'u', case_id: bus.id, status: SessionStatusTypes.Solved, hints_used: 1, wrong_answers: 0, close_answers: 2,
-    score: 92, title: bus.title, par: bus.par, observation: bus.observation, hidden_cause: bus.hiddenCause,
+    score: 92, title: bus.title, kind: bus.kind, par: bus.par, observation: bus.observation, hidden_cause: bus.hiddenCause,
     rubric: bus.rubric, hints: bus.hints, ideal_path: bus.idealPath,
   };
   const questions = [

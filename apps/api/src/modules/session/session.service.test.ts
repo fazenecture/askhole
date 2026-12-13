@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { IDbTransactionReqObj } from '../../lib/db.js';
 import { LlmUnavailableError, type ILlmChooseReqObj } from '../../lib/llm/llm.types.js';
-import { AnswerStateTypes } from '../../types/case.types.js';
+import { AnswerStateTypes, CaseKindTypes } from '../../types/case.types.js';
 import {
   ErrorCodeTypes,
   GradeTypes,
@@ -28,7 +28,7 @@ const SESSION_ID = 's';
 class FakeSessionService extends SessionService {
   row: ISessionRow = {
     id: SESSION_ID, user_id: 'u', case_id: 'bus', status: SessionStatusTypes.Active, hints_used: 0, wrong_answers: 0,
-    close_answers: 0, score: null, title: 'Bus', par: 2, observation: 'The bus is late.', hidden_cause: 'A market on the road.',
+    close_answers: 0, score: null, title: 'Bus', kind: CaseKindTypes.Mystery, par: 2, observation: 'The bus is late.', hidden_cause: 'A market on the road.',
     rubric: { solve: [['market'], ['road']], partial: [['road']], partialMessage: 'Close. Why Mondays?' },
     hints: ['a', 'b', 'c'], ideal_path: [],
   };

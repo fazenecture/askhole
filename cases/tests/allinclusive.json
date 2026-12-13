@@ -1,0 +1,226 @@
+{
+  "caseId": "allinclusive",
+  "questions": [
+    {
+      "question": "What does the 18,000 include?",
+      "state": "useful",
+      "factId": "covers"
+    },
+    {
+      "question": "Is the electricity bill part of the rent?",
+      "state": "useful",
+      "factId": "covers"
+    },
+    {
+      "question": "What is covered in all inclusive?",
+      "state": "useful",
+      "factId": "covers"
+    },
+    {
+      "question": "all inclusive mein kya kya aata hai?",
+      "state": "useful",
+      "factId": "covers"
+    },
+    {
+      "question": "What rate per unit do you charge for power?",
+      "state": "useful",
+      "factId": "electricity"
+    },
+    {
+      "question": "Is there a sub meter for the flat?",
+      "state": "useful",
+      "factId": "electricity"
+    },
+    {
+      "question": "How do I pay for electricity?",
+      "state": "useful",
+      "factId": "electricity"
+    },
+    {
+      "question": "Do I pay society maintenance separately?",
+      "state": "useful",
+      "factId": "maintenance"
+    },
+    {
+      "question": "How much is the maintenance per month?",
+      "state": "useful",
+      "factId": "maintenance"
+    },
+    {
+      "question": "Is maintenance added later?",
+      "state": "useful",
+      "factId": "maintenance"
+    },
+    {
+      "question": "Will I get the full deposit back?",
+      "state": "useful",
+      "factId": "deposit"
+    },
+    {
+      "question": "Is anything cut from the deposit when I leave?",
+      "state": "useful",
+      "factId": "deposit"
+    },
+    {
+      "question": "What deductions happen on the deposit?",
+      "state": "useful",
+      "factId": "deposit"
+    },
+    {
+      "question": "What does the present tenant pay every month in total?",
+      "state": "useful",
+      "factId": "tenant"
+    },
+    {
+      "question": "What is the actual monthly cost for the current tenant?",
+      "state": "useful",
+      "factId": "tenant"
+    },
+    {
+      "question": "How long is the rent agreement?",
+      "state": "noLead",
+      "factId": "lockin"
+    },
+    {
+      "question": "Is there a lock in?",
+      "state": "noLead",
+      "factId": "lockin"
+    },
+    {
+      "question": "What furniture is included?",
+      "state": "noLead",
+      "factId": "furnishing"
+    },
+    {
+      "question": "Does it have a geyser?",
+      "state": "noLead",
+      "factId": "furnishing"
+    },
+    {
+      "question": "Do I get a parking spot?",
+      "state": "noLead",
+      "factId": "parking"
+    },
+    {
+      "question": "Is car parking covered?",
+      "state": "noLead",
+      "factId": "parking"
+    },
+    {
+      "question": "What is the electricity rate here?",
+      "state": "useful",
+      "factId": "electricity"
+    },
+    {
+      "question": "Is society maintenance extra?",
+      "state": "useful",
+      "factId": "maintenance"
+    },
+    {
+      "question": "How much does the current tenant pay altogether?",
+      "state": "useful",
+      "factId": "tenant"
+    },
+    {
+      "question": "Is it true?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's the catch?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Should I trust this?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's really going on?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Tell me everything",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Explain this to me",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Maybe there are hidden charges",
+      "state": "guess"
+    },
+    {
+      "question": "I think electricity is extra",
+      "state": "guess"
+    },
+    {
+      "question": "It's probably not all inclusive",
+      "state": "guess"
+    },
+    {
+      "question": "My guess is the landlord is lying",
+      "state": "guess"
+    },
+    {
+      "question": "Is it because of maintenance?",
+      "state": "guess"
+    },
+    {
+      "question": "Probably the deposit is not refundable",
+      "state": "guess"
+    },
+    {
+      "question": "What is the landlord's profession?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "How old is the building?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Which floor is the gym on?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Who lived here before the current tenant?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What is the nearest mall?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What does all inclusive cover?",
+      "state": "repeat",
+      "factId": "covers",
+      "revealedFactIds": [
+        "covers"
+      ]
+    },
+    {
+      "question": "Is maintenance included?",
+      "state": "repeat",
+      "factId": "maintenance",
+      "revealedFactIds": [
+        "maintenance"
+      ]
+    },
+    {
+      "question": "Is parking included?",
+      "state": "repeat",
+      "factId": "parking",
+      "revealedFactIds": [
+        "parking"
+      ]
+    },
+    {
+      "question": "How much deposit do I get back?",
+      "state": "repeat",
+      "factId": "deposit",
+      "revealedFactIds": [
+        "deposit",
+        "covers"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "id": "acsaving",
+  "title": "The 60% saving AC",
+  "kind": "statement",
+  "category": "shopping",
+  "difficulty": "easy",
+  "par": 4,
+  "observation": "At an electronics store, the salesman says: \"This 5 star inverter AC will cut your electricity bill by 60%.\" It costs ₹52,000.",
+  "roleLine": "You're buying an AC. You can ask the salesman, read the energy label and spec sheet, and check your own bills.",
+  "shortLabel": "AC that saves 60%",
+  "hiddenCause": "For you, the claim mostly holds, but not because of this model. The 60% is measured against a 10 year old non inverter AC, and yours is a 2013 non inverter, so switching will cut your cooling bill by roughly half or more. But the 3 star inverter at ₹38,000 saves about 50% against the same old AC. Most of the saving comes from switching to any inverter AC, and the extra ₹14,000 for 5 stars takes about 8 years to recover.",
+  "rubric": {
+    "solve": [
+      [
+        "old",
+        "non inverter",
+        "noninverter",
+        "compared",
+        "any inverter",
+        "3 star",
+        "three star",
+        "cheaper",
+        "payback",
+        "8 years"
+      ]
+    ],
+    "partial": [
+      [
+        "inverter",
+        "true",
+        "right",
+        "correct"
+      ]
+    ],
+    "partialMessage": "Close. The saving may be real, but is this model the reason for it?"
+  },
+  "hints": [
+    "Ask what the 60% is measured against.",
+    "Think about what you have at home right now.",
+    "Ask how a cheaper inverter model compares."
+  ],
+  "idealPath": [
+    "What is the 60% saving compared with?",
+    "Is my current AC like the one they compared with?",
+    "How much would the cheaper inverter model save?",
+    "How long would the price difference take to pay back?"
+  ],
+  "published": true,
+  "facts": [
+    {
+      "id": "baseline",
+      "description": "What the 60% saving is measured against: the type and age of the AC used in the comparison and the test conditions",
+      "answer": "It is measured against a 10 year old non inverter 1.5 ton AC, running 8 hours a day at 24°C.",
+      "shortFact": "60% is versus a 10 year old non inverter AC",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "compared",
+        "baseline",
+        "against",
+        "measured"
+      ],
+      "phrasings": [
+        "What is the 60% compared with?",
+        "Which AC did they compare it against?",
+        "How was the 60% saving measured?"
+      ]
+    },
+    {
+      "id": "yourac",
+      "description": "The type and age of the buyer's current AC at home",
+      "answer": "Yours is a 2013 non inverter split AC, the same kind as in the comparison.",
+      "shortFact": "Your AC is a 2013 non inverter, like the test",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "current ac",
+        "my ac",
+        "old ac"
+      ],
+      "phrasings": [
+        "What kind of AC do I have now?",
+        "How old is my current AC?",
+        "Is my present AC an inverter?"
+      ]
+    },
+    {
+      "id": "cheaper",
+      "description": "How a cheaper 3 star inverter model compares in price and in electricity saving",
+      "answer": "The 3 star inverter model costs ₹38,000 and saves about 50% against the same old AC.",
+      "shortFact": "3 star inverter: ₹38,000, saves about 50%",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "3 star",
+        "cheaper",
+        "other model"
+      ],
+      "phrasings": [
+        "How much does the 3 star inverter save?",
+        "Is there a cheaper inverter model?",
+        "How does the 3 star compare with the 5 star?"
+      ]
+    },
+    {
+      "id": "payback",
+      "description": "How long the extra price of the 5 star model takes to recover through lower electricity bills",
+      "answer": "The extra ₹14,000 over the 3 star model saves about ₹1,800 a year at your usage, so about 8 years to recover.",
+      "shortFact": "Extra cost for 5 star takes about 8 years to recover",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "payback",
+        "recover",
+        "worth"
+      ],
+      "phrasings": [
+        "How long until the extra cost pays back?",
+        "How much more would 5 star save over 3 star per year?",
+        "Is the extra price worth it in savings?"
+      ]
+    },
+    {
+      "id": "usage",
+      "description": "The buyer's own AC usage and current summer electricity bills",
+      "answer": "You run the AC about 8 hours a night in summer. Summer bills are around ₹4,500 a month.",
+      "shortFact": "8 hours a night, summer bills about ₹4,500",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "usage",
+        "bill",
+        "hours"
+      ],
+      "phrasings": [
+        "How many hours do I run the AC?",
+        "What are my summer electricity bills?",
+        "How much electricity do I use in summer?"
+      ]
+    },
+    {
+      "id": "warranty",
+      "description": "Warranty on the compressor and the rest of the unit",
+      "answer": "10 years on the compressor and 1 year on the unit.",
+      "shortFact": "10 year compressor warranty",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "warranty",
+        "guarantee"
+      ],
+      "phrasings": [
+        "What is the warranty on this AC?",
+        "How long is the compressor covered?",
+        "Is there a guarantee on the unit?"
+      ]
+    },
+    {
+      "id": "install",
+      "description": "Installation charges and what installation includes",
+      "answer": "Installation is ₹1,500 extra, including a 3 metre copper pipe.",
+      "shortFact": "Installation ₹1,500 extra",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "installation",
+        "fitting"
+      ],
+      "phrasings": [
+        "Is installation free?",
+        "What does installation cost?",
+        "Are there extra charges for fitting?"
+      ]
+    },
+    {
+      "id": "label",
+      "description": "What the BEE energy star label on the unit says, such as rated yearly units of electricity",
+      "answer": "The label rates it at 760 units a year under standard test conditions.",
+      "shortFact": "Energy label: 760 units a year",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "label",
+        "star rating",
+        "bee"
+      ],
+      "phrasings": [
+        "What does the energy label say?",
+        "How many units a year is it rated for?",
+        "What is the BEE rating on it?"
+      ]
+    }
+  ]
+}

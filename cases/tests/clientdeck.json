@@ -1,0 +1,226 @@
+{
+  "caseId": "clientdeck",
+  "questions": [
+    {
+      "question": "Who exactly said they did not like it?",
+      "state": "useful",
+      "factId": "who"
+    },
+    {
+      "question": "Was the complaint from someone senior?",
+      "state": "useful",
+      "factId": "who"
+    },
+    {
+      "question": "Which client person gave negative feedback?",
+      "state": "useful",
+      "factId": "who"
+    },
+    {
+      "question": "kisne bola deck kharab hai?",
+      "state": "useful",
+      "factId": "who"
+    },
+    {
+      "question": "Which slides got negative comments?",
+      "state": "useful",
+      "factId": "what"
+    },
+    {
+      "question": "Was it the whole deck or one part?",
+      "state": "useful",
+      "factId": "what"
+    },
+    {
+      "question": "What part of the deck did they find confusing?",
+      "state": "useful",
+      "factId": "what"
+    },
+    {
+      "question": "What did their head of operations say?",
+      "state": "useful",
+      "factId": "decider"
+    },
+    {
+      "question": "Did the main decision maker complain?",
+      "state": "useful",
+      "factId": "decider"
+    },
+    {
+      "question": "How did the senior client person respond?",
+      "state": "useful",
+      "factId": "decider"
+    },
+    {
+      "question": "Did they actually ask us to redo it?",
+      "state": "useful",
+      "factId": "deadline"
+    },
+    {
+      "question": "Where did the Friday date come from?",
+      "state": "useful",
+      "factId": "deadline"
+    },
+    {
+      "question": "Did the client give a deadline?",
+      "state": "useful",
+      "factId": "deadline"
+    },
+    {
+      "question": "Did they write to us after the call?",
+      "state": "useful",
+      "factId": "email"
+    },
+    {
+      "question": "What does the follow up email ask for?",
+      "state": "useful",
+      "factId": "email"
+    },
+    {
+      "question": "Did the call go over time?",
+      "state": "noLead",
+      "factId": "mood"
+    },
+    {
+      "question": "Why did it feel bad to you?",
+      "state": "noLead",
+      "factId": "mood"
+    },
+    {
+      "question": "Did they like our previous decks?",
+      "state": "noLead",
+      "factId": "history"
+    },
+    {
+      "question": "How many rounds of changes did past decks need?",
+      "state": "noLead",
+      "factId": "history"
+    },
+    {
+      "question": "Did anyone comment on the other slides?",
+      "state": "useful",
+      "factId": "what"
+    },
+    {
+      "question": "Was the feedback from a junior person?",
+      "state": "useful",
+      "factId": "who"
+    },
+    {
+      "question": "Is Friday a client deadline?",
+      "state": "useful",
+      "factId": "deadline"
+    },
+    {
+      "question": "Is there a written follow up from them?",
+      "state": "useful",
+      "factId": "email"
+    },
+    {
+      "question": "Did the boss on their side ask for anything?",
+      "state": "useful",
+      "factId": "decider"
+    },
+    {
+      "question": "Is it true?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's the catch?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Should I trust this?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's really going on?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Tell me everything",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Explain this to me",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Maybe they hated the design",
+      "state": "guess"
+    },
+    {
+      "question": "I think the colleague is overreacting",
+      "state": "guess"
+    },
+    {
+      "question": "It's probably fine",
+      "state": "guess"
+    },
+    {
+      "question": "My guess is only one slide was the problem",
+      "state": "guess"
+    },
+    {
+      "question": "Is it because of the pricing?",
+      "state": "guess"
+    },
+    {
+      "question": "Probably the client is just picky",
+      "state": "guess"
+    },
+    {
+      "question": "What font did we use?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What is the client company's revenue?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Where is the client's office?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "How long did the deck take to make?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What software made the charts?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Who on their side said they hated it?",
+      "state": "repeat",
+      "factId": "who",
+      "revealedFactIds": [
+        "who"
+      ]
+    },
+    {
+      "question": "Which slide did they have a problem with?",
+      "state": "repeat",
+      "factId": "what",
+      "revealedFactIds": [
+        "what"
+      ]
+    },
+    {
+      "question": "How did this client react to earlier decks?",
+      "state": "repeat",
+      "factId": "history",
+      "revealedFactIds": [
+        "history"
+      ]
+    },
+    {
+      "question": "Who set the Friday deadline?",
+      "state": "repeat",
+      "factId": "deadline",
+      "revealedFactIds": [
+        "deadline",
+        "who"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "caseId": "officereturn",
+  "questions": [
+    {
+      "question": "What do we mean by productivity here?",
+      "state": "useful",
+      "factId": "metric"
+    },
+    {
+      "question": "Which dashboard shows the drop?",
+      "state": "useful",
+      "factId": "metric"
+    },
+    {
+      "question": "How are we measuring output?",
+      "state": "useful",
+      "factId": "metric"
+    },
+    {
+      "question": "productivity kaise measure kar rahe ho?",
+      "state": "useful",
+      "factId": "metric"
+    },
+    {
+      "question": "Is the drop across all teams?",
+      "state": "useful",
+      "factId": "whichteam"
+    },
+    {
+      "question": "Which department is down?",
+      "state": "useful",
+      "factId": "whichteam"
+    },
+    {
+      "question": "Did sales numbers fall too?",
+      "state": "useful",
+      "factId": "whichteam"
+    },
+    {
+      "question": "When exactly did numbers start falling?",
+      "state": "useful",
+      "factId": "when"
+    },
+    {
+      "question": "When did hybrid start for us?",
+      "state": "useful",
+      "factId": "when"
+    },
+    {
+      "question": "Did the dip line up with going hybrid?",
+      "state": "useful",
+      "factId": "when"
+    },
+    {
+      "question": "Has anyone resigned from support recently?",
+      "state": "useful",
+      "factId": "headcount"
+    },
+    {
+      "question": "How many people are in the support team now?",
+      "state": "useful",
+      "factId": "headcount"
+    },
+    {
+      "question": "Were the people who left replaced?",
+      "state": "useful",
+      "factId": "headcount"
+    },
+    {
+      "question": "Are people slower on home days?",
+      "state": "useful",
+      "factId": "officevshome"
+    },
+    {
+      "question": "Compare tickets closed in office versus at home",
+      "state": "useful",
+      "factId": "officevshome"
+    },
+    {
+      "question": "Are we getting more tickets than before?",
+      "state": "noLead",
+      "factId": "volume"
+    },
+    {
+      "question": "Has incoming work gone up?",
+      "state": "noLead",
+      "factId": "volume"
+    },
+    {
+      "question": "Did we switch to a new tool this year?",
+      "state": "noLead",
+      "factId": "tools"
+    },
+    {
+      "question": "Has any process changed recently?",
+      "state": "noLead",
+      "factId": "tools"
+    },
+    {
+      "question": "Who decided on 5 days in office?",
+      "state": "noLead",
+      "factId": "decision"
+    },
+    {
+      "question": "Does the rule apply to other teams as well?",
+      "state": "noLead",
+      "factId": "decision"
+    },
+    {
+      "question": "Is output at home lower than in office?",
+      "state": "useful",
+      "factId": "officevshome"
+    },
+    {
+      "question": "Which teams are flat or up?",
+      "state": "useful",
+      "factId": "whichteam"
+    },
+    {
+      "question": "Did support lose any seniors?",
+      "state": "useful",
+      "factId": "headcount"
+    },
+    {
+      "question": "Is it true?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's the catch?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Should I trust this?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's really going on?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Tell me everything",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Explain this to me",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Maybe people slack off at home",
+      "state": "guess"
+    },
+    {
+      "question": "I think the boss just wants us in office",
+      "state": "guess"
+    },
+    {
+      "question": "It's probably because of WFH",
+      "state": "guess"
+    },
+    {
+      "question": "My guess is leadership wants control",
+      "state": "guess"
+    },
+    {
+      "question": "Is it because of the commute?",
+      "state": "guess"
+    },
+    {
+      "question": "Probably the numbers are cherry picked",
+      "state": "guess"
+    },
+    {
+      "question": "How big is the office cafeteria?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What is our company stock price?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "How many floors does the office have?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What is the boss's favourite movie?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "When is the next office party?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "How is productivity measured?",
+      "state": "repeat",
+      "factId": "metric",
+      "revealedFactIds": [
+        "metric"
+      ]
+    },
+    {
+      "question": "When did the drop start?",
+      "state": "repeat",
+      "factId": "when",
+      "revealedFactIds": [
+        "when"
+      ]
+    },
+    {
+      "question": "Did we change any tools?",
+      "state": "repeat",
+      "factId": "tools",
+      "revealedFactIds": [
+        "tools"
+      ]
+    },
+    {
+      "question": "Did anyone leave the support team?",
+      "state": "repeat",
+      "factId": "headcount",
+      "revealedFactIds": [
+        "headcount",
+        "metric"
+      ]
+    }
+  ]
+}

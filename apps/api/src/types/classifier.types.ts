@@ -1,4 +1,4 @@
-import type { AnswerStateTypes } from './case.types.js';
+import type { AnswerStateTypes, CaseKindTypes } from './case.types.js';
 
 export enum ClassifierTierTypes {
   Rules = 1,
@@ -14,6 +14,7 @@ export enum PhrasingSourceTypes {
 
 export interface IClassifierCaseRow {
   id: string;
+  kind: CaseKindTypes;
   observation: string;
 }
 
@@ -111,6 +112,7 @@ export interface IFactVerdictReqObj {
 }
 
 export interface IBuildPromptReqObj {
+  kind: CaseKindTypes;
   observation: string;
   facts: IClassifierFactRow[];
 }

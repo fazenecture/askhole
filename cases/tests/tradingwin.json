@@ -1,0 +1,226 @@
+{
+  "caseId": "tradingwin",
+  "questions": [
+    {
+      "question": "Are you up or down for the month?",
+      "state": "useful",
+      "factId": "month"
+    },
+    {
+      "question": "What about the weeks before this one?",
+      "state": "useful",
+      "factId": "month"
+    },
+    {
+      "question": "What is your total profit or loss this month?",
+      "state": "useful",
+      "factId": "month"
+    },
+    {
+      "question": "pure mahine ka P&L kya hai?",
+      "state": "useful",
+      "factId": "month"
+    },
+    {
+      "question": "Do you earn anything if I sign up?",
+      "state": "useful",
+      "factId": "referral"
+    },
+    {
+      "question": "Why do you want me to use your link?",
+      "state": "useful",
+      "factId": "referral"
+    },
+    {
+      "question": "Is your link a referral code?",
+      "state": "useful",
+      "factId": "referral"
+    },
+    {
+      "question": "What instruments did you trade?",
+      "state": "useful",
+      "factId": "what"
+    },
+    {
+      "question": "How much money is in your account?",
+      "state": "useful",
+      "factId": "what"
+    },
+    {
+      "question": "Were these options trades?",
+      "state": "useful",
+      "factId": "what"
+    },
+    {
+      "question": "What does SEBI say about F&O traders?",
+      "state": "useful",
+      "factId": "odds"
+    },
+    {
+      "question": "Do most retail traders make money?",
+      "state": "useful",
+      "factId": "odds"
+    },
+    {
+      "question": "How many options traders lose money?",
+      "state": "useful",
+      "factId": "odds"
+    },
+    {
+      "question": "How much brokerage did you pay?",
+      "state": "useful",
+      "factId": "charges"
+    },
+    {
+      "question": "What did the trades cost in fees?",
+      "state": "useful",
+      "factId": "charges"
+    },
+    {
+      "question": "What are the charges per order?",
+      "state": "useful",
+      "factId": "charges"
+    },
+    {
+      "question": "Since when are you trading?",
+      "state": "noLead",
+      "factId": "experience"
+    },
+    {
+      "question": "How many months of trading do you have?",
+      "state": "noLead",
+      "factId": "experience"
+    },
+    {
+      "question": "Is the app SEBI registered?",
+      "state": "noLead",
+      "factId": "app"
+    },
+    {
+      "question": "Is this a regulated broker?",
+      "state": "noLead",
+      "factId": "app"
+    },
+    {
+      "question": "Did you lose money in other weeks?",
+      "state": "useful",
+      "factId": "month"
+    },
+    {
+      "question": "How much capital did you put in?",
+      "state": "useful",
+      "factId": "what"
+    },
+    {
+      "question": "What share of retail traders are profitable?",
+      "state": "useful",
+      "factId": "odds"
+    },
+    {
+      "question": "What do you get for my sign up?",
+      "state": "useful",
+      "factId": "referral"
+    },
+    {
+      "question": "Is it true?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's the catch?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Should I trust this?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "What's really going on?",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Tell me everything",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Explain this to me",
+      "state": "tooBroad"
+    },
+    {
+      "question": "Maybe he lost money elsewhere",
+      "state": "guess"
+    },
+    {
+      "question": "I think it is a scam",
+      "state": "guess"
+    },
+    {
+      "question": "It's probably luck",
+      "state": "guess"
+    },
+    {
+      "question": "My guess is he wants a referral bonus",
+      "state": "guess"
+    },
+    {
+      "question": "Is it because of his referral bonus?",
+      "state": "guess"
+    },
+    {
+      "question": "Probably most people lose",
+      "state": "guess"
+    },
+    {
+      "question": "What is the app's logo?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Which college did he go to?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What phone does he use?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "What is the Nifty level today?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "Who founded the app?",
+      "state": "cantCheck"
+    },
+    {
+      "question": "How did the whole month go?",
+      "state": "repeat",
+      "factId": "month",
+      "revealedFactIds": [
+        "month"
+      ]
+    },
+    {
+      "question": "Is that a referral link?",
+      "state": "repeat",
+      "factId": "referral",
+      "revealedFactIds": [
+        "referral"
+      ]
+    },
+    {
+      "question": "Is the app registered with SEBI?",
+      "state": "repeat",
+      "factId": "app",
+      "revealedFactIds": [
+        "app"
+      ]
+    },
+    {
+      "question": "What did they trade?",
+      "state": "repeat",
+      "factId": "what",
+      "revealedFactIds": [
+        "what",
+        "month"
+      ]
+    }
+  ]
+}

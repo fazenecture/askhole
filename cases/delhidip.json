@@ -1,6 +1,7 @@
 {
   "id": "delhidip",
   "title": "The Delhi dip",
+  "kind": "mystery",
   "category": "product",
   "difficulty": "medium",
   "par": 6,

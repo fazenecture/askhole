@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { api, asApiError, type ApiError } from '../lib/api';
 import type { ICase, IConclusion } from '../lib/api.types';
 import { useIsPhone } from '../lib/hooks';
+import { kindCopy } from '../lib/labels';
 import {
   addAnswer, canConclude, coachLine, countedAnswers, isCapped, MAX_QUESTION_LENGTH, milestoneLine, newPlay, responseLine,
 } from '../lib/play';
@@ -243,6 +244,7 @@ export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
         <ConcludeScreen
           play={play}
           hintCount={theCase.hintCount}
+          kind={theCase.kind}
           text={conclusion}
           onText={({ text }) => setConclusion(text)}
           verdict={verdict}
@@ -262,7 +264,7 @@ export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
             </button>
           </div>
           <div className="obs">
-            <div className="mono">OBSERVATION</div>
+            <div className="mono">{kindCopy(theCase).label}</div>
             <h1>{theCase.observation}</h1>
             <p className="soft">{theCase.roleLine}</p>
           </div>

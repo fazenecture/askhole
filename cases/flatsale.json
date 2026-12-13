@@ -1,0 +1,177 @@
+{
+  "id": "flatsale",
+  "title": "Flat 70% off",
+  "kind": "statement",
+  "category": "shopping",
+  "difficulty": "easy",
+  "par": 4,
+  "observation": "A big banner outside a clothing store in a mall says: \"FLAT 70% OFF. TODAY ONLY.\"",
+  "roleLine": "You're shopping. You can ask the staff, look at price tags and bills, and check the brand's website.",
+  "shortLabel": "Flat 70% off, today only",
+  "hiddenCause": "It isn't flat 70%. Only one rack of about 40 items is at 70%, and the rest of the store is at 20 to 30%. The MRP on that rack was raised last month, so the real discount is closer to 55%, and the same shirts sell for ₹899 on the brand's website every day. The 'today only' banner has been up every weekend for two months.",
+  "rubric": {
+    "solve": [
+      [
+        "up to",
+        "upto",
+        "one rack",
+        "few items",
+        "some items",
+        "mrp",
+        "raised",
+        "inflated",
+        "not all",
+        "only some",
+        "rest of the store"
+      ]
+    ],
+    "partial": [
+      [
+        "every weekend",
+        "today only",
+        "always",
+        "website"
+      ]
+    ],
+    "partialMessage": "Close. You caught one trick. What about the 70% itself?"
+  },
+  "hints": [
+    "Ask whether everything in the store is at 70%.",
+    "Look closely at the MRP on the sale items.",
+    "Ask how long this 'today only' sale has been running."
+  ],
+  "idealPath": [
+    "Is everything in the store at 70% off?",
+    "What was the MRP of these items last month?",
+    "How long has this sale been running?"
+  ],
+  "published": true,
+  "facts": [
+    {
+      "id": "coverage",
+      "description": "Which items are at 70% off, and what discount the rest of the store has",
+      "answer": "Only one rack of about 40 items is at 70%. The rest of the store is at 20 to 30%.",
+      "shortFact": "Only one rack is at 70% off",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "everything",
+        "all items",
+        "which items"
+      ],
+      "phrasings": [
+        "Is everything in the store at 70%?",
+        "Which items have 70% off?",
+        "What discount is on the rest of the store?"
+      ]
+    },
+    {
+      "id": "mrp",
+      "description": "Whether the MRP on the sale items was changed recently, and their earlier price",
+      "answer": "The MRP on the sale rack went up last month. A shirt tagged ₹2,999 was ₹1,999 in September.",
+      "shortFact": "MRP on sale items raised last month",
+      "isLead": true,
+      "isKey": true,
+      "tests": [
+        "mrp",
+        "original price",
+        "tag"
+      ],
+      "phrasings": [
+        "Was the MRP changed recently?",
+        "What was the price of this shirt last month?",
+        "Is the original price on the tag real?"
+      ]
+    },
+    {
+      "id": "duration",
+      "description": "How long the 'today only' sale has really been running",
+      "answer": "The same 'today only' banner has been up every weekend for two months.",
+      "shortFact": "'Today only' has run every weekend",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "today only",
+        "how long",
+        "last"
+      ],
+      "phrasings": [
+        "How long has this sale been going on?",
+        "Is it really today only?",
+        "Was this sale on last weekend too?"
+      ]
+    },
+    {
+      "id": "online",
+      "description": "The price of the same items on the brand's own website",
+      "answer": "The same shirts sell for ₹899 on the brand's website every day.",
+      "shortFact": "Same shirts are ₹899 online every day",
+      "isLead": true,
+      "isKey": false,
+      "tests": [
+        "online",
+        "website",
+        "app"
+      ],
+      "phrasings": [
+        "What does the website charge for this shirt?",
+        "Is it cheaper online?",
+        "What is the online price of these items?"
+      ]
+    },
+    {
+      "id": "returns",
+      "description": "The return and exchange policy on sale items",
+      "answer": "Sale items can be exchanged within 7 days but not returned for money.",
+      "shortFact": "Sale items: exchange only, no refund",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "return",
+        "exchange",
+        "refund"
+      ],
+      "phrasings": [
+        "Can I return sale items?",
+        "Is there an exchange policy?",
+        "Do I get a refund on sale purchases?"
+      ]
+    },
+    {
+      "id": "quality",
+      "description": "Whether sale items are old stock, defective, or made for the sale",
+      "answer": "They are this season's stock and not defective.",
+      "shortFact": "This season's stock, not defective",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "old stock",
+        "defect",
+        "quality"
+      ],
+      "phrasings": [
+        "Is this old stock?",
+        "Are the sale items defective?",
+        "Is the quality the same as regular items?"
+      ]
+    },
+    {
+      "id": "payment",
+      "description": "Extra bank card offers on top of the sale",
+      "answer": "10% extra off with one bank's credit card, up to ₹500.",
+      "shortFact": "10% extra with one bank card",
+      "isLead": false,
+      "isKey": false,
+      "tests": [
+        "card",
+        "bank offer",
+        "cashback"
+      ],
+      "phrasings": [
+        "Is there any bank card offer?",
+        "Do I get extra off with a credit card?",
+        "Any cashback on payment?"
+      ]
+    }
+  ]
+}

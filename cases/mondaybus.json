@@ -1,6 +1,7 @@
 {
   "id": "mondaybus",
   "title": "The Monday bus",
+  "kind": "mystery",
   "category": "dailyLife",
   "difficulty": "easy",
   "par": 4,

@@ -13,7 +13,7 @@ export const stepOf = (over: Partial<IPathStep>): IPathStep => ({
 });
 
 export const debriefOf = (over: Partial<IDebrief>): IDebrief => ({
-  caseId: 'mondaybus', title: 'The Monday bus', status: 'solved', cause: 'A bazaar.',
+  caseId: 'mondaybus', title: 'The Monday bus', kind: 'mystery', status: 'solved', cause: 'A bazaar.',
   stats: {
     questions: 3, par: 4, deadEnds: 1, notCounted: 0, guesses: 0, hunches: 0, hunchesChecked: 0, hintsUsed: 0,
     hintsTotal: 3, wrongAnswers: 0, closeAnswers: 0, score: 100,

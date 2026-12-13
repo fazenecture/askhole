@@ -1,6 +1,7 @@
 {
   "id": "balcony",
   "title": "The wilting balcony",
+  "kind": "mystery",
   "category": "dailyLife",
   "difficulty": "easy",
   "par": 4,
@@ -49,7 +50,7 @@
     "What's different about that side: sun, water or air?",
     "Has anything new appeared near that wall?"
   ],
-  "published": true,
+  "published": false,
   "facts": [
     {
       "id": "ac",
