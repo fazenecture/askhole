@@ -85,7 +85,7 @@
     },
     {
       "id": "ois",
-      "description": "Whether the camera has optical image stabilisation (OIS)",
+      "description": "Whether the camera has optical image stabilisation (OIS), which keeps photos and videos steady",
       "answer": "It has no OIS. The rival phone has OIS.",
       "shortFact": "No OIS; the rival has it",
       "isLead": true,

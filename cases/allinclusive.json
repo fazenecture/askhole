@@ -118,7 +118,7 @@
     },
     {
       "id": "tenant",
-      "description": "What the current tenant actually pays in total each month",
+      "description": "How much the current tenant pays in total each month, with every charge added up",
       "answer": "The current tenant pays about ₹23,000 a month in all.",
       "shortFact": "Current tenant pays about ₹23,000 in all",
       "isLead": true,

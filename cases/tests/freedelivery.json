@@ -58,8 +58,7 @@
     },
     {
       "question": "Why is delivery free on my order?",
-      "state": "useful",
-      "factId": "threshold"
+      "state": "tooBroad"
     },
     {
       "question": "What is the cutoff for free delivery?",

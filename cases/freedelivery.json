@@ -122,7 +122,7 @@
     },
     {
       "id": "distance",
-      "description": "Distance to the restaurant and delivery time",
+      "description": "How far away the restaurant is and how long the delivery will take to arrive",
       "answer": "The restaurant is 3 km away. Estimated time is 35 minutes.",
       "shortFact": "3 km away, 35 minutes",
       "isLead": false,

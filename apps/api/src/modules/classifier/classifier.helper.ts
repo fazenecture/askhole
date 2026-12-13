@@ -106,7 +106,7 @@ export class ClassifierHelper extends ClassifierDb {
       ? "tooBroad: the question asks for the verdict itself (\"Is it true?\", \"What's the catch?\", \"Should I trust this?\") or for everything at once, without naming anything specific to look up."
       : 'tooBroad: the question asks for the cause itself, or for everything at once, without naming anything specific to look up.';
     const guess = isStatement
-      ? 'guess: the player states or proposes what is behind the statement ("It\'s a scam", "Maybe there are hidden charges", "Is it because they get a commission?") and isn\'t asking for information.'
+      ? 'guess: the player states or proposes what is behind the statement ("It\'s a scam", "Maybe there are hidden charges", "Is it because they get a commission?") and isn\'t asking for information. A question that asks whether something exists or holds ("Are there hidden charges?", "Is the MRP real?") is asking for information, so match it to its fact.'
       : 'guess: the player states or proposes a cause ("It was X", "Maybe X", "Is it because of X?") and isn\'t asking for information.';
     return `${intro} A fixed set of facts is on file. Decide which fact the question asks about, or why no fact applies. You never answer the question.
 

@@ -68,7 +68,7 @@
     },
     {
       "id": "whichteam",
-      "description": "Which teams saw the drop in productivity and which did not",
+      "description": "Which teams saw the drop in productivity and which did not, such as support, engineering or sales",
       "answer": "Only the support team's number fell. Engineering and sales are flat or up.",
       "shortFact": "Only support's numbers fell",
       "isLead": true,

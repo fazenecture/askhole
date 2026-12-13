@@ -147,7 +147,7 @@
     },
     {
       "id": "hikecycle",
-      "description": "When salary revisions happen at the new company and the usual hike percentage",
+      "description": "When salary revisions happen at the new company, and the average yearly hike percentage employees got last year",
       "answer": "Revisions happen every April. The average hike last year was 9%.",
       "shortFact": "Yearly revision in April, about 9%",
       "isLead": false,
@@ -182,7 +182,7 @@
     },
     {
       "id": "benefits",
-      "description": "Other benefits: leave, work from home policy, and health cover for family",
+      "description": "Other benefits: leave, whether the job is hybrid, remote or in office, and health cover for family",
       "answer": "24 days of leave, hybrid work, and health cover for you and your parents.",
       "shortFact": "24 leaves, hybrid work, family health cover",
       "isLead": false,

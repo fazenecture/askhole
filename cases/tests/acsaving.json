@@ -109,7 +109,7 @@
     {
       "question": "How much power do I use running it?",
       "state": "noLead",
-      "factId": "usage"
+      "factId": "label"
     },
     {
       "question": "How does the cheaper inverter compare on savings?",

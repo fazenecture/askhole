@@ -85,7 +85,7 @@
     },
     {
       "id": "duration",
-      "description": "How long the 'today only' sale has really been running",
+      "description": "How long the 'today only' sale has really been running, and whether it keeps coming back every weekend",
       "answer": "The same 'today only' banner has been up every weekend for two months.",
       "shortFact": "'Today only' has run every weekend",
       "isLead": true,

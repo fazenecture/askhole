@@ -210,7 +210,7 @@ const run = async (): Promise<void> => {
     }
   }
 
-  console.log('\n=== Both cases, cold pass');
+  console.log('\n=== All cases, cold pass');
   printTiers(all);
   if (!allPassed) process.exitCode = 1;
 };
