@@ -43,3 +43,17 @@ export const useIsPhone = (): boolean =>
     () => matchMedia(PHONE).matches,
     () => false,
   );
+
+/** True once something has been waiting longer than `afterMs`, so the page can explain the delay. */
+export const useSlow = ({ isWaiting, afterMs = 4000 }: { isWaiting: boolean; afterMs?: number }): boolean => {
+  const [isSlow, setIsSlow] = useState(false);
+  useEffect(() => {
+    if (!isWaiting) return;
+    const timer = setTimeout(() => setIsSlow(true), afterMs);
+    return () => {
+      clearTimeout(timer);
+      setIsSlow(false);
+    };
+  }, [isWaiting, afterMs]);
+  return isSlow;
+};

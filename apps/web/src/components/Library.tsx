@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { api } from '../lib/api';
 import { useLoad } from '../lib/hooks';
 import { categoryLabel, difficultyLabel } from '../lib/labels';
-import { Loading, Notice } from './Notice';
+import { Notice } from './Notice';
+import { LibrarySkeleton } from './Skeleton';
 import { TopBar } from './TopBar';
 
 export const Library = () => {
@@ -15,7 +16,7 @@ export const Library = () => {
     <>
       <TopBar />
       {error && <Notice title="The cases didn't load" text={error.message} onRetry={retry} />}
-      {!error && !cases && <Loading text="Getting the cases" />}
+      {!error && !cases && <LibrarySkeleton />}
       {cases && !featured && <Notice title="No cases yet" text="New cases are on their way. Check back soon." onRetry={retry} />}
       {cases && featured && (
         <main className="wrap">

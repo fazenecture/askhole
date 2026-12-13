@@ -14,6 +14,7 @@ import { ConcludeScreen } from './ConcludeScreen';
 import { Dialog } from './Dialog';
 import { HintList, Notebook } from './Notebook';
 import { ProblemBox } from './ProblemBox';
+import { PendingAnswer } from './Skeleton';
 import { NotCountedLog, QuestionList } from './QuestionList';
 import { TopBar } from './TopBar';
 
@@ -40,6 +41,7 @@ export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
   const [play, setPlay] = useState(() => loadPlay({ caseId }) ?? newPlay({ caseId }));
   const [coachingOn, setCoachingOn] = useState(loadCoaching);
   const [question, setQuestion] = useState('');
+  const [pendingQuestion, setPendingQuestion] = useState('');
   const [conclusion, setConclusion] = useState('');
   const [verdict, setVerdict] = useState<IConclusion | null>(null);
   const [problem, setProblem] = useState<ApiError | null>(null);
@@ -110,6 +112,8 @@ export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
   const ask = (): void => {
     const text = question.trim();
     if (!text) return;
+    setPendingQuestion(text);
+    reveal({ element: responseRef.current });
     void run({
       as: 'question',
       work: async ({ sessionId }) => {
@@ -119,7 +123,7 @@ export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
         setQuestion('');
         reveal({ element: responseRef.current });
       },
-    });
+    }).finally(() => setPendingQuestion(''));
     inputRef.current?.focus();
   };
 
@@ -273,7 +277,10 @@ export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
               <NotCountedLog play={play} onFlag={flag} />
               <div ref={hintsRef} className="stack"><HintList hints={play.hints} total={theCase.hintCount} /></div>
               <div ref={responseRef} className="stack" aria-live="polite">
-                {last && (
+                {busy === 'question' && <PendingAnswer question={pendingQuestion} label="Checking the case file" />}
+                {busy === 'hint' && <PendingAnswer label="Getting your hint" />}
+                {busy === 'giveUp' && <PendingAnswer label="Opening the answer" />}
+                {last && !busy && (
                   <div className={`resp ${RESPONSE_CLASS[last.state]}`}>
                     <div className="asked">You asked: {last.question}</div>
                     {last.fact && <div className="fAnswer">{last.fact.answer}</div>}
@@ -314,7 +321,7 @@ export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
                     readOnly={busy === 'question' || capped}
                     onChange={(event) => setQuestion(event.target.value)}
                   />
-                  <button type="submit" className="btn pri" disabled={busy !== null || capped}>{busy === 'question' ? 'Asking' : 'Ask'}</button>
+                  <button type="submit" className="btn pri" disabled={busy !== null || capped}>{busy === 'question' ? <><span className="dots" aria-hidden="true"><i /><i /><i /></span><span className="srOnly">Asking</span></> : 'Ask'}</button>
                 </div>
                 {capped && (
                   <div className="resp r-warn">

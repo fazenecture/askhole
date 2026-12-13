@@ -6,7 +6,8 @@ import { api, ApiErrorTypes } from '../lib/api';
 import type { ICase, IDebrief } from '../lib/api.types';
 import { isSolved, pathLabel, plural, shareText, statCards } from '../lib/debrief';
 import { useLoad } from '../lib/hooks';
-import { Loading, Notice } from './Notice';
+import { Notice } from './Notice';
+import { DebriefSkeleton } from './Skeleton';
 import { ThinkingMap } from './ThinkingMap';
 import { TopBar } from './TopBar';
 
@@ -144,7 +145,7 @@ export const Debrief = ({ sessionId }: { sessionId: string }) => {
     <>
       <TopBar />
       {data && <DebriefView {...data} />}
-      {!data && !error && <Loading text="Writing your debrief" />}
+      {!data && !error && <DebriefSkeleton />}
       {error && isMissing && <Notice title="We couldn't find that debrief" text="The link may be wrong. Pick a case to start a new one." />}
       {error && error.type === ApiErrorTypes.NotOver && <Notice title="Not yet" text={error.message} />}
       {error && !isMissing && error.type !== ApiErrorTypes.NotOver && (

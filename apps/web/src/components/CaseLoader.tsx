@@ -4,7 +4,8 @@ import { useCallback } from 'react';
 import { api, ApiErrorTypes } from '../lib/api';
 import { useLoad } from '../lib/hooks';
 import { CaseScreen } from './CaseScreen';
-import { Loading, Notice } from './Notice';
+import { Notice } from './Notice';
+import { CaseSkeleton } from './Skeleton';
 import { TopBar } from './TopBar';
 
 export const CaseLoader = ({ caseId }: { caseId: string }) => {
@@ -15,7 +16,7 @@ export const CaseLoader = ({ caseId }: { caseId: string }) => {
   return (
     <>
       <TopBar />
-      {!error && <Loading text="Opening the case" />}
+      {!error && <CaseSkeleton />}
       {error && (error.type === ApiErrorTypes.NotFound || error.type === ApiErrorTypes.BadInput) && (
         <Notice title="We couldn't find that case" text="It may have been removed. Pick another one." />
       )}

@@ -5,6 +5,7 @@ import type { IConclusion } from '../lib/api.types';
 import { knownFacts, MAX_CONCLUSION_LENGTH, type IPlay } from '../lib/play';
 import { BackIcon } from './BackIcon';
 import { HintList, HunchItem } from './Notebook';
+import { PendingAnswer } from './Skeleton';
 
 const CONFIDENCE = ['A hunch', 'Fairly sure', 'Certain'];
 
@@ -64,7 +65,8 @@ export const ConcludeScreen = ({
             ))}
           </div>
           <div aria-live="polite">
-            {verdict && (
+            {isBusy && <PendingAnswer label="Checking your answer against the case" />}
+            {verdict && !isBusy && (
               <div className="resp r-warn">
                 <b>{verdict.message}</b> {verdict.result === 'close' ? 5 : 15} points off. Keep investigating or try again.
               </div>

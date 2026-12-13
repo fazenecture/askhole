@@ -13,9 +13,3 @@ export const Notice = ({ title, text, onRetry }: { title: string; text: string; 
     </div>
   </main>
 );
-
-export const Loading = ({ text }: { text: string }) => (
-  <main className="wrap">
-    <p className="soft" role="status">{text}</p>
-  </main>
-);
