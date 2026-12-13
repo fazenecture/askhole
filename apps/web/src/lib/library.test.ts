@@ -8,14 +8,14 @@ const caseOf = (over: Partial<ICase>): ICase => ({
 });
 
 describe('library sections', () => {
-  it('features the first case once, groups the rest by category and puts mysteries last', () => {
+  it('features the first case once and groups the rest by difficulty, mysteries mixed in', () => {
     const { featured, sections } = groupCases({ cases: [
-      caseOf({ id: 'a' }), caseOf({ id: 'b', category: 'shopping' }), caseOf({ id: 'c', kind: 'mystery', category: 'dailyLife' }),
-      caseOf({ id: 'd' }), caseOf({ id: 'e', category: 'trading' }),
+      caseOf({ id: 'a', difficulty: 'medium' }), caseOf({ id: 'b', difficulty: 'hard' }),
+      caseOf({ id: 'c', kind: 'mystery' }), caseOf({ id: 'd' }), caseOf({ id: 'e', difficulty: 'medium' }),
     ] });
     expect(featured?.id).toBe('a');
     expect(sections.map((s) => [s.key, s.cases.map((c) => c.id)])).toEqual([
-      ['work', ['d']], ['shopping', ['b']], ['trading', ['e']], ['mystery', ['c']],
+      ['easy', ['c', 'd']], ['medium', ['e']], ['hard', ['b']],
     ]);
   });
 
