@@ -26,16 +26,13 @@ interface IQuestionListProps {
   onFlag: (req: { seq: number }) => void;
 }
 
-export const QuestionList = ({ play, observation, canBranch, onBranch, onFlag }: IQuestionListProps) => {
+export const QuestionList = ({ play, canBranch, onBranch, onFlag }: IQuestionListProps) => {
   const counted = countedAnswers({ play });
   if (!counted.length) {
     return (
-      <div>
-        <div className="troot">
-          <span className="mono">THE CASE</span>
-          <b>{observation}</b>
-        </div>
-        <div className="trootNext">{canBranch ? 'Q1 · your first question branches from here' : 'Q1 · your first question goes here'}</div>
+      <div className="emptyQ">
+        <b>No questions yet</b>
+        Your questions and what you find out will build up here.
       </div>
     );
   }

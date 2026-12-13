@@ -76,7 +76,7 @@ const DebriefView = ({ debrief, cases }: { debrief: IDebrief; cases: ICase[] }) 
   return (
     <main className="wrap">
       <div className="debTop">
-        <div className="mono" style={{ color: solved ? 'var(--green)' : 'var(--red)' }}>{solved ? 'SOLVED' : 'GAVE UP'}</div>
+        <div className="label" style={{ color: solved ? 'var(--green)' : 'var(--red)' }}>{solved ? 'SOLVED' : 'GAVE UP'}</div>
         <h1>{solved ? `You found it in ${plural({ count: questions, one: 'question', many: 'questions' })}.` : kindCopy(debrief).reveal}</h1>
         <p>{debrief.cause}</p>
         <p className="verdict">{verdictLine({ debrief })}</p>

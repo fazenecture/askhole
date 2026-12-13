@@ -15,8 +15,8 @@ export const Notebook = ({ play }: { play: IPlay }) => {
   const facts = knownFacts({ play });
   const checked = play.hunches.filter((h) => h.checkedByNo).length;
   return (
-    <section className="card col">
-      <h2 className="mono">WHAT I KNOW · <span key={facts.length} className="bump">{facts.length}</span></h2>
+    <section className="col notebook">
+      <h2 className="label">What you know · <span key={facts.length} className="bump">{facts.length}</span></h2>
       {facts.length ? (
         <div className="facts">
           {facts.map((fact, i) => (
@@ -30,7 +30,7 @@ export const Notebook = ({ play }: { play: IPlay }) => {
         <div className="empty"><b>No facts yet</b>Every answer you get is turned into a short fact here.</div>
       )}
       <div className="hunch">
-        <h2 className="mono">MY HUNCHES{play.hunches.length > 0 && ` · ${checked} OF ${play.hunches.length} CHECKED`}</h2>
+        <h2 className="label">Your hunches{play.hunches.length > 0 && ` · ${checked} of ${play.hunches.length} checked`}</h2>
         {play.hunches.map((hunch) => <HunchItem key={hunch.id} hunch={hunch} />)}
         {!play.hunches.length && (
           <div className="a"><span>When you guess an answer, it&apos;s saved here. It gets struck out once a question checks it.</span></div>

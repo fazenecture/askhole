@@ -47,7 +47,6 @@ export const ConcludeScreen = ({
             else inputRef.current?.focus();
           }}
         >
-          <div className="mono">YOUR CONCLUSION</div>
           <label htmlFor="conclusion">{kindCopy({ kind }).prompt}</label>
           <textarea
             id="conclusion"
@@ -78,7 +77,7 @@ export const ConcludeScreen = ({
           </div>
           {problem}
           <div className="row concActs">
-            <button type="button" className="btn" onClick={onBack}>Back to investigating</button>
+            <button type="button" className="btn ghost" onClick={onBack}>Back to investigating</button>
             <button type="submit" className="btn dark" disabled={isBusy}>{isBusy ? 'Checking' : 'Lock in answer'}</button>
           </div>
           <div className="small">A wrong answer costs 15 points and a close one costs 5. You can keep investigating after.</div>
@@ -94,7 +93,7 @@ export const ConcludeScreen = ({
           )}
           {open.length > 0 && (
             <div className="card col ass">
-              <div className="mono">HUNCHES STILL UNCHECKED</div>
+              <div className="label">Hunches still unchecked</div>
               {open.map((hunch) => <HunchItem key={hunch.id} hunch={hunch} />)}
               <div className="small">If your answer relies on one of these, one more question could confirm it.</div>
             </div>

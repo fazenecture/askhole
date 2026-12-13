@@ -10,7 +10,6 @@ import {
   addAnswer, canConclude, coachLine, countedAnswers, isCapped, MAX_QUESTION_LENGTH, milestoneLine, newPlay, responseLine,
 } from '../lib/play';
 import { clearPlay, loadCoaching, loadIntroSeen, loadPlay, saveCoaching, saveIntroSeen, savePlay } from '../lib/storage';
-import { BackIcon } from './BackIcon';
 import { ConcludeScreen } from './ConcludeScreen';
 import { Dialog } from './Dialog';
 import { HintList, Notebook } from './Notebook';
@@ -229,14 +228,9 @@ export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
   return (
     <>
       <TopBar onHome={askToLeave}>
-        <span className="mono wide">{asked} asked · par {theCase.par}</span>
-        <button type="button" className="btn" disabled={!hintsLeft || busy !== null} onClick={takeHint}>
+        <button type="button" className="btn ghost" disabled={!hintsLeft || busy !== null} onClick={takeHint}>
           <span className="wide">{hintsLeft ? `Hint · ${hintsLeft} left` : 'No hints left'}</span>
           <span className="narrow">Hint {hintsLeft}</span>
-        </button>
-        <button type="button" className="btn sw" aria-pressed={coachingOn} aria-label="Coaching" onClick={() => toggleCoaching({ on: !coachingOn })}>
-          <i />
-          <span className="wide">Coaching</span>
         </button>
         <button type="button" className="btn dark" disabled={!canConclude({ play }) || isConcluding} onClick={showConclude}>
           <span className="wide">Write conclusion</span>
@@ -260,23 +254,22 @@ export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
         />
       ) : (
         <main className="wrap">
-          <div className="row caseBar">
-            <button type="button" className="btn" onClick={askToLeave}><BackIcon />All cases</button>
-            <button type="button" className="btn danger" disabled={busy !== null} onClick={() => setConfirming('giveUp')}>
-              <span className="wide">Give up and see the answer</span>
-              <span className="narrow">Give up</span>
-            </button>
-          </div>
           <div className="obs">
-            <div className="mono">{kindCopy(theCase).label}</div>
+            <div className="label">{kindCopy(theCase).label}</div>
             <h1>{theCase.observation}</h1>
             <p className="soft">{theCase.roleLine}</p>
+            <div className="progress" aria-label={`${asked} questions asked, par ${theCase.par}`}>
+              {Array.from({ length: Math.max(theCase.par, asked) }, (_, i) => (
+                <i key={i} className={i < asked ? (i < theCase.par ? 'on' : 'over') : ''} />
+              ))}
+              <span>{asked} asked · par {theCase.par}</span>
+            </div>
           </div>
           <div className="cols">
             <Notebook play={play} />
             <section className="card col colQ">
               <div className="row">
-                <h2 className="mono">MY QUESTIONS</h2>
+                <h2 className="label">Your questions</h2>
                 {asked > 0 && !isPhone && <span className="small">Tap a question to branch from it</span>}
               </div>
               <QuestionList
@@ -367,6 +360,14 @@ export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
                   </>
                 )}
               </form>
+              <div className="panelFoot">
+                <button type="button" className="switch" aria-pressed={coachingOn} onClick={() => toggleCoaching({ on: !coachingOn })}>
+                  <i />Coaching
+                </button>
+                <button type="button" className="link danger" disabled={busy !== null} onClick={() => setConfirming('giveUp')}>
+                  Give up and see the answer
+                </button>
+              </div>
             </section>
           </div>
         </main>
