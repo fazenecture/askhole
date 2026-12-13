@@ -59,3 +59,13 @@ export const pathLabel = ({ step }: { step: IPathStep }): string => {
   };
   return labels[step.state];
 };
+
+/** One line under the debrief title about how the run went against par. */
+export const verdictLine = ({ debrief }: IDebriefReqObj): string => {
+  if (!isSolved({ debrief })) return 'Giving up is how you learn the shape of a case. The strong path below shows a quick route.';
+  const { questions, par } = debrief.stats;
+  if (questions < par) return 'Under par. That was sharp questioning.';
+  if (questions === par) return 'Right on par.';
+  const over = questions - par;
+  return `${over} over par. The strong path below shows a shorter route.`;
+};

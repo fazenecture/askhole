@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { useCallback, useState } from 'react';
 import { api, ApiErrorTypes } from '../lib/api';
 import type { ICase, IDebrief } from '../lib/api.types';
-import { isSolved, pathLabel, plural, shareText, statCards } from '../lib/debrief';
-import { useLoad } from '../lib/hooks';
+import { isSolved, pathLabel, plural, shareText, statCards, verdictLine } from '../lib/debrief';
+import { useCountUp, useLoad } from '../lib/hooks';
 import { Notice } from './Notice';
 import { DebriefSkeleton } from './Skeleton';
 import { ThinkingMap } from './ThinkingMap';
@@ -30,7 +30,7 @@ const ShareCard = ({ debrief }: { debrief: IDebrief }) => {
         <button type="button" className="btn" onClick={copy}><span aria-live="polite">{copyLabel}</span></button>
       </div>
       <div className="squares" aria-hidden="true">
-        {debrief.shareSquares.map((mark, i) => <span key={i} className={`sq-${mark}`} />)}
+        {debrief.shareSquares.map((mark, i) => <span key={i} className={`sq-${mark} pop`} style={{ animationDelay: `${i * 60}ms` }} />)}
       </div>
       <pre className="shareText">{text}</pre>
       <div className="small">No spoilers: only the shape of your questions.</div>
@@ -56,6 +56,8 @@ const OthersCard = ({ debrief }: { debrief: IDebrief }) => {
   );
 };
 
+const Score = ({ value }: { value: number }) => <>{useCountUp({ to: value })}</>;
+
 const Lines = ({ lines, sign }: { lines: string[]; sign: string }) => (
   <ul className="lines">
     {lines.map((line) => <li key={line}><span aria-hidden="true">{sign}</span>{line}</li>)}
@@ -76,10 +78,11 @@ const DebriefView = ({ debrief, cases }: { debrief: IDebrief; cases: ICase[] }) 
         <div className="mono" style={{ color: solved ? 'var(--green)' : 'var(--red)' }}>{solved ? 'SOLVED' : 'GAVE UP'}</div>
         <h1>{solved ? `You found it in ${plural({ count: questions, one: 'question', many: 'questions' })}.` : "Here's what was going on."}</h1>
         <p>{debrief.cause}</p>
+        <p className="verdict">{verdictLine({ debrief })}</p>
       </div>
       <div className="stats">
         {statCards({ debrief }).map(({ label, value, note: detail }) => (
-          <div key={label} className="card stat"><span>{label}</span><b>{value}</b><span>{detail}</span></div>
+          <div key={label} className="card stat"><span>{label}</span><b>{label === 'Score' ? <Score value={Number(value)} /> : value}</b><span>{detail}</span></div>
         ))}
       </div>
       <div className={debrief.others ? 'two block' : 'block'}>

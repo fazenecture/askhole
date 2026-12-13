@@ -119,3 +119,24 @@ export const coachLine = ({ play, canBranch }: IPlayReqObj & { canBranch: boolea
   if (counted.some((a) => a.state === 'useful')) return 'Dead ends still count. They rule things out.';
   return 'Try splitting by who, when or where.';
 };
+
+/**
+ * An extra line under an answer for moments worth marking. Never mentions key facts:
+ * the browser isn't told which fact is key, and saying so would give the case away.
+ */
+export const milestoneLine = ({ play, answer, par }: IPlayReqObj & { answer: IAnswer; par: number }): string | null => {
+  const counted = countedAnswers({ play });
+  const asked = counted.length;
+  const checked = play.hunches.filter((h) => answer.checkedHunchIds.includes(h.id));
+  if (checked.length === 1) return `This also checks your hunch: "${checked[0].text}".`;
+  if (checked.length > 1) return `This also checks ${checked.length} of your hunches.`;
+  if (isCounted({ answer }) && asked >= MAX_COUNTED_QUESTIONS - 3 && asked < MAX_COUNTED_QUESTIONS) {
+    const left = MAX_COUNTED_QUESTIONS - asked;
+    return `${left} ${left === 1 ? 'question' : 'questions'} left before this case closes.`;
+  }
+  if (isCounted({ answer }) && asked === par) return "That's par for this case. Each question from here costs a few points.";
+  if (answer.state === 'useful' && counted.filter((a) => a.state === 'useful').length === 1) {
+    return 'Your first lead. Follow it up before you open a new line.';
+  }
+  return null;
+};

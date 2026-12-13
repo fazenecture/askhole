@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { shareText, statCards } from './debrief';
+import { shareText, statCards, verdictLine } from './debrief';
 import { debriefOf } from './fixtures';
 
 const scoreNote = (debrief: ReturnType<typeof debriefOf>) => statCards({ debrief }).find((c) => c.label === 'Score')?.note;
@@ -24,5 +24,15 @@ describe('debrief', () => {
     expect(scoreNote(debriefOf({}))).toBe('first try');
     expect(scoreNote(debriefOf({ stats: { ...stats, wrongAnswers: 1, closeAnswers: 2 } }))).toBe('1 wrong, 2 close before');
     expect(scoreNote(debriefOf({ status: 'gaveUp' }))).toBe('gave up');
+  });
+});
+
+describe('verdict line', () => {
+  const stats = debriefOf({}).stats;
+  it('compares the run with par', () => {
+    expect(verdictLine({ debrief: debriefOf({ stats: { ...stats, questions: 3, par: 4 } }) })).toBe('Under par. That was sharp questioning.');
+    expect(verdictLine({ debrief: debriefOf({ stats: { ...stats, questions: 4, par: 4 } }) })).toBe('Right on par.');
+    expect(verdictLine({ debrief: debriefOf({ stats: { ...stats, questions: 6, par: 4 } }) })).toBe('2 over par. The strong path below shows a shorter route.');
+    expect(verdictLine({ debrief: debriefOf({ status: 'gaveUp' }) })).toMatch(/^Giving up/);
   });
 });

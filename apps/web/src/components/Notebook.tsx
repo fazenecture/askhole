@@ -1,7 +1,7 @@
 import { knownFacts, type IHunch, type IPlay } from '../lib/play';
 
 export const HunchItem = ({ hunch }: { hunch: IHunch }) => (
-  <div className={`a ${hunch.checkedByNo ? 'done' : ''}`}>
+  <div className={`a pop ${hunch.checkedByNo ? 'done' : ''}`}>
     <i />
     <span>
       {hunch.checkedByNo ? <s>{hunch.text}</s> : hunch.text}
@@ -16,7 +16,7 @@ export const Notebook = ({ play }: { play: IPlay }) => {
   const checked = play.hunches.filter((h) => h.checkedByNo).length;
   return (
     <section className="card col">
-      <h2 className="mono">WHAT I KNOW · {facts.length}</h2>
+      <h2 className="mono">WHAT I KNOW · <span key={facts.length} className="bump">{facts.length}</span></h2>
       {facts.length ? (
         <div className="facts">
           {facts.map((fact, i) => (

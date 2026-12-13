@@ -17,13 +17,15 @@ interface IConcludeScreenProps {
   /** The last answer that didn't solve it. */
   verdict: IConclusion | null;
   isBusy: boolean;
+  /** How many answers missed so far, so each miss plays its animation again. */
+  tries: number;
   problem: ReactNode;
   onLock: () => void;
   onBack: () => void;
 }
 
 export const ConcludeScreen = ({
-  play, hintCount, text, onText, verdict, isBusy, problem, onLock, onBack,
+  play, hintCount, text, onText, verdict, isBusy, tries, problem, onLock, onBack,
 }: IConcludeScreenProps) => {
   const inputRef = useRef<HTMLTextAreaElement>(null);
   // Confidence and facts are there to make the player pause and check. They stay on this screen.
@@ -67,7 +69,7 @@ export const ConcludeScreen = ({
           <div aria-live="polite">
             {isBusy && <PendingAnswer label="Checking your answer against the case" />}
             {verdict && !isBusy && (
-              <div className="resp r-warn">
+              <div key={tries} className={`resp r-warn ${verdict.result === 'close' ? 'nudge' : 'shake'}`}>
                 <b>{verdict.message}</b> {verdict.result === 'close' ? 5 : 15} points off. Keep investigating or try again.
               </div>
             )}

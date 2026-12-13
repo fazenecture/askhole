@@ -6,7 +6,7 @@ import { api, asApiError, type ApiError } from '../lib/api';
 import type { ICase, IConclusion } from '../lib/api.types';
 import { useIsPhone } from '../lib/hooks';
 import {
-  addAnswer, canConclude, coachLine, countedAnswers, isCapped, MAX_QUESTION_LENGTH, newPlay, responseLine,
+  addAnswer, canConclude, coachLine, countedAnswers, isCapped, MAX_QUESTION_LENGTH, milestoneLine, newPlay, responseLine,
 } from '../lib/play';
 import { clearPlay, loadCoaching, loadIntroSeen, loadPlay, saveCoaching, saveIntroSeen, savePlay } from '../lib/storage';
 import { BackIcon } from './BackIcon';
@@ -15,6 +15,7 @@ import { Dialog } from './Dialog';
 import { HintList, Notebook } from './Notebook';
 import { ProblemBox } from './ProblemBox';
 import { PendingAnswer } from './Skeleton';
+import { Toast } from './Toast';
 import { NotCountedLog, QuestionList } from './QuestionList';
 import { TopBar } from './TopBar';
 
@@ -46,7 +47,9 @@ export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
   const [verdict, setVerdict] = useState<IConclusion | null>(null);
   const [problem, setProblem] = useState<ApiError | null>(null);
   const [busy, setBusy] = useState<BusyWith | null>(null);
-  const [flagThanks, setFlagThanks] = useState('');
+  const [toast, setToast] = useState('');
+  const [tries, setTries] = useState(0);
+  const [isSolved, setIsSolved] = useState(false);
   const [introOpen, setIntroOpen] = useState(() => !loadIntroSeen());
   const [introCoaching, setIntroCoaching] = useState(true);
   const [confirming, setConfirming] = useState<'leave' | 'giveUp' | null>(null);
@@ -119,7 +122,6 @@ export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
       work: async ({ sessionId }) => {
         const answer = await api.askQuestion({ sessionId, question: text, parentNo });
         setPlay((current) => addAnswer({ play: current, answer }));
-        setFlagThanks('');
         setQuestion('');
         reveal({ element: responseRef.current });
       },
@@ -133,6 +135,7 @@ export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
       work: async ({ sessionId }) => {
         const { hint } = await api.takeHint({ sessionId });
         setPlay((current) => ({ ...current, hints: [...current.hints, hint] }));
+        setToast('Hint added. 5 points off.');
         reveal({ element: hintsRef.current });
       },
     });
@@ -144,8 +147,14 @@ export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
       as: 'conclusion',
       work: async ({ sessionId }) => {
         const result = await api.conclude({ sessionId, conclusion: conclusion.trim() });
-        if (result.result === 'solved') openDebrief({ sessionId });
-        else setVerdict(result);
+        if (result.result === 'solved') {
+          // A moment to enjoy it before the debrief.
+          setIsSolved(true);
+          setTimeout(() => openDebrief({ sessionId }), 1200);
+        } else {
+          setVerdict(result);
+          setTries((n) => n + 1);
+        }
       },
     });
   };
@@ -168,12 +177,11 @@ export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
     setPlay((current) => ({ ...current, flaggedSeqs: [...current.flaggedSeqs, seq] }));
     setProblem(null);
     try {
-      setFlagThanks(await api.flagAnswer({ sessionId, seq }));
+      setToast(await api.flagAnswer({ sessionId, seq }));
     } catch (err) {
       setPlay((current) => ({ ...current, flaggedSeqs: current.flaggedSeqs.filter((s) => s !== seq) }));
       setProblem(asApiError({ err }));
     }
-    reveal({ element: responseRef.current });
   };
 
   const leave = (): void => {
@@ -239,6 +247,7 @@ export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
           onText={({ text }) => setConclusion(text)}
           verdict={verdict}
           isBusy={busy === 'conclusion'}
+          tries={tries}
           problem={problemBox}
           onLock={lockAnswer}
           onBack={showCase}
@@ -281,16 +290,18 @@ export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
                 {busy === 'hint' && <PendingAnswer label="Getting your hint" />}
                 {busy === 'giveUp' && <PendingAnswer label="Opening the answer" />}
                 {last && !busy && (
-                  <div className={`resp ${RESPONSE_CLASS[last.state]}`}>
+                  <div key={last.seq} className={`resp rise ${RESPONSE_CLASS[last.state]}`}>
                     <div className="asked">You asked: {last.question}</div>
                     {last.fact && <div className="fAnswer">{last.fact.answer}</div>}
                     <div>{responseLine({ answer: last })}</div>
+                    {milestoneLine({ play, answer: last, par: theCase.par }) && (
+                      <div className="milestone">{milestoneLine({ play, answer: last, par: theCase.par })}</div>
+                    )}
                     {!play.flaggedSeqs.includes(last.seq) && (
                       <div className="acts"><button type="button" className="chip" onClick={() => flag({ seq: last.seq })}>That&apos;s not fair</button></div>
                     )}
                   </div>
                 )}
-                {flagThanks && <div className="small">{flagThanks}</div>}
                 {problemBox}
               </div>
               <form
@@ -352,6 +363,18 @@ export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
             </section>
           </div>
         </main>
+      )}
+
+      {toast && <Toast text={toast} onDone={() => setToast('')} />}
+
+      {isSolved && (
+        <div className="solved" role="status">
+          <div className="solvedCard">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path className="tick" d="M5 12l5 5L20 7" /></svg>
+            <b>Solved</b>
+            <span>Opening your debrief</span>
+          </div>
+        </div>
       )}
 
       {introOpen && (

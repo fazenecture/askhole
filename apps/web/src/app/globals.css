@@ -206,3 +206,36 @@ dialog::backdrop{background:rgba(18,22,29,.6)}
 .dots i:nth-child(3){animation-delay:.3s}
 @keyframes dot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
 .btn .dots i{background:currentColor;width:5px;height:5px}
+
+/* Microinteractions. All switched off for prefers-reduced-motion by the rule above. */
+.btn,.chip,.node,.flag{transition:transform .08s ease,background-color .15s ease,border-color .15s ease,opacity .15s ease}
+.btn:active:not(:disabled),.chip:active:not(:disabled){transform:scale(.97)}
+.cc{transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
+.cc:hover{transform:translateY(-2px);box-shadow:0 6px 18px light-dark(rgba(27,36,48,.08),rgba(0,0,0,.35))}
+.rise{animation:rise .24s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pop{animation:pop .28s cubic-bezier(.3,1.6,.6,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.bump{display:inline-block;animation:bump .35s ease-out}
+@keyframes bump{40%{transform:scale(1.35);color:var(--gold)}}
+.fact.new{animation:rise .3s ease-out both,glow 2.6s ease-out .3s both}
+@keyframes glow{from{background:var(--yel)}to{background:transparent}}
+.a.done s{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 58%/100% 1.5px no-repeat;animation:strike .45s ease-out both}
+@keyframes strike{from{background-size:0 1.5px}}
+.flag:disabled svg{animation:pop .3s cubic-bezier(.3,1.6,.6,1)}
+.milestone{margin-top:8px;padding-top:8px;border-top:1px dashed currentColor;font-weight:600;opacity:.9}
+.shake{animation:shake .4s ease-in-out}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.nudge{animation:nudge .5s ease-out}
+@keyframes nudge{40%{transform:scale(1.02)}}
+.verdict{margin-top:6px;font-weight:600;color:var(--ink)!important}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:toast 2.8s ease both;max-width:calc(100vw - 32px)}
+.toast svg{color:#FFD84D;flex:none}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,10px)}8%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,6px)}}
+.solved{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(18,22,29,.55);animation:fade .2s ease both}
+@keyframes fade{from{opacity:0}}
+.solvedCard{background:var(--card);border-radius:16px;padding:28px 40px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--green);animation:pop .35s cubic-bezier(.3,1.6,.6,1) both}
+.solvedCard b{font-size:24px;color:var(--ink)}
+.solvedCard span{color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.tick{stroke-dasharray:24;stroke-dashoffset:24;animation:draw .45s ease-out .2s forwards}}
+@keyframes draw{to{stroke-dashoffset:0}}

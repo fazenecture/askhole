@@ -57,3 +57,22 @@ export const useSlow = ({ isWaiting, afterMs = 4000 }: { isWaiting: boolean; aft
   }, [isWaiting, afterMs]);
   return isSlow;
 };
+
+/** Counts up to `to` once, unless the reader asked for less motion. */
+export const useCountUp = ({ to, ms = 700 }: { to: number; ms?: number }): number => {
+  const [value, setValue] = useState(to);
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || to <= 0) return;
+    let frame = 0;
+    const start = performance.now();
+    const tick = (now: number): void => {
+      const t = Math.min(1, (now - start) / ms);
+      setValue(Math.round(to * (1 - (1 - t) ** 3)));
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    setValue(0);
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [to, ms]);
+  return value;
+};

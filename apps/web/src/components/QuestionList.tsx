@@ -61,7 +61,7 @@ export const QuestionList = ({ play, observation, canBranch, onBranch, onFlag }:
     );
     return (
       <div key={answer.seq}>
-        <div className="nodeRow">
+        <div className="nodeRow rise">
           {canBranch ? (
             <button type="button" className={`node ${isSelected ? 'sel' : ''}`} aria-pressed={isSelected} onClick={() => onBranch({ questionNo: no })}>
               {content}

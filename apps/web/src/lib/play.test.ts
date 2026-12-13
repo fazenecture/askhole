@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { IAnswer } from './api.types';
 import { answerOf } from './fixtures';
 import {
-  addAnswer, canConclude, coachLine, isCapped, isPlay, knownFacts, MAX_ATTEMPTS, MAX_COUNTED_QUESTIONS, newPlay,
+  addAnswer, canConclude, coachLine, isCapped, isPlay, knownFacts, MAX_ATTEMPTS, MAX_COUNTED_QUESTIONS, milestoneLine, newPlay,
 } from './play';
 
 const playWith = (...answers: IAnswer[]) =>
@@ -48,5 +48,29 @@ describe('play', () => {
   it('ignores saved data it does not understand', () => {
     expect(isPlay(newPlay({ caseId: 'bus' }))).toBe(true);
     for (const junk of [null, 'x', {}, { version: 0 }, { version: 1, caseId: 'bus' }]) expect(isPlay(junk)).toBe(false);
+  });
+});
+
+describe('milestone lines', () => {
+  const line = (play: ReturnType<typeof playWith>, par = 6) => milestoneLine({ play, answer: play.answers.at(-1)!, par });
+
+  it('marks the first lead, and only the first', () => {
+    expect(line(playWith(answerOf({})))).toBe('Your first lead. Follow it up before you open a new line.');
+    expect(line(playWith(answerOf({}), answerOf({ seq: 2, questionNo: 2 })))).toBeNull();
+  });
+
+  it('names the hunch a question just checked', () => {
+    const play = playWith(
+      answerOf({ questionNo: null, state: 'guess', fact: null, hunch: { id: '7', text: 'the driver' } }),
+      answerOf({ seq: 2, questionNo: 1, state: 'noLead', checkedHunchIds: ['7'] }),
+    );
+    expect(line(play)).toBe('This also checks your hunch: "the driver".');
+  });
+
+  it('says when a player reaches par, and counts down the last few questions', () => {
+    const asked = (n: number) => playWith(...Array.from({ length: n }, (_, i) => answerOf({ seq: i + 1, questionNo: i + 1, state: 'noLead' })));
+    expect(line(asked(4), 4)).toBe("That's par for this case. Each question from here costs a few points.");
+    expect(line(asked(MAX_COUNTED_QUESTIONS - 1))).toBe('1 question left before this case closes.');
+    expect(line(asked(MAX_COUNTED_QUESTIONS - 3))).toBe('3 questions left before this case closes.');
   });
 });
