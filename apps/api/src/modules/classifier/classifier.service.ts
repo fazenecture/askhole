@@ -1,4 +1,4 @@
-import { embed } from '../../lib/embedder.js';
+import { embedIfReady } from '../../lib/embedder.js';
 import { ClaudeAdapter } from '../../lib/llm/claude.adapter.js';
 import type { ILlmAdapter } from '../../lib/llm/llm.types.js';
 import { ClassifierTierTypes, type IClassifyReqObj, type IClassifyResult } from '../../types/classifier.types.js';
@@ -7,6 +7,11 @@ import { ClassifierHelper } from './classifier.helper.js';
 
 export class ClassifierService extends ClassifierHelper {
   protected llm: ILlmAdapter = new ClaudeAdapter();
+
+  /** Null while the model is still loading on a cold server; the embedding tier is then skipped. */
+  protected embedQuestion({ text }: { text: string }): Promise<number[] | null> {
+    return embedIfReady({ text });
+  }
 
   /** Runs the tiers cheapest first and stops at the first one that is sure. */
   async classifyQuestionService({ caseId, question, revealedFactIds }: IClassifyReqObj): Promise<IClassifyResult> {
@@ -30,10 +35,12 @@ export class ClassifierService extends ClassifierHelper {
       return this.applyRepeat({ verdict, tier: ClassifierTierTypes.Cache, revealedFactIds });
     }
 
-    const [facts, embedding] = await Promise.all([this.fetchFactsDbByCaseId({ caseId }), embed({ text: normText })]);
-    const matches = await this.fetchFactMatchesDbByEmbedding({ caseId, embedding });
-    const matched = this.pickEmbeddingMatch({ normText, matches, facts });
-    if (matched) return this.applyRepeat({ verdict: matched, tier: ClassifierTierTypes.Embedding, revealedFactIds });
+    const [facts, embedding] = await Promise.all([this.fetchFactsDbByCaseId({ caseId }), this.embedQuestion({ text: normText })]);
+    if (embedding) {
+      const matches = await this.fetchFactMatchesDbByEmbedding({ caseId, embedding });
+      const matched = this.pickEmbeddingMatch({ normText, matches, facts });
+      if (matched) return this.applyRepeat({ verdict: matched, tier: ClassifierTierTypes.Embedding, revealedFactIds });
+    }
 
     const { choice } = await this.llm.choose({
       system: this.buildClassifierPrompt({ kind, observation, facts }),
@@ -42,7 +49,7 @@ export class ClassifierService extends ClassifierHelper {
     });
     const verdict = this.toVerdict({ match: choice, facts });
     await this.insertCacheDb({ caseId, normText, verdict });
-    if (verdict.factId) {
+    if (verdict.factId && embedding) {
       await this.insertLearnedPhrasingDb({ caseId, factId: verdict.factId, phrasing: normText, embedding });
     }
     return this.applyRepeat({ verdict, tier: ClassifierTierTypes.Llm, revealedFactIds });

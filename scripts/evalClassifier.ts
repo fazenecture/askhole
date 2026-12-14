@@ -50,6 +50,10 @@ const PRICE = { input: 0.1e-6, cacheRead: 0.01e-6, cacheWrite: 0.125e-6, output:
 const casesDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../cases');
 
 class EvalClassifierService extends ClassifierService {
+  protected embedQuestion({ text }: { text: string }): Promise<number[] | null> {
+    return embed({ text });
+  }
+
   readonly usage: ILlmUsage[] = [];
   private readonly vectors: { factId: string; phrasing: string; embedding: number[] }[] = [];
   private readonly written = new Map<string, ICacheRow>();

@@ -1,3 +1,4 @@
+import { warmEmbedder } from '../../lib/embedder.js';
 import { ClaudeAdapter } from '../../lib/llm/claude.adapter.js';
 import type { ILlmAdapter } from '../../lib/llm/llm.types.js';
 import { AnswerStateTypes } from '../../types/case.types.js';
@@ -56,7 +57,13 @@ export class SessionService extends SessionHelper {
     const user = userId ? await this.fetchAnonymousUserDbById({ userId }) : await this.insertAnonymousUserDb();
     if (!user) throw new SessionNotFoundError({ message: 'Player not found', code: ErrorCodeTypes.PlayerNotFound });
     const session = await this.insertSessionDb({ caseId, userId: user.id, coachingOn });
+    // Players read the statement before asking, which is usually long enough to load the model.
+    this.warmModel();
     return { sessionId: session.id, userId: user.id, caseId, status: SessionStatusTypes.Active };
+  }
+
+  protected warmModel(): void {
+    if (process.env.NODE_ENV !== 'test') warmEmbedder();
   }
 
   protected async askQuestionService({ sessionId, question, parentNo }: IAskQuestionReqObj): Promise<IAnswer> {
@@ -67,11 +74,13 @@ export class SessionService extends SessionHelper {
     if (parentNo !== null && !earlier.some((q) => q.question_no === parentNo)) {
       throw new SessionInputError({ message: 'That question to branch from does not exist' });
     }
+    const started = Date.now();
     const { state, factId, tier } = await this.classifier.classifyQuestionService({
       caseId: session.case_id,
       question,
       revealedFactIds: earlier.filter((q) => this.isCounted(q)).flatMap((q) => q.fact_id ?? []),
     });
+    console.log(`question classified tier=${tier} state=${state} in ${Date.now() - started}ms`);
     const fact = factId ? await this.fetchSessionFactDbById({ caseId: session.case_id, factId }) : null;
 
     return this.transaction({
