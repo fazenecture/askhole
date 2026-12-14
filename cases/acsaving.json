@@ -63,6 +63,8 @@
       "shortFact": "60% is versus a 10 year old non inverter AC",
       "isLead": true,
       "isKey": true,
+      "goodQuestion": "What is the 60% saving measured against?",
+      "why": "A saving is only as big as what it's compared with. Against a very old AC, almost anything looks great.",
       "tests": [
         "compared",
         "baseline",
@@ -82,6 +84,8 @@
       "shortFact": "Your AC is a 2013 non inverter, like the test",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "What kind of AC do I have now, and how old is it?",
+      "why": "The claim only applies to you if your current AC is like the one in their comparison.",
       "tests": [
         "current ac",
         "my ac",
@@ -100,6 +104,8 @@
       "shortFact": "3 star inverter: ₹38,000, saves about 50%",
       "isLead": true,
       "isKey": true,
+      "goodQuestion": "How does a cheaper inverter model compare?",
+      "why": "Most of the saving comes from inverter technology, not the fifth star. A cheaper model may get you most of it.",
       "tests": [
         "3 star",
         "cheaper",
@@ -118,6 +124,8 @@
       "shortFact": "Extra cost for 5 star takes about 8 years to recover",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "How long until the extra price pays for itself?",
+      "why": "A saving that takes 8 years to earn back the extra cost may never pay off.",
       "tests": [
         "payback",
         "recover",

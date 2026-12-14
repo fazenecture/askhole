@@ -30,9 +30,9 @@ const ShareCard = ({ debrief }: { debrief: IDebrief }) => {
         <h2 className="title">Share your result</h2>
         <button type="button" className="btn" onClick={copy}><span aria-live="polite">{copyLabel}</span></button>
       </div>
-      <div className="squares" aria-hidden="true">
+      {debrief.kind !== 'statement' && <div className="squares" aria-hidden="true">
         {debrief.shareSquares.map((mark, i) => <span key={i} className={`sq-${mark} pop`} style={{ animationDelay: `${i * 60}ms` }} />)}
-      </div>
+      </div>}
       <pre className="shareText">{text}</pre>
       <div className="small">No spoilers: only the shape of your questions.</div>
     </div>
@@ -57,6 +57,31 @@ const OthersCard = ({ debrief }: { debrief: IDebrief }) => {
   );
 };
 
+/** Statement cases: the heart of the debrief. Missed questions are the lesson, so they come first. */
+const GoodQuestions = ({ debrief }: { debrief: IDebrief }) => {
+  const missed = debrief.goodQuestions.filter((g) => g.foundByNo === null);
+  const found = debrief.goodQuestions.filter((g) => g.foundByNo !== null);
+  return (
+    <div className="card col block">
+      <div className="row">
+        <h2 className="title">The questions that matter</h2>
+        <span className="small">{found.length} of {debrief.goodQuestions.length} asked</span>
+      </div>
+      <ul className="goodQs">
+        {[...missed, ...found].map((g) => (
+          <li key={g.question} className={g.foundByNo === null ? 'missed' : 'found'}>
+            <span className={`tag ${g.foundByNo === null ? 't-x' : 't-lead'}`}>{g.foundByNo === null ? 'Missed' : `You asked · Q${g.foundByNo}`}</span>
+            <b>{g.question}</b>
+            {g.yourWording && g.yourWording !== g.question && <span className="soft">You asked: &ldquo;{g.yourWording}&rdquo;</span>}
+            <span>{g.why}</span>
+            <span className="small">Answer: {g.answer}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
 const Score = ({ value }: { value: number }) => <>{useCountUp({ to: value })}</>;
 
 const Lines = ({ lines, sign }: { lines: string[]; sign: string }) => (
@@ -67,6 +92,7 @@ const Lines = ({ lines, sign }: { lines: string[]; sign: string }) => (
 
 const DebriefView = ({ debrief, cases }: { debrief: IDebrief; cases: ICase[] }) => {
   const solved = isSolved({ debrief });
+  const isStatement = debrief.kind === 'statement';
   const { questions } = debrief.stats;
   const { branches, depth, note } = debrief.shape;
   const rootLabel = cases.find((c) => c.id === debrief.caseId)?.shortLabel ?? debrief.title;
@@ -76,8 +102,15 @@ const DebriefView = ({ debrief, cases }: { debrief: IDebrief; cases: ICase[] }) 
   return (
     <main className="wrap">
       <div className="debTop">
-        <div className="label" style={{ color: solved ? 'var(--green)' : 'var(--red)' }}>{solved ? 'SOLVED' : 'GAVE UP'}</div>
-        <h1>{solved ? `You found it in ${plural({ count: questions, one: 'question', many: 'questions' })}.` : kindCopy(debrief).reveal}</h1>
+        <div className="label" style={{ color: solved ? 'var(--green)' : 'var(--red)' }}>
+          {solved ? (isStatement ? 'DONE' : 'SOLVED') : 'GAVE UP'}
+        </div>
+        <h1>
+          {isStatement
+            ? `You asked ${debrief.stats.goodFound} of the ${debrief.stats.goodTotal} questions that matter.`
+            : solved ? `You found it in ${plural({ count: questions, one: 'question', many: 'questions' })}.` : kindCopy(debrief).reveal}
+        </h1>
+        {isStatement && <div className="label">THE REAL PICTURE</div>}
         <p>{debrief.cause}</p>
         <p className="verdict">{verdictLine({ debrief })}</p>
       </div>
@@ -86,10 +119,12 @@ const DebriefView = ({ debrief, cases }: { debrief: IDebrief; cases: ICase[] }) 
           <div key={label} className="card stat"><span>{label}</span><b>{label === 'Score' ? <Score value={Number(value)} /> : value}</b><span>{detail}</span></div>
         ))}
       </div>
+      {isStatement && <GoodQuestions debrief={debrief} />}
       <div className={debrief.others ? 'two block' : 'block'}>
         <ShareCard debrief={debrief} />
         <OthersCard debrief={debrief} />
       </div>
+      {!isStatement && (
       <div className="card col block">
         <div className="row">
           <h2 className="title">The shape of your thinking</h2>
@@ -100,6 +135,7 @@ const DebriefView = ({ debrief, cases }: { debrief: IDebrief; cases: ICase[] }) 
           {questions > 0 && `${plural({ count: branches, one: 'branch', many: 'branches' })}, ${depth} deep. `}{note}
         </div>
       </div>
+      )}
       <div className="two">
         <div className="card col">
           <h2 className="title">Your path</h2>
@@ -110,7 +146,7 @@ const DebriefView = ({ debrief, cases }: { debrief: IDebrief; cases: ICase[] }) 
                 <span className="mono">{step.questionNo ? `Q${step.questionNo}` : '·'}</span>
                 <span>
                   {step.questionNo ? step.question : <s>{step.question}</s>}{' '}
-                  <span className={`tag ${step.mark ? { key: 't-key', lead: 't-lead', noLead: 't-no' }[step.mark] : 't-x'}`}>{pathLabel({ step })}</span>
+                  <span className={`tag ${step.mark ? { key: 't-key', lead: 't-lead', noLead: 't-no' }[step.mark] : 't-x'}`}>{pathLabel({ step, kind: debrief.kind })}</span>
                 </span>
               </li>
             ))}
@@ -119,10 +155,12 @@ const DebriefView = ({ debrief, cases }: { debrief: IDebrief; cases: ICase[] }) 
         <div className="side">
           <div className="card col"><h2 className="title">What you did well</h2><Lines lines={debrief.didWell} sign="+" /></div>
           <div className="card col ass"><h2 className="title">Work on next</h2><Lines lines={debrief.workOnNext} sign="!" /></div>
-          <div className="card col">
-            <h2 className="title">A strong path</h2>
-            <ol className="strong">{debrief.strongPath.map((step) => <li key={step}>{step}</li>)}</ol>
-          </div>
+          {!isStatement && (
+            <div className="card col">
+              <h2 className="title">A strong path</h2>
+              <ol className="strong">{debrief.strongPath.map((step) => <li key={step}>{step}</li>)}</ol>
+            </div>
+          )}
         </div>
       </div>
       <div className="debActs">

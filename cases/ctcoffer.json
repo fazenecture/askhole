@@ -68,6 +68,8 @@
       "shortFact": "Fixed is only 8.9 of the 12 lakh",
       "isLead": true,
       "isKey": true,
+      "goodQuestion": "What is the 12 LPA made of?",
+      "why": "CTC bundles in money you never see in your account, like PF and insurance.",
       "tests": [
         "breakup",
         "fixed",
@@ -87,6 +89,8 @@
       "shortFact": "Variable pay: only 60% paid out last year",
       "isLead": true,
       "isKey": true,
+      "goodQuestion": "How much is variable, and how much of it was actually paid last year?",
+      "why": "Variable pay is a promise, not a salary. What they really paid tells you what to expect.",
       "tests": [
         "variable",
         "bonus",
@@ -106,6 +110,8 @@
       "shortFact": "1 lakh joining bonus, returned if you leave in a year",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "Is the joining bonus paid once, and do I return it if I leave?",
+      "why": "A one time bonus inflates the first year and doesn't repeat.",
       "tests": [
         "joining",
         "one time",
@@ -125,6 +131,8 @@
       "shortFact": "In hand about 62,000 a month",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "What reaches my bank account each month?",
+      "why": "Monthly take home is the number you actually live on.",
       "tests": [
         "in hand",
         "take home",
@@ -143,6 +151,8 @@
       "shortFact": "Your current 8 LPA is all fixed",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "How does the fixed part compare with what I earn now?",
+      "why": "Compare fixed with fixed. A 50% hike can shrink to much less.",
       "tests": [
         "current",
         "present",

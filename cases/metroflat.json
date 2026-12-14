@@ -61,6 +61,8 @@
       "shortFact": "Metro approved, no tender, no date",
       "isLead": true,
       "isKey": true,
+      "goodQuestion": "What stage is the metro project at?",
+      "why": "Approval with no tender or construction date can mean many years, or never.",
       "tests": [
         "status",
         "stage",
@@ -80,6 +82,8 @@
       "shortFact": "Nearest planned station is 4 km away",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "How far would the nearest station be from this flat?",
+      "why": "A station 4 km away does much less for prices than one next door.",
       "tests": [
         "station",
         "distance",
@@ -98,6 +102,8 @@
       "shortFact": "Same metro was promised in 2019",
       "isLead": true,
       "isKey": true,
+      "goodQuestion": "Has this metro promise been made before?",
+      "why": "If the same promise was used years ago, check what happened to prices then.",
       "tests": [
         "before",
         "promised",
@@ -116,6 +122,8 @@
       "shortFact": "Prices up about 4% a year since 2019",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "How have prices here actually moved over the last few years?",
+      "why": "Past growth is a better guide than a promise of doubling.",
       "tests": [
         "prices",
         "appreciation",
@@ -135,6 +143,8 @@
       "shortFact": "3,000 new flats being built nearby",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "How many new flats are being built nearby?",
+      "why": "Lots of new supply holds prices down.",
       "tests": [
         "supply",
         "new projects",
@@ -153,6 +163,8 @@
       "shortFact": "Agent earns 1% from the builder",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "What does the agent earn if I buy?",
+      "why": "Knowing what the seller gains tells you how much weight to give their prediction.",
       "tests": [
         "commission",
         "brokerage",

@@ -2,6 +2,8 @@ import { Db } from '../../lib/db.js';
 import { AnswerStateTypes } from '../../types/case.types.js';
 import {
   SessionStatusTypes,
+  type ICaseIdReqObj,
+  type IGoodQuestionRow,
   type ICheckHunchesReqObj,
   type IEndSessionReqObj,
   type IFlagReqObj,
@@ -60,7 +62,8 @@ export class SessionDb extends Db {
   protected async fetchSessionDbById({ sessionId }: ISessionReqObj): Promise<ISessionRow | null> {
     const sql = this.format({
       sql: `SELECT s.id, s.user_id, s.case_id, s.status, s.hints_used, s.wrong_answers, s.close_answers, s.score,
-              c.title, c.kind, c.par, c.observation, c.hidden_cause, c.rubric, c.hints, c.ideal_path
+              c.title, c.kind, c.par, c.observation, c.hidden_cause, c.rubric, c.hints, c.ideal_path,
+              (SELECT count(*)::int FROM case_facts f WHERE f.case_id = c.id AND f.is_lead) AS good_total
             FROM case_sessions s JOIN cases c ON c.id = s.case_id WHERE s.id = %L`,
       values: [sessionId],
     });
@@ -76,6 +79,16 @@ export class SessionDb extends Db {
     });
     const rows = await this.query<ISessionLockRow>({ sql });
     return rows[0] ?? null;
+  }
+
+  /** Lead facts in case order. For statement cases these are the good questions. */
+  protected async fetchGoodQuestionsDbByCaseId({ caseId }: ICaseIdReqObj): Promise<IGoodQuestionRow[]> {
+    const sql = this.format({
+      sql: `SELECT fact_id, good_question, why, answer_text FROM case_facts
+            WHERE case_id = %L AND is_lead ORDER BY sort_order ASC`,
+      values: [caseId],
+    });
+    return this.query<IGoodQuestionRow>({ sql });
   }
 
   protected async fetchQuestionsDbBySessionId({ sessionId }: ISessionReqObj): Promise<ISessionQuestionRow[]> {

@@ -12,6 +12,7 @@ import {
   type IScoreReqObj,
   type ISessionQuestionRow,
   type ISessionRow,
+  type IGoodQuestionRow,
 } from '../../types/session.types.js';
 import { SessionHelper } from './session.helper.js';
 
@@ -23,7 +24,7 @@ const bus = readCase('mondaybus');
 class TestableSessionHelper extends SessionHelper {
   score = (over: Partial<IScoreReqObj>) =>
     this.scoreSession({
-      questions: 6, par: 6, wrongAnswers: 0, closeAnswers: 0, guesses: 0, hintsUsed: 0, hunchesChecked: 0, ...over,
+      kind: CaseKindTypes.Mystery, goodFound: 0, goodTotal: 0, questions: 6, par: 6, wrongAnswers: 0, closeAnswers: 0, guesses: 0, hintsUsed: 0, hunchesChecked: 0, ...over,
     });
   rubric = (caseFile: ICaseFile, conclusion: string) => this.gradeByRubric({ conclusion, rubric: caseFile.rubric });
   grade = (choice: string) => this.toGrade({ choice });
@@ -32,8 +33,10 @@ class TestableSessionHelper extends SessionHelper {
   hunch = (question: string) => this.toHunchText({ question });
   checked = (hunches: IHunchRow[], testsWords: string[]) => this.findCheckedHunches({ hunches, testsWords });
   shape = (questions: ISessionQuestionRow[]) => this.toShape({ questions });
+  debriefWith = (session: ISessionRow, questions: ISessionQuestionRow[], goodQuestionRows: IGoodQuestionRow[]) =>
+    this.toDebrief({ session, questions, hunches: [], others: { solves: 0, median_questions: null }, goodQuestionRows });
   debrief = (session: ISessionRow, questions: ISessionQuestionRow[], hunches: IHunchRow[], others: IOthersRow) =>
-    this.toDebrief({ session, questions, hunches, others });
+    this.toDebrief({ session, questions, hunches, others, goodQuestionRows: [] });
 }
 
 const helper = new TestableSessionHelper();
@@ -148,7 +151,7 @@ describe('debrief', () => {
   const session: ISessionRow = {
     id: 's', user_id: 'u', case_id: bus.id, status: SessionStatusTypes.Solved, hints_used: 1, wrong_answers: 0, close_answers: 2,
     score: 92, title: bus.title, kind: bus.kind, par: bus.par, observation: bus.observation, hidden_cause: bus.hiddenCause,
-    rubric: bus.rubric, hints: bus.hints, ideal_path: bus.idealPath,
+    rubric: bus.rubric, hints: bus.hints, ideal_path: bus.idealPath, good_total: 5,
   };
   const questions = [
     question({ seq: 1, question_no: 1, state: AnswerStateTypes.NoLead }),
@@ -189,5 +192,34 @@ describe('debrief', () => {
   it('uses no dashes as punctuation', () => {
     const { didWell, workOnNext, shape } = helper.debrief(session, questions, hunches, { solves: 0, median_questions: null });
     expect([...didWell, ...workOnNext, shape.note].join(' ')).not.toMatch(/[–—]| - /);
+  });
+});
+
+describe('statement cases', () => {
+  it('scores mostly on the good questions found', () => {
+    const statement = { kind: CaseKindTypes.Statement, goodTotal: 5, questions: 20, par: 4 };
+    expect(helper.score({ ...statement, goodFound: 5 })).toBe(100);
+    expect(helper.score({ ...statement, goodFound: 3 })).toBe(72);
+    expect(helper.score({ ...statement, goodFound: 3, hintsUsed: 1, wrongAnswers: 1 })).toBe(57);
+  });
+
+  it('lists every good question with the question that found it', () => {
+    const session: ISessionRow = {
+      id: 's', user_id: 'u', case_id: 'flatsale', status: SessionStatusTypes.Solved, hints_used: 0, wrong_answers: 0,
+      close_answers: 0, score: 86, title: 'Sale', kind: CaseKindTypes.Statement, par: 4, observation: 'Flat 70% off.',
+      hidden_cause: 'One rack.', rubric: bus.rubric, hints: [], ideal_path: [], good_total: 2,
+    };
+    const rows = [
+      { fact_id: 'coverage', good_question: 'Is everything at 70%?', why: 'A banner can be true for one rack.', answer_text: 'One rack.' },
+      { fact_id: 'mrp', good_question: 'Is the MRP real?', why: 'A raised MRP fakes the discount.', answer_text: 'Raised.' },
+    ];
+    const asked = [question({ seq: 1, question_no: 1, fact_id: 'coverage', raw_text: 'What is on sale?' })];
+    const debrief = helper.debriefWith(session, asked, rows);
+    expect(debrief.goodQuestions.map((g) => [g.question, g.foundByNo, g.yourWording])).toEqual([
+      ['Is everything at 70%?', 1, 'What is on sale?'],
+      ['Is the MRP real?', null, null],
+    ]);
+    expect(debrief.stats).toMatchObject({ goodFound: 1, goodTotal: 2 });
+    expect(debrief.didWell[0]).toBe('You asked 1 of the 2 questions that matter.');
   });
 });

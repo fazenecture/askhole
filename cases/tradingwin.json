@@ -65,6 +65,8 @@
       "shortFact": "Down ₹80,000 over the month",
       "isLead": true,
       "isKey": true,
+      "goodQuestion": "How did they do over the whole month, not just this week?",
+      "why": "One good week says little. Losses rarely make it into screenshots.",
       "tests": [
         "month",
         "overall",
@@ -84,6 +86,8 @@
       "shortFact": "Friend gets ₹500 for each sign up",
       "isLead": true,
       "isKey": true,
+      "goodQuestion": "Does my friend get anything if I join with their link?",
+      "why": "A reward for signing you up changes how much to trust the pitch.",
       "tests": [
         "referral",
         "link",
@@ -102,6 +106,8 @@
       "shortFact": "Weekly index options, ₹3 lakh capital",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "What did they trade, and with how much money?",
+      "why": "₹50,000 means something different on ₹3 lakh than on ₹30 lakh, and options carry big risk.",
       "tests": [
         "options",
         "traded",
@@ -120,6 +126,8 @@
       "shortFact": "About 9 in 10 F&O traders lose money",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "How do most people who trade like this actually do?",
+      "why": "The official numbers show what usually happens, not what happened to one person once.",
       "tests": [
         "sebi",
         "most traders",
@@ -138,6 +146,8 @@
       "shortFact": "About ₹9,000 in charges this month",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "How much do they pay in charges?",
+      "why": "Fees and taxes eat into every trade, win or lose.",
       "tests": [
         "brokerage",
         "charges",

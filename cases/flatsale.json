@@ -63,6 +63,8 @@
       "shortFact": "Only one rack is at 70% off",
       "isLead": true,
       "isKey": true,
+      "goodQuestion": "Is everything in the store at 70%?",
+      "why": "A banner can be true for one rack and still describe the whole store.",
       "tests": [
         "everything",
         "all items",
@@ -81,6 +83,8 @@
       "shortFact": "MRP on sale items raised last month",
       "isLead": true,
       "isKey": true,
+      "goodQuestion": "Was the MRP raised before the sale?",
+      "why": "A discount off a raised MRP can be no discount at all.",
       "tests": [
         "mrp",
         "original price",
@@ -99,6 +103,8 @@
       "shortFact": "'Today only' has run every weekend",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "How long has this 'today only' sale been running?",
+      "why": "Urgency that comes back every weekend isn't urgency.",
       "tests": [
         "today only",
         "how long",
@@ -117,6 +123,8 @@
       "shortFact": "Same shirts are ₹899 online every day",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "What do the same items cost on the brand's website?",
+      "why": "The fair price is what it sells for on any normal day.",
       "tests": [
         "online",
         "website",

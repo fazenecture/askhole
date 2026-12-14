@@ -371,3 +371,10 @@ textarea:focus{border-color:var(--blue);outline:3px solid var(--blueBg);outline-
 .caseBar{margin:0 0 4px;gap:8px}
 .back{padding:0 12px 0 6px;margin-left:-6px}
 .caseTools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+
+/* Statement debrief: the questions that matter */
+.goodQs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.goodQs li { display: grid; gap: 4px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line); }
+.goodQs li.missed { background: var(--yel); border-color: var(--yelLine); }
+.goodQs li .tag { justify-self: start; }
+.goodQs li b { font-size: 1.05rem; }

@@ -42,7 +42,9 @@ export const Library = () => {
                   <Link key={c.id} href={`/cases/${c.id}`} className={`card mini cat-${c.kind === 'mystery' ? 'mystery' : c.category}`}>
                     {c.kind === 'mystery' && <span className="kindTag">Mystery</span>}
                     <h3>{c.title}</h3>
-                    <span className="meta">{categoryLabel(c)} · par {c.par}</span>
+                    <span className="meta">
+                      {categoryLabel(c)} · {c.kind === 'statement' ? `${c.goodTotal} to find` : `par ${c.par}`}
+                    </span>
                   </Link>
                 ))}
               </div>

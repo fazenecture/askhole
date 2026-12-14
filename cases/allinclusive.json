@@ -61,6 +61,8 @@
       "shortFact": "'All inclusive' is rent and water only",
       "isLead": true,
       "isKey": true,
+      "goodQuestion": "What exactly does 'all inclusive' cover?",
+      "why": "'All inclusive' has no fixed meaning. Only a list tells you what you will actually pay for.",
       "tests": [
         "include",
         "covers",
@@ -79,6 +81,8 @@
       "shortFact": "Electricity is ₹10 a unit via sub meter",
       "isLead": true,
       "isKey": true,
+      "goodQuestion": "How is electricity billed, and at what rate per unit?",
+      "why": "A sub meter at a higher rate can quietly add thousands a month in summer.",
       "tests": [
         "electricity",
         "meter",
@@ -97,6 +101,8 @@
       "shortFact": "₹2,500 maintenance from the second month",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "Is there a society maintenance charge, and who pays it?",
+      "why": "Maintenance is a common extra that shows up after you move in.",
       "tests": [
         "maintenance",
         "society charges"
@@ -114,6 +120,8 @@
       "shortFact": "One month's deposit kept for painting",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "What happens to the deposit when I leave?",
+      "why": "Deductions at move out decide how much of the deposit you really get back.",
       "tests": [
         "deposit",
         "refund",
@@ -132,6 +140,8 @@
       "shortFact": "Current tenant pays about ₹23,000 in all",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "What does the current tenant pay in total each month?",
+      "why": "Someone already living there knows the real monthly cost with every charge added.",
       "tests": [
         "tenant",
         "current tenant",

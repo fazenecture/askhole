@@ -82,8 +82,24 @@ export const canConclude = ({ play }: IPlayReqObj): boolean =>
 export const isCapped = ({ play }: IPlayReqObj): boolean =>
   countedAnswers({ play }).length >= MAX_COUNTED_QUESTIONS || play.answers.length >= MAX_ATTEMPTS;
 
+type CaseKind = 'mystery' | 'statement';
+
+/** Statement cases: the good questions asked so far, counted once each. */
+export const goodFound = ({ play }: IPlayReqObj): number =>
+  new Set(play.answers.filter((a) => a.state === 'useful' && a.fact).map((a) => a.fact!.id)).size;
+
+/** In statement cases a fair question is never told off: it just isn't one of the key ones. */
+const STATEMENT_LINES: Partial<Record<AnswerState, string>> = {
+  useful: "Good question. That's one of the questions that matter.",
+  noLead: "Fair question, and here's the answer. It isn't one of the key ones for this case.",
+  cantCheck: "This case doesn't cover that. No points lost. Try something you could look up or ask about.",
+  tooBroad: 'Too broad. That asks for the verdict. Ask about one specific thing you could check. Not counted.',
+};
+
 /** How an answer reads in the panel under the question list. */
-export const responseLine = ({ answer }: { answer: IAnswer }): string => {
+export const responseLine = ({ answer, kind }: { answer: IAnswer; kind: CaseKind }): string => {
+  const statementLine = kind === 'statement' ? STATEMENT_LINES[answer.state] : undefined;
+  if (statementLine) return statementLine;
   const lines: Record<AnswerState, string> = {
     useful: 'A lead. +1 fact',
     noLead: 'No lead, but it rules something out. +1 fact',
@@ -96,18 +112,27 @@ export const responseLine = ({ answer }: { answer: IAnswer }): string => {
   return lines[answer.state];
 };
 
-export const uncountedLabel = ({ state }: { state: AnswerState }): string =>
-  ({ useful: 'Lead', noLead: 'No lead', tooBroad: 'Too broad', guess: 'Guess', cantCheck: "Can't be checked", repeat: 'Repeat' })[state];
+export const uncountedLabel = ({ state, kind }: { state: AnswerState; kind: CaseKind }): string => {
+  if (kind === 'statement' && state === 'cantCheck') return 'Not covered';
+  return ({ useful: 'Lead', noLead: 'No lead', tooBroad: 'Too broad', guess: 'Guess', cantCheck: "Can't be checked", repeat: 'Repeat' })[state];
+};
 
-export const uncountedTip = ({ answer }: { answer: IAnswer }): string => {
+export const uncountedTip = ({ answer, kind }: { answer: IAnswer; kind: CaseKind }): string => {
+  if (kind === 'statement' && answer.state === 'cantCheck') return "This case doesn't cover that. No points lost.";
+  if (kind === 'statement' && answer.state === 'tooBroad') return 'Ask about one specific thing you could check.';
   if (answer.state === 'tooBroad') return 'Narrow it to who, when or where.';
   if (answer.state === 'guess') return 'Saved as a hunch. Ask what would prove it.';
   if (answer.state === 'repeat') return answer.repeatOfNo ? `Already answered as Q${answer.repeatOfNo}.` : 'Already answered.';
   return 'Ask about something someone can look up or see.';
 };
 
-export const coachLine = ({ play, canBranch }: IPlayReqObj & { canBranch: boolean }): string => {
+export const coachLine = ({ play, canBranch, kind }: IPlayReqObj & { canBranch: boolean; kind: CaseKind }): string => {
   const counted = countedAnswers({ play });
+  if (kind === 'statement') {
+    if (!counted.length) return 'Think about what would have to be true for this to hold, and ask about that.';
+    if (counted.at(-1)?.state === 'useful') return 'Good one. What else would someone sharp want to check?';
+    return 'Look at the claim again: the numbers, the words, and who gains from saying it.';
+  }
   const last = counted.at(-1);
   if (play.answers.filter((a) => a.state === 'guess').length >= 2) {
     return "You've guessed more than once. Split the problem first: who, when, where.";
@@ -126,7 +151,9 @@ export const coachLine = ({ play, canBranch }: IPlayReqObj & { canBranch: boolea
  * An extra line under an answer for moments worth marking. Never mentions key facts:
  * the browser isn't told which fact is key, and saying so would give the case away.
  */
-export const milestoneLine = ({ play, answer, par }: IPlayReqObj & { answer: IAnswer; par: number }): string | null => {
+export const milestoneLine = ({
+  play, answer, par, kind, goodTotal,
+}: IPlayReqObj & { answer: IAnswer; par: number; kind: CaseKind; goodTotal: number }): string | null => {
   const counted = countedAnswers({ play });
   const asked = counted.length;
   const checked = play.hunches.filter((h) => answer.checkedHunchIds.includes(h.id));
@@ -135,6 +162,13 @@ export const milestoneLine = ({ play, answer, par }: IPlayReqObj & { answer: IAn
   if (isCounted({ answer }) && asked >= MAX_COUNTED_QUESTIONS - 3 && asked < MAX_COUNTED_QUESTIONS) {
     const left = MAX_COUNTED_QUESTIONS - asked;
     return `${left} ${left === 1 ? 'question' : 'questions'} left before this case closes.`;
+  }
+  if (kind === 'statement') {
+    const found = goodFound({ play });
+    if (answer.state === 'useful' && goodTotal && found === goodTotal) {
+      return "You've asked every question that matters. Write your read of the real picture.";
+    }
+    return null;
   }
   if (isCounted({ answer }) && asked === par) return "That's par for this case. Each question from here costs a few points.";
   if (answer.state === 'useful' && counted.filter((a) => a.state === 'useful').length === 1) {

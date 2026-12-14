@@ -36,6 +36,7 @@ class FakeSessionService extends SessionService {
       { text: 'Ask about Mondays.', factId: 'when' },
     ],
     ideal_path: [],
+    good_total: 3,
   };
   questions: ISessionQuestionRow[] = [];
   hunches: IHunchRow[] = [];
@@ -88,6 +89,9 @@ class FakeSessionService extends SessionService {
   }
   protected async fetchHunchesDbBySessionId() {
     return this.hunches;
+  }
+  protected async fetchGoodQuestionsDbByCaseId() {
+    return [];
   }
   protected async fetchOthersDbByCaseId() {
     return { solves: 0, median_questions: null };

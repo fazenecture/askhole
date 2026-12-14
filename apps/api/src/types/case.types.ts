@@ -42,6 +42,10 @@ export interface ICaseFactFile {
   shortFact: string;
   isLead: boolean;
   isKey: boolean;
+  /** Statement cases: on every lead fact, the question a sharp person would ask to find it. */
+  goodQuestion?: string;
+  /** Statement cases: on every lead fact, one line on why the question matters. */
+  why?: string;
   tests: string[];
   phrasings: string[];
 }
@@ -85,6 +89,8 @@ export interface ICaseRow {
   hints: ICaseHint[];
   ideal_path: string[];
   is_published: boolean;
+  /** Counted from the lead facts when read for players; absent on write. */
+  good_total?: number;
 }
 
 export interface IPublicCase {
@@ -98,6 +104,8 @@ export interface IPublicCase {
   roleLine: string;
   shortLabel: string;
   hintCount: number;
+  /** How many good questions the case holds. */
+  goodTotal: number;
 }
 
 export interface ICaseReqObj {

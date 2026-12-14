@@ -20,6 +20,8 @@ const factSchema = z.object({
   shortFact: z.string().min(3).max(60),
   isLead: z.boolean(),
   isKey: z.boolean(),
+  goodQuestion: z.string().min(8).optional(),
+  why: z.string().min(10).optional(),
   tests: z.array(z.string()),
   phrasings: z.array(z.string().min(5)).min(3),
 });
@@ -52,6 +54,9 @@ const caseSchema = z
     if (c.hints.some((h) => !ids.includes(h.factId))) {
       ctx.addIssue({ code: 'custom', message: 'Every hint must point at a fact id in this case' });
     }
+    if (c.kind === CaseKindTypes.Statement && c.facts.some((f) => f.isLead && (!f.goodQuestion || !f.why))) {
+      ctx.addIssue({ code: 'custom', message: 'Every lead fact in a statement case needs goodQuestion and why' });
+    }
     if (!c.facts.some((f) => f.isKey)) ctx.addIssue({ code: 'custom', message: 'A case needs at least one key fact' });
     if (c.facts.some((f) => f.isKey && !f.isLead)) {
       ctx.addIssue({ code: 'custom', message: 'Key facts must also be leads' });
@@ -76,6 +81,7 @@ export class CaseHelper extends CaseDb {
       roleLine: row.role_line,
       shortLabel: row.short_label,
       hintCount: row.hints.length,
+      goodTotal: row.good_total ?? 0,
     };
   }
 }

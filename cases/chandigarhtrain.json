@@ -72,6 +72,8 @@
       "shortFact": "Train: 3h 20m station to station",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "How long does the Shatabdi take, station to station?",
+      "why": "Start with the basic number before comparing anything.",
       "tests": [
         "train time",
         "journey",
@@ -90,6 +92,8 @@
       "shortFact": "Stations are 20 and 10 minutes away",
       "isLead": true,
       "isKey": true,
+      "goodQuestion": "How far are the train stations from where I start and where I'm going?",
+      "why": "Travel time includes getting to and from the station, not just the ride.",
       "tests": [
         "station",
         "how far",
@@ -108,6 +112,8 @@
       "shortFact": "Airports 70 and 45 minutes away, plus 1 hour early",
       "isLead": true,
       "isKey": true,
+      "goodQuestion": "How far are the airports, and how early must I reach?",
+      "why": "Flights look fast until you add the drive to the airport and the wait before boarding.",
       "tests": [
         "airport",
         "check in",
@@ -126,6 +132,8 @@
       "shortFact": "Door to door: train 4h, flight 4h 20m",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "What is the total door to door time for each?",
+      "why": "'Faster' only means something when you compare the whole trip.",
       "tests": [
         "door to door",
         "total",
@@ -144,6 +152,8 @@
       "shortFact": "Train ₹1,100, flight ₹2,800",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "What does each option cost?",
+      "why": "If the times are close, price and comfort decide it.",
       "tests": [
         "price",
         "fare",

@@ -56,7 +56,9 @@ Keyword rubric first (`solve` groups, `partial` groups). The rubric may decide `
 
 ## Scoring (plain code, never AI)
 
-`score = 100 - 6 x questionsOverPar - 15 x wrongAnswers - 5 x closeAnswers - 3 x guesses - 5 x hints + 5 x hunchesChecked`, clamped 0 to 100. Giving up scores 0. Flags never change the score.
+Mysteries: `score = 100 - 6 x questionsOverPar - 15 x wrongAnswers - 5 x closeAnswers - 3 x guesses - 5 x hints + 5 x hunchesChecked`, clamped 0 to 100. Giving up scores 0. Flags never change the score.
+
+Statements: the goal is asking the questions that matter. `score = round(70 x goodFound / goodTotal) + 30 - 10 x wrongAnswers - 5 x closeAnswers - 5 x hints - 2 x guesses`, clamped 0 to 100. A good question is a lead fact; each counts once. Fair questions outside the set (non lead facts, "can't check") cost nothing and get a neutral reply. There is no par for statements.
 
 ## V1 feature list
 
@@ -99,5 +101,7 @@ At least 30 reviewed cases before beta. Each case is a JSON file in `cases/`, va
 Each case has a `kind`:
 - `statement` (the main mode): something a boss, salesperson, landlord, ad or friend says. `observation` holds who said it and their exact words, `hiddenCause` holds the real picture with its main catch first. Two or three cases in every ten must be statements that hold up, or hold up only on a condition, so players learn to question rather than to dismiss.
 - `mystery`: something odd happens and the player finds why. We keep only the strongest few live.
+
+In a statement case every lead fact is one of the good questions that define the case, and carries `goodQuestion` (the question a sharp person would ask) and `why` (one line on why it matters). The debrief lists them all, missed ones first, with the player's own wording for those they found. Aim for 4 to 8 per case.
 
 The classifier and grader prompts change their framing by kind. The web app labels a statement "What they said" and asks "What's the real picture?" at the end.

@@ -64,6 +64,8 @@
       "shortFact": "Measured as tickets closed per week",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "How is productivity being measured?",
+      "why": "'Productivity' could mean anything until you know the number behind it.",
       "tests": [
         "metric",
         "measure",
@@ -82,6 +84,8 @@
       "shortFact": "Only support's numbers fell",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "Did it drop for every team, or only some?",
+      "why": "If only one team dropped, the cause is probably in that team, not in hybrid.",
       "tests": [
         "team",
         "which team",
@@ -100,6 +104,8 @@
       "shortFact": "Hybrid began in March, drop began in August",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "When did the drop start, compared with when hybrid began?",
+      "why": "A drop that started months after hybrid points to something else.",
       "tests": [
         "when",
         "since",
@@ -118,6 +124,8 @@
       "shortFact": "Two seniors left in August, not replaced",
       "isLead": true,
       "isKey": true,
+      "goodQuestion": "What else changed in that team around the time of the drop?",
+      "why": "Fewer people closing tickets lowers the total without anyone working less.",
       "tests": [
         "left",
         "resigned",
@@ -137,6 +145,8 @@
       "shortFact": "Same output at home and in office",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "Do people get less done on home days than office days?",
+      "why": "This directly tests whether working from home is the problem.",
       "tests": [
         "home",
         "office days",

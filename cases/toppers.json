@@ -69,6 +69,8 @@
       "shortFact": "Only the 120 who finished the test series count",
       "isLead": true,
       "isKey": true,
+      "goodQuestion": "Who exactly counts as 'our students'?",
+      "why": "A percentage depends entirely on who is in the group being counted.",
       "tests": [
         "counted",
         "who",
@@ -87,6 +89,8 @@
       "shortFact": "1,000 enrolled, about 11% of them cleared",
       "isLead": true,
       "isKey": true,
+      "goodQuestion": "How many students joined at the start of the year?",
+      "why": "Out of everyone who paid, the success rate can be very different.",
       "tests": [
         "enrolled",
         "joined",
@@ -105,6 +109,8 @@
       "shortFact": "Weak students are moved out and not counted",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "What happens to students who score low during the year?",
+      "why": "Moving weaker students out of the counted batch raises the result without teaching anyone better.",
       "tests": [
         "drop",
         "weak",
@@ -124,6 +130,8 @@
       "shortFact": "'Cleared' means the cut off; about 30 got seats",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "What does 'cleared' mean here?",
+      "why": "Passing the cut off is not the same as getting a seat.",
       "tests": [
         "cleared",
         "cut off",
@@ -143,6 +151,8 @@
       "shortFact": "National clear rate is about 9%",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "What share of all candidates cleared nationally?",
+      "why": "A number means more next to what everyone else achieved.",
       "tests": [
         "national",
         "overall",

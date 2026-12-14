@@ -17,16 +17,20 @@ const FlagButton = ({ isFlagged, onFlag }: IFlagProps) => {
   );
 };
 
+/** Counted question tags: [lead, other]. In statement cases a fair question is not a dead end. */
+const TAGS = { mystery: ['lead', 'no lead'], statement: ['good question', 'fair'] } as const;
+
 interface IQuestionListProps {
   play: IPlay;
   observation: string;
   /** Desktop shows a tree you can branch from. Phones show a plain list. */
   canBranch: boolean;
+  kind: 'mystery' | 'statement';
   onBranch: (req: { questionNo: number }) => void;
   onFlag: (req: { seq: number }) => void;
 }
 
-export const QuestionList = ({ play, canBranch, onBranch, onFlag }: IQuestionListProps) => {
+export const QuestionList = ({ play, canBranch, kind, onBranch, onFlag }: IQuestionListProps) => {
   const counted = countedAnswers({ play });
   if (!counted.length) {
     return (
@@ -51,7 +55,7 @@ export const QuestionList = ({ play, canBranch, onBranch, onFlag }: IQuestionLis
         <span className="mono">Q{no}</span>
         <span>
           <b>{answer.question}</b>
-          <span className={`tag ${isLead ? 't-lead' : 't-no'}`}>{isLead ? 'lead' : 'no lead'}</span>
+          <span className={`tag ${isLead ? 't-lead' : 't-no'}`}>{TAGS[kind][isLead ? 0 : 1]}</span>
           <small>{answer.fact?.answer}</small>
         </span>
       </>
@@ -76,7 +80,7 @@ export const QuestionList = ({ play, canBranch, onBranch, onFlag }: IQuestionLis
   return <div>{(canBranch ? childrenOf({ no: null }) : counted).map((answer) => renderQuestion({ answer }))}</div>;
 };
 
-export const NotCountedLog = ({ play, onFlag }: Pick<IQuestionListProps, 'play' | 'onFlag'>) => {
+export const NotCountedLog = ({ play, kind, onFlag }: Pick<IQuestionListProps, 'play' | 'kind' | 'onFlag'>) => {
   const answers = uncountedAnswers({ play });
   if (!answers.length) return null;
   return (
@@ -85,9 +89,9 @@ export const NotCountedLog = ({ play, onFlag }: Pick<IQuestionListProps, 'play' 
       {answers.map((answer) => (
         <div key={answer.seq} className="nodeRow">
           <div className="ncI">
-            <span className="tag t-x">{uncountedLabel(answer)}</span>
+            <span className="tag t-x">{uncountedLabel({ state: answer.state, kind })}</span>
             {answer.question}
-            <small>{uncountedTip({ answer })}</small>
+            <small>{uncountedTip({ answer, kind })}</small>
           </div>
           <FlagButton isFlagged={play.flaggedSeqs.includes(answer.seq)} onFlag={() => onFlag({ seq: answer.seq })} />
         </div>

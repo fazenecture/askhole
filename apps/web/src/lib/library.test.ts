@@ -4,7 +4,7 @@ import { groupCases } from './library';
 
 const caseOf = (over: Partial<ICase>): ICase => ({
   id: 'x', title: 'X', kind: 'statement', category: 'work', difficulty: 'easy', par: 4,
-  observation: 'Something someone said.', roleLine: 'You can ask.', shortLabel: 'Short', hintCount: 3, ...over,
+  observation: 'Something someone said.', roleLine: 'You can ask.', shortLabel: 'Short', hintCount: 3, goodTotal: 4, ...over,
 });
 
 describe('library sections', () => {

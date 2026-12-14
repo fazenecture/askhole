@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { IAnswer } from './api.types';
 import { answerOf } from './fixtures';
 import {
-  addAnswer, canConclude, coachLine, isCapped, isPlay, knownFacts, MAX_ATTEMPTS, MAX_COUNTED_QUESTIONS, milestoneLine, newPlay,
+  addAnswer, canConclude, coachLine, goodFound, responseLine, uncountedLabel, isCapped, isPlay, knownFacts, MAX_ATTEMPTS, MAX_COUNTED_QUESTIONS, milestoneLine, newPlay,
 } from './play';
 
 const playWith = (...answers: IAnswer[]) =>
@@ -41,8 +41,8 @@ describe('play', () => {
 
   it('only tells players to tap where tapping works', () => {
     const play = playWith(answerOf({}));
-    expect(coachLine({ play, canBranch: true })).toMatch(/Tap/);
-    expect(coachLine({ play, canBranch: false })).not.toMatch(/tap/i);
+    expect(coachLine({ play, canBranch: true, kind: 'mystery' })).toMatch(/Tap/);
+    expect(coachLine({ play, canBranch: false, kind: 'mystery' })).not.toMatch(/tap/i);
   });
 
   it('ignores saved data it does not understand', () => {
@@ -52,7 +52,7 @@ describe('play', () => {
 });
 
 describe('milestone lines', () => {
-  const line = (play: ReturnType<typeof playWith>, par = 6) => milestoneLine({ play, answer: play.answers.at(-1)!, par });
+  const line = (play: ReturnType<typeof playWith>, par = 6) => milestoneLine({ play, answer: play.answers.at(-1)!, par, kind: 'mystery', goodTotal: 0 });
 
   it('marks the first lead, and only the first', () => {
     expect(line(playWith(answerOf({})))).toBe('Your first lead. Follow it up before you open a new line.');
@@ -72,5 +72,20 @@ describe('milestone lines', () => {
     expect(line(asked(4), 4)).toBe("That's par for this case. Each question from here costs a few points.");
     expect(line(asked(MAX_COUNTED_QUESTIONS - 1))).toBe('1 question left before this case closes.');
     expect(line(asked(MAX_COUNTED_QUESTIONS - 3))).toBe('3 questions left before this case closes.');
+  });
+});
+
+describe('statement cases', () => {
+  it('never tells off a fair question', () => {
+    const answer = answerOf({ questionNo: null, state: 'cantCheck', fact: null });
+    expect(responseLine({ answer, kind: 'statement' })).toMatch(/doesn't cover that/);
+    expect(uncountedLabel({ state: 'cantCheck', kind: 'statement' })).toBe('Not covered');
+    expect(uncountedLabel({ state: 'cantCheck', kind: 'mystery' })).toBe("Can't be checked");
+  });
+
+  it('counts each good question once', () => {
+    const play = playWith(answerOf({}), answerOf({ seq: 2, questionNo: 2 }), answerOf({ seq: 3, questionNo: 3, fact: { id: 'mrp', answer: 'Raised.', shortFact: 'MRP raised' } }));
+    expect(goodFound({ play })).toBe(2);
+    expect(milestoneLine({ play, answer: play.answers.at(-1)!, par: 4, kind: 'statement', goodTotal: 2 })).toMatch(/every question that matters/);
   });
 });

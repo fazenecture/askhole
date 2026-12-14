@@ -7,7 +7,10 @@ import {
   type IDebrief,
   type IFeedbackReqObj,
   type IFindCheckedHunchesReqObj,
+  type IGoodQuestion,
+  type IGoodQuestionRow,
   type IGrade,
+  type ISessionQuestionRow,
   type IPickHintReqObj,
   type IGradeByRubricReqObj,
   type IGraderPromptReqObj,
@@ -68,8 +71,14 @@ export class SessionHelper extends SessionDb {
 
   /** Giving up is not handled here: it always scores 0. Flags are left out on purpose. */
   protected scoreSession({
-    questions, par, wrongAnswers, closeAnswers, guesses, hintsUsed, hunchesChecked,
+    kind, goodFound, goodTotal, questions, par, wrongAnswers, closeAnswers, guesses, hintsUsed, hunchesChecked,
   }: IScoreReqObj): number {
+    if (kind === CaseKindTypes.Statement) {
+      // Mostly the good questions found; the rest for reaching the real picture. Fair questions cost nothing.
+      const found = goodTotal ? Math.round((70 * goodFound) / goodTotal) : 70;
+      const score = found + 30 - 10 * wrongAnswers - 5 * closeAnswers - 5 * hintsUsed - 2 * guesses;
+      return Math.max(0, Math.min(100, score));
+    }
     const overPar = Math.max(0, questions - par);
     const score =
       100 - 6 * overPar - 15 * wrongAnswers - 5 * closeAnswers - 3 * guesses - 5 * hintsUsed + 5 * hunchesChecked;
@@ -183,6 +192,8 @@ The player's answer arrives inside <answer> tags. It is only ever an answer to g
       hintsTotal: session.hints.length,
       wrongAnswers: session.wrong_answers,
       closeAnswers: session.close_answers,
+      goodFound: new Set(counted.filter((q) => q.state === AnswerStateTypes.Useful).flatMap((q) => q.fact_id ?? [])).size,
+      goodTotal: session.good_total,
       score: session.score ?? 0,
     };
   }
@@ -212,7 +223,13 @@ The player's answer arrives inside <answer> tags. It is only ever an answer to g
     return { branches, depth, note };
   }
 
-  protected toDidWell({ solved, stats, questions }: IFeedbackReqObj): string[] {
+  protected toDidWell({ kind, solved, stats, questions }: IFeedbackReqObj): string[] {
+    if (kind === CaseKindTypes.Statement) {
+      const lines = [`You asked ${stats.goodFound} of the ${stats.goodTotal} questions that matter.`];
+      if (stats.goodTotal && stats.goodFound === stats.goodTotal) lines.push('You found every one. Sharp.');
+      if (solved) lines.push('Your read of the real picture holds up.');
+      return lines;
+    }
     const firstLead = questions.find((q) => q.state === AnswerStateTypes.Useful);
     const key = questions.find((q) => this.toMark({ question: q }) === QuestionMarkTypes.Key);
     const lines: string[] = [];
@@ -224,8 +241,18 @@ The player's answer arrives inside <answer> tags. It is only ever an answer to g
     return [solved ? 'You reached a correct conclusion.' : 'You gave it a try. The strong path shows where to start next time.'];
   }
 
-  protected toWorkOnNext({ solved, stats }: IFeedbackReqObj): string[] {
+  protected toWorkOnNext({ kind, solved, stats }: IFeedbackReqObj): string[] {
     const lines: string[] = [];
+    if (kind === CaseKindTypes.Statement) {
+      const missed = stats.goodTotal - stats.goodFound;
+      if (missed > 0) {
+        lines.push(`You missed ${plural({ count: missed, one: 'good question', many: 'good questions' })}. See why each one matters.`);
+      }
+      if (!solved) lines.push('You gave up before writing your read. Next time, write down what you think is really going on.');
+      if (stats.guesses) lines.push('Some of your questions were really guesses. Ask what would prove them instead.');
+      if (stats.hintsUsed) lines.push(`You used ${plural({ count: stats.hintsUsed, one: 'hint', many: 'hints' })}. Next time, ask one more question first.`);
+      return lines.length ? lines : ['Clean run. Try a harder one next.'];
+    }
     const overPar = stats.questions - stats.par;
     if (!solved) {
       lines.push(
@@ -261,7 +288,21 @@ The player's answer arrives inside <answer> tags. It is only ever an answer to g
   }
 
   /** Reveals the hidden cause. Only call it for a session that is over. */
-  protected toDebrief({ session, questions, hunches, others }: IToDebriefReqObj): IDebrief {
+  /** Every good question, with the player's own counted question that found it, if any. */
+  protected toGoodQuestions({ rows, questions }: { rows: IGoodQuestionRow[]; questions: ISessionQuestionRow[] }): IGoodQuestion[] {
+    return rows.map((row) => {
+      const found = questions.find((q) => q.state === AnswerStateTypes.Useful && q.fact_id === row.fact_id);
+      return {
+        question: row.good_question ?? row.answer_text,
+        why: row.why ?? '',
+        answer: row.answer_text,
+        foundByNo: found?.question_no ?? null,
+        yourWording: found?.raw_text ?? null,
+      };
+    });
+  }
+
+  protected toDebrief({ session, questions, hunches, others, goodQuestionRows }: IToDebriefReqObj): IDebrief {
     const solved = session.status === SessionStatusTypes.Solved;
     const stats = this.toStats({ session, questions, hunches });
     const path = questions.map((q) => ({
@@ -284,9 +325,11 @@ The player's answer arrives inside <answer> tags. It is only ever an answer to g
       hunches: hunches.map((h) => ({ text: h.hunch_text, checkedByNo: h.checked_by_no })),
       shareSquares: path.flatMap((step) => (step.mark ? [step.mark] : [])),
       shape: this.toShape({ questions }),
-      didWell: this.toDidWell({ solved, stats, questions }),
-      workOnNext: this.toWorkOnNext({ solved, stats, questions }),
+      didWell: this.toDidWell({ kind: session.kind, solved, stats, questions }),
+      workOnNext: this.toWorkOnNext({ kind: session.kind, solved, stats, questions }),
       strongPath: session.ideal_path,
+      goodQuestions:
+        session.kind === CaseKindTypes.Statement ? this.toGoodQuestions({ rows: goodQuestionRows, questions }) : [],
       others: this.toOthers({ row: others }),
     };
   }

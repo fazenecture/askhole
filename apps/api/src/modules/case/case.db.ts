@@ -11,13 +11,14 @@ import type {
 export class CaseDb extends Db {
   protected async fetchCasesDbPublished(): Promise<ICaseRow[]> {
     const sql = this.format({
-      sql: "SELECT * FROM cases WHERE is_published = TRUE ORDER BY (kind = 'statement') DESC, created_at ASC",
+      sql: `SELECT c.*, (SELECT count(*)::int FROM case_facts f WHERE f.case_id = c.id AND f.is_lead) AS good_total
+            FROM cases c WHERE c.is_published = TRUE ORDER BY (c.kind = 'statement') DESC, c.created_at ASC`,
     });
     return this.query<ICaseRow>({ sql });
   }
 
   protected async fetchCaseDbById({ caseId }: ICaseReqObj): Promise<ICaseRow | null> {
-    const sql = this.format({ sql: 'SELECT * FROM cases WHERE id = %L', values: [caseId] });
+    const sql = this.format({ sql: `SELECT c.*, (SELECT count(*)::int FROM case_facts f WHERE f.case_id = c.id AND f.is_lead) AS good_total FROM cases c WHERE c.id = %L`, values: [caseId] });
     const rows = await this.query<ICaseRow>({ sql });
     return rows[0] ?? null;
   }
@@ -69,15 +70,16 @@ export class CaseDb extends Db {
   protected async upsertFactDb({ caseId, fact, sortOrder }: IInsertFactReqObj): Promise<void> {
     const sql = this.format({
       sql: `INSERT INTO case_facts (case_id, fact_id, description, answer_text, short_fact, is_lead, is_key,
-              tests_words, sort_order)
-            VALUES (%L, %L, %L, %L, %L, %L, %L, %L::jsonb, %L)
+              good_question, why, tests_words, sort_order)
+            VALUES (%L, %L, %L, %L, %L, %L, %L, %L, %L, %L::jsonb, %L)
             ON CONFLICT (case_id, fact_id) DO UPDATE SET
               description = EXCLUDED.description, answer_text = EXCLUDED.answer_text,
               short_fact = EXCLUDED.short_fact, is_lead = EXCLUDED.is_lead, is_key = EXCLUDED.is_key,
+              good_question = EXCLUDED.good_question, why = EXCLUDED.why,
               tests_words = EXCLUDED.tests_words, sort_order = EXCLUDED.sort_order`,
       values: [
         caseId, fact.id, fact.description, fact.answer, fact.shortFact, fact.isLead, fact.isKey,
-        JSON.stringify(fact.tests), sortOrder,
+        fact.goodQuestion ?? null, fact.why ?? null, JSON.stringify(fact.tests), sortOrder,
       ],
     });
     await this.query({ sql });

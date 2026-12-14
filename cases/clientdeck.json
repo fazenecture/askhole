@@ -62,6 +62,8 @@
       "shortFact": "One junior analyst raised it",
       "isLead": true,
       "isKey": true,
+      "goodQuestion": "Who on the client's side gave the feedback?",
+      "why": "A comment from a junior analyst carries different weight than one from the decision maker.",
       "tests": [
         "who",
         "person",
@@ -80,6 +82,8 @@
       "shortFact": "Only slide 7's chart was criticised",
       "isLead": true,
       "isKey": true,
+      "goodQuestion": "Which parts of the deck did they criticise?",
+      "why": "'Hated the deck' often turns out to be one slide.",
       "tests": [
         "which slide",
         "part",
@@ -98,6 +102,8 @@
       "shortFact": "Decision maker asked for the pricing appendix",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "What did their decision maker say?",
+      "why": "The person who decides matters more than the loudest comment on the call.",
       "tests": [
         "decision maker",
         "head",
@@ -116,6 +122,8 @@
       "shortFact": "No redo asked for; Friday was a guess",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "Who set the Friday deadline?",
+      "why": "A deadline nobody asked for creates work nobody needs.",
       "tests": [
         "friday",
         "deadline",
@@ -134,6 +142,8 @@
       "shortFact": "Client email: thanks, send the appendix",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "What did their follow up email say?",
+      "why": "What the client writes afterwards is a calmer record than how the call felt.",
       "tests": [
         "email",
         "follow up",

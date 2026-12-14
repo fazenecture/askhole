@@ -16,8 +16,8 @@ export const debriefOf = (over: Partial<IDebrief>): IDebrief => ({
   caseId: 'mondaybus', title: 'The Monday bus', kind: 'mystery', status: 'solved', cause: 'A bazaar.',
   stats: {
     questions: 3, par: 4, deadEnds: 1, notCounted: 0, guesses: 0, hunches: 0, hunchesChecked: 0, hintsUsed: 0,
-    hintsTotal: 3, wrongAnswers: 0, closeAnswers: 0, score: 100,
+    hintsTotal: 3, wrongAnswers: 0, closeAnswers: 0, goodFound: 0, goodTotal: 0, score: 100,
   },
   path: [], hunches: [], shareSquares: ['noLead', 'lead', 'key'], shape: { branches: 2, depth: 2, note: 'Good.' },
-  didWell: [], workOnNext: [], strongPath: [], others: null, ...over,
+  didWell: [], workOnNext: [], strongPath: [], goodQuestions: [], others: null, ...over,
 });

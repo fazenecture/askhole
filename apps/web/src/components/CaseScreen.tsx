@@ -7,7 +7,7 @@ import type { ICase, IConclusion } from '../lib/api.types';
 import { useIsPhone } from '../lib/hooks';
 import { kindCopy } from '../lib/labels';
 import {
-  addAnswer, canConclude, coachLine, countedAnswers, isCapped, MAX_QUESTION_LENGTH, milestoneLine, newPlay, responseLine,
+  addAnswer, canConclude, coachLine, countedAnswers, goodFound, isCapped, MAX_QUESTION_LENGTH, milestoneLine, newPlay, responseLine,
 } from '../lib/play';
 import { clearPlay, loadCoaching, loadIntroSeen, loadPlay, saveCoaching, saveIntroSeen, savePlay } from '../lib/storage';
 import { BackIcon } from './BackIcon';
@@ -28,7 +28,12 @@ const ANGLES = [
 ];
 
 const STAMP = {
-  useful: 'LEAD!', noLead: 'DEAD END', tooBroad: 'TOO BROAD', guess: 'HUNCH SAVED', cantCheck: "CAN'T CHECK", repeat: 'ASKED ALREADY',
+  mystery: {
+    useful: 'LEAD!', noLead: 'DEAD END', tooBroad: 'TOO BROAD', guess: 'HUNCH SAVED', cantCheck: "CAN'T CHECK", repeat: 'ASKED ALREADY',
+  },
+  statement: {
+    useful: 'GOOD ONE!', noLead: 'FAIR', tooBroad: 'TOO BROAD', guess: 'HUNCH SAVED', cantCheck: 'NOT COVERED', repeat: 'ASKED ALREADY',
+  },
 };
 
 const RESPONSE_CLASS = {
@@ -70,6 +75,7 @@ export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
   }, [play]);
 
   const asked = countedAnswers({ play }).length;
+  const found = goodFound({ play });
   const hintsLeft = play.hintsLeft ?? theCase.hintCount - play.hints.length;
   const last = play.answers.at(-1);
   const capped = isCapped({ play });
@@ -279,12 +285,19 @@ export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
             <div className="label">{kindCopy(theCase).label}</div>
             <h1>{theCase.observation}</h1>
             <p className="soft">{theCase.roleLine}</p>
+            {theCase.kind === 'statement' ? (
+              <div className="progress" aria-label={`${found} of ${theCase.goodTotal} good questions found`}>
+                {Array.from({ length: theCase.goodTotal }, (_, i) => <i key={i} className={i < found ? 'on' : ''} />)}
+                <span>{found} of {theCase.goodTotal} questions that matter</span>
+              </div>
+            ) : (
             <div className="progress" aria-label={`${asked} questions asked, par ${theCase.par}`}>
               {Array.from({ length: Math.max(theCase.par, asked) }, (_, i) => (
                 <i key={i} className={i < asked ? (i < theCase.par ? 'on' : 'over') : ''} />
               ))}
               <span>{asked} asked · par {theCase.par}</span>
             </div>
+            )}
           </div>
           <div className="cols">
             <Notebook play={play} />
@@ -297,13 +310,14 @@ export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
                 play={play}
                 observation={theCase.observation}
                 canBranch={!isPhone}
+                kind={theCase.kind}
                 onBranch={({ questionNo }) => {
                   setPlay((current) => ({ ...current, parentNo: current.parentNo === questionNo ? null : questionNo }));
                   inputRef.current?.focus();
                 }}
                 onFlag={flag}
               />
-              <NotCountedLog play={play} onFlag={flag} />
+              <NotCountedLog play={play} kind={theCase.kind} onFlag={flag} />
               <div ref={hintsRef} className="stack"><HintList hints={play.hints} total={theCase.hintCount} /></div>
               <div ref={responseRef} className="stack" aria-live="polite">
                 {busy === 'question' && <PendingAnswer question={pendingQuestion} label="Checking the case file" />}
@@ -311,12 +325,12 @@ export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
                 {busy === 'giveUp' && <PendingAnswer label="Opening the answer" />}
                 {last && !busy && (
                   <div key={last.seq} className={`resp rise stamped ${RESPONSE_CLASS[last.state]}`}>
-                    <span className="stamp" aria-hidden="true">{STAMP[last.state]}</span>
+                    <span className="stamp" aria-hidden="true">{STAMP[theCase.kind][last.state]}</span>
                     <div className="asked">You asked: {last.question}</div>
                     {last.fact && <div className="fAnswer">{last.fact.answer}</div>}
-                    <div>{responseLine({ answer: last })}</div>
-                    {milestoneLine({ play, answer: last, par: theCase.par }) && (
-                      <div className="milestone">{milestoneLine({ play, answer: last, par: theCase.par })}</div>
+                    <div>{responseLine({ answer: last, kind: theCase.kind })}</div>
+                    {milestoneLine({ play, answer: last, par: theCase.par, kind: theCase.kind, goodTotal: theCase.goodTotal }) && (
+                      <div className="milestone">{milestoneLine({ play, answer: last, par: theCase.par, kind: theCase.kind, goodTotal: theCase.goodTotal })}</div>
                     )}
                     {!play.flaggedSeqs.includes(last.seq) && (
                       <div className="acts"><button type="button" className="chip" onClick={() => flag({ seq: last.seq })}>That&apos;s not fair</button></div>
@@ -362,7 +376,7 @@ export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
                 )}
                 {coachingOn && !capped && (
                   <>
-                    <div className="coach"><b>Coach:</b> {coachLine({ play, canBranch: !isPhone })}</div>
+                    <div className="coach"><b>Coach:</b> {coachLine({ play, canBranch: !isPhone, kind: theCase.kind })}</div>
                     <div className="chips">
                       {ANGLES.map(({ label, start }) => (
                         <button

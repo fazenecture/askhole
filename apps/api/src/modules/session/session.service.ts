@@ -194,12 +194,13 @@ export class SessionService extends SessionHelper {
         code: ErrorCodeTypes.NotOver,
       });
     }
-    const [questions, hunches, others] = await Promise.all([
+    const [questions, hunches, others, goodQuestionRows] = await Promise.all([
       this.fetchQuestionsDbBySessionId({ sessionId }),
       this.fetchHunchesDbBySessionId({ sessionId }),
       this.fetchOthersDbByCaseId({ caseId: session.case_id }),
+      this.fetchGoodQuestionsDbByCaseId({ caseId: session.case_id }),
     ]);
-    return this.toDebrief({ session, questions, hunches, others });
+    return this.toDebrief({ session, questions, hunches, others, goodQuestionRows });
   }
 
   private assertUnderQuestionLimits({ questions }: { questions: ISessionQuestionRow[] }): void {
@@ -255,7 +256,7 @@ export class SessionService extends SessionHelper {
         const questions = await this.fetchQuestionsDbBySessionId({ sessionId });
         const hunches = await this.fetchHunchesDbBySessionId({ sessionId });
         const stats = this.toStats({ session: { ...session, ...locked }, questions, hunches });
-        const score = this.scoreSession(stats);
+        const score = this.scoreSession({ ...stats, kind: session.kind });
         await this.updateSessionDbEnded({ sessionId, status: SessionStatusTypes.Solved, score });
         return score;
       },

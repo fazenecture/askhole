@@ -63,6 +63,8 @@
       "shortFact": "₹15 platform fee and ₹40 packaging added",
       "isLead": true,
       "isKey": true,
+      "goodQuestion": "What other charges are on the bill?",
+      "why": "Free delivery means little if other fees take its place.",
       "tests": [
         "fee",
         "charges",
@@ -82,6 +84,8 @@
       "shortFact": "App menu prices are 20% higher",
       "isLead": true,
       "isKey": true,
+      "goodQuestion": "Are the app's menu prices the same as the restaurant's own?",
+      "why": "Higher menu prices on the app are a hidden delivery fee.",
       "tests": [
         "menu price",
         "restaurant price",
@@ -100,6 +104,8 @@
       "shortFact": "₹409 on the app, about ₹300 direct",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "What does the same order cost if I order directly?",
+      "why": "Comparing the final total is the only way to know if 'free' saved you anything.",
       "tests": [
         "total",
         "final",
@@ -118,6 +124,8 @@
       "shortFact": "Free delivery on all orders above ₹199",
       "isLead": true,
       "isKey": false,
+      "goodQuestion": "Is delivery free for everyone above some amount?",
+      "why": "A 'Yay!' for something everyone gets is marketing, not a deal.",
       "tests": [
         "free delivery",
         "minimum",

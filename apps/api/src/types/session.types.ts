@@ -54,6 +54,8 @@ export interface ISessionRow {
   rubric: IRubric;
   hints: ICaseHint[];
   ideal_path: string[];
+  /** Lead facts in the case. For statements, the good questions to find. */
+  good_total: number;
 }
 
 export interface ISessionLockRow {
@@ -226,6 +228,9 @@ export interface IEndedSession {
 }
 
 export interface IScoreReqObj {
+  kind: CaseKindTypes;
+  goodFound: number;
+  goodTotal: number;
   questions: number;
   par: number;
   wrongAnswers: number;
@@ -299,10 +304,14 @@ export interface ISessionStats {
   hintsTotal: number;
   wrongAnswers: number;
   closeAnswers: number;
+  /** Distinct lead facts found. For statements, good questions asked. */
+  goodFound: number;
+  goodTotal: number;
   score: number;
 }
 
 export interface IFeedbackReqObj {
+  kind: CaseKindTypes;
   solved: boolean;
   stats: ISessionStats;
   questions: ISessionQuestionRow[];
@@ -325,6 +334,27 @@ export interface IOthers {
 
 export interface IToDebriefReqObj extends IStatsReqObj {
   others: IOthersRow;
+  goodQuestionRows: IGoodQuestionRow[];
+}
+
+export interface IGoodQuestionRow {
+  fact_id: string;
+  good_question: string | null;
+  why: string | null;
+  answer_text: string;
+}
+
+export interface IGoodQuestion {
+  question: string;
+  why: string;
+  answer: string;
+  /** The player's counted question that found it, or null when missed. */
+  foundByNo: number | null;
+  yourWording: string | null;
+}
+
+export interface ICaseIdReqObj {
+  caseId: string;
 }
 
 export interface IPathStep {
@@ -352,6 +382,8 @@ export interface IDebrief {
   didWell: string[];
   workOnNext: string[];
   strongPath: string[];
+  /** Statement cases only: every good question, found or missed. Empty for mysteries. */
+  goodQuestions: IGoodQuestion[];
   /** Null until enough people have solved the case. */
   others: IOthers | null;
 }
