@@ -62,7 +62,7 @@ Keyword rubric first (`solve` groups, `partial` groups). The rubric may decide `
 
 - Case library and daily case (`Askhole #N`)
 - Case screen: facts, hunches, question list with branching, not counted log, coaching toggle
-- Hint ladder (3 hints, 5 points each)
+- Hint ladder (3 hints, 5 points each). Each hint names the fact it points at (`{ text, factId }`); a hint whose fact the player already found is skipped, and if every hint left is covered, nothing is charged
 - "That's not fair" flag on every answer, with a review queue. A flag does not change the score or uncount the question (otherwise players flag every answer they dislike and flags stop meaning anything). The confirmation copy is "Thanks. We'll review this answer." Upheld flags are fixed in the case (descriptions, phrasings) for future players.
 - Write conclusion, give up, leave case
 - Debrief: stats, share card (spoiler free squares), how others did (hidden until 50 solves), shape of thinking map, your path, work on next, strong path

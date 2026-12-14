@@ -128,9 +128,28 @@ export class SessionService extends SessionHelper {
 
   protected async takeHintService({ sessionId }: ISessionReqObj): Promise<IHint> {
     const session = await this.fetchActiveSession({ sessionId });
-    const hintNo = await this.updateHintsDbUsed({ sessionId });
-    if (hintNo === null) throw new SessionConflictError({ message: 'No hints left', code: ErrorCodeTypes.NoHintsLeft });
-    return { hintNo, hint: session.hints[hintNo - 1], hintsLeft: session.hints.length - hintNo };
+    return this.transaction({
+      work: async () => {
+        const locked = await this.lockSessionDbById({ sessionId });
+        if (locked?.status !== SessionStatusTypes.Active) throw new SessionConflictError(CASE_OVER);
+        const questions = await this.fetchQuestionsDbBySessionId({ sessionId });
+        const foundFactIds = questions.filter((q) => this.isCounted(q)).flatMap((q) => q.fact_id ?? []);
+        const shown = locked.hints_shown ?? [];
+        const hintIndex = this.pickNextHint({ hints: session.hints, shown, foundFactIds });
+        if (hintIndex === null) {
+          throw shown.length >= session.hints.length
+            ? new SessionConflictError({ message: 'No hints left', code: ErrorCodeTypes.NoHintsLeft })
+            : new SessionConflictError({ message: 'You already found what the hints point to', code: ErrorCodeTypes.NoHintNeeded });
+        }
+        await this.updateHintsDbShown({ sessionId, hintIndex });
+        const nowShown = [...shown, hintIndex];
+        return {
+          hintNo: nowShown.length,
+          hint: this.hintText({ hint: session.hints[hintIndex] }),
+          hintsLeft: this.countHintsLeft({ hints: session.hints, shown: nowShown, foundFactIds }),
+        };
+      },
+    });
   }
 
   /** Queues the answer for review. Allowed after the case is over too. It never changes the score or uncounts the question. */

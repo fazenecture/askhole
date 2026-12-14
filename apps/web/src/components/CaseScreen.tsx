@@ -2,7 +2,7 @@
 
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { api, asApiError, type ApiError } from '../lib/api';
+import { api, ApiError, ApiErrorTypes, asApiError } from '../lib/api';
 import type { ICase, IConclusion } from '../lib/api.types';
 import { useIsPhone } from '../lib/hooks';
 import { kindCopy } from '../lib/labels';
@@ -70,7 +70,7 @@ export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
   }, [play]);
 
   const asked = countedAnswers({ play }).length;
-  const hintsLeft = theCase.hintCount - play.hints.length;
+  const hintsLeft = play.hintsLeft ?? theCase.hintCount - play.hints.length;
   const last = play.answers.at(-1);
   const capped = isCapped({ play });
   const parentNo = isPhone ? null : play.parentNo;
@@ -138,8 +138,16 @@ export const CaseScreen = ({ theCase }: { theCase: ICase }) => {
     void run({
       as: 'hint',
       work: async ({ sessionId }) => {
-        const { hint } = await api.takeHint({ sessionId });
-        setPlay((current) => ({ ...current, hints: [...current.hints, hint] }));
+        let taken;
+        try {
+          taken = await api.takeHint({ sessionId });
+        } catch (err) {
+          const nothingLeft = [ApiErrorTypes.NoHintNeeded, ApiErrorTypes.NoHintsLeft];
+          if (err instanceof ApiError && nothingLeft.includes(err.type)) setPlay((current) => ({ ...current, hintsLeft: 0 }));
+          throw err;
+        }
+        const { hint, hintsLeft: left } = taken;
+        setPlay((current) => ({ ...current, hints: [...current.hints, hint], hintsLeft: left }));
         setToast('Hint added. 5 points off.');
         reveal({ element: hintsRef.current });
       },

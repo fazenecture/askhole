@@ -37,7 +37,7 @@ const caseSchema = z
     shortLabel: z.string().min(3).max(30),
     hiddenCause: z.string().min(20),
     rubric: z.object({ solve: keywordGroups, partial: keywordGroups, partialMessage: z.string().min(5) }),
-    hints: z.array(z.string().min(10)).length(3),
+    hints: z.array(z.object({ text: z.string().min(10), factId: z.string() })).length(3),
     idealPath: z.array(z.string().min(5)).min(2),
     published: z.boolean(),
     facts: z.array(factSchema).min(4),
@@ -48,6 +48,9 @@ const caseSchema = z
     // The classifier picks from fact ids and states in one list, so they must not collide.
     if (ids.some((id) => (Object.values(AnswerStateTypes) as string[]).includes(id))) {
       ctx.addIssue({ code: 'custom', message: 'A fact id cannot be an answer state name' });
+    }
+    if (c.hints.some((h) => !ids.includes(h.factId))) {
+      ctx.addIssue({ code: 'custom', message: 'Every hint must point at a fact id in this case' });
     }
     if (!c.facts.some((f) => f.isKey)) ctx.addIssue({ code: 'custom', message: 'A case needs at least one key fact' });
     if (c.facts.some((f) => f.isKey && !f.isLead)) {

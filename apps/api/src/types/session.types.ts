@@ -1,4 +1,4 @@
-import type { AnswerStateTypes, CaseKindTypes, IRubric } from './case.types.js';
+import type { AnswerStateTypes, CaseKindTypes, ICaseHint, IRubric } from './case.types.js';
 import type { ClassifierTierTypes } from './classifier.types.js';
 
 export enum SessionStatusTypes {
@@ -18,6 +18,8 @@ export enum ErrorCodeTypes {
   CaseOver = 'caseOver',
   QuestionCap = 'questionCap',
   NoHintsLeft = 'noHintsLeft',
+  /** Every hint left points at something the player already found. Nothing is charged. */
+  NoHintNeeded = 'noHintNeeded',
   NotOver = 'notOver',
   PlayerNotFound = 'playerNotFound',
 }
@@ -50,13 +52,14 @@ export interface ISessionRow {
   observation: string;
   hidden_cause: string;
   rubric: IRubric;
-  hints: string[];
+  hints: ICaseHint[];
   ideal_path: string[];
 }
 
 export interface ISessionLockRow {
   status: SessionStatusTypes;
   hints_used: number;
+  hints_shown: number[];
   wrong_answers: number;
   close_answers: number;
 }
@@ -186,6 +189,17 @@ export interface IAnswer {
   /** Set on a guess: what was saved to the hunches. */
   hunch: { id: string; text: string } | null;
   checkedHunchIds: string[];
+}
+
+export interface IPickHintReqObj {
+  hints: ICaseHint[];
+  shown: number[];
+  foundFactIds: string[];
+}
+
+export interface IShowHintReqObj {
+  sessionId: string;
+  hintIndex: number;
 }
 
 export interface IHint {

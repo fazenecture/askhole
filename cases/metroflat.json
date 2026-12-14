@@ -33,9 +33,18 @@
     "partialMessage": "Close. You're onto the metro, but what exactly is its status, and how close is it?"
   },
   "hints": [
-    "Ask what stage the metro project is at.",
-    "Ask how far the nearest station would be from this flat.",
-    "Ask whether this promise has been made before, and what prices did then."
+    {
+      "text": "Ask what stage the metro project is at.",
+      "factId": "stage"
+    },
+    {
+      "text": "Ask how far the nearest station would be from this flat.",
+      "factId": "distance"
+    },
+    {
+      "text": "Ask whether this promise has been made before, and what prices did then.",
+      "factId": "history"
+    }
   ],
   "idealPath": [
     "What stage is the metro project at?",

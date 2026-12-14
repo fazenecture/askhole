@@ -40,9 +40,18 @@
     "partialMessage": "Close. Rain pushes people to delivery. Why does that mean cold coffee?"
   },
   "hints": [
-    "Find out who is buying the extra cold coffee.",
-    "Compare walk in orders with delivery orders on rainy days.",
-    "Ask what drinks are on the delivery menu."
+    {
+      "text": "Find out who is buying the extra cold coffee.",
+      "factId": "where"
+    },
+    {
+      "text": "Compare walk in orders with delivery orders on rainy days.",
+      "factId": "channel"
+    },
+    {
+      "text": "Ask what drinks are on the delivery menu.",
+      "factId": "menu"
+    }
   ],
   "idealPath": [
     "Who buys the extra cold coffee: walk in customers or delivery?",

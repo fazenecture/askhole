@@ -36,9 +36,18 @@
     "partialMessage": "Close. You caught one trick. What about the 70% itself?"
   },
   "hints": [
-    "Ask whether everything in the store is at 70%.",
-    "Look closely at the MRP on the sale items.",
-    "Ask how long this 'today only' sale has been running."
+    {
+      "text": "Ask whether everything in the store is at 70%.",
+      "factId": "coverage"
+    },
+    {
+      "text": "Look closely at the MRP on the sale items.",
+      "factId": "mrp"
+    },
+    {
+      "text": "Ask how long this 'today only' sale has been running.",
+      "factId": "duration"
+    }
   ],
   "idealPath": [
     "Is everything in the store at 70% off?",

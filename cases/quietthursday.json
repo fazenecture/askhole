@@ -33,9 +33,18 @@
     "partialMessage": "Close. You found where the volume went. What made it move?"
   },
   "hints": [
-    "Check whether the whole week is down, or only Thursday.",
-    "Look at the other weekdays, and at the contract rules.",
-    "Ask which day Metro 50's weekly options expire now."
+    {
+      "text": "Check whether the whole week is down, or only Thursday.",
+      "factId": "week"
+    },
+    {
+      "text": "Look at the other weekdays, and at the contract rules.",
+      "factId": "days"
+    },
+    {
+      "text": "Ask which day Metro 50's weekly options expire now.",
+      "factId": "expiry"
+    }
   ],
   "idealPath": [
     "Is the drop only on Thursdays, or is the whole week down?",

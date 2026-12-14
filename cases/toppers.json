@@ -41,9 +41,18 @@
     "partialMessage": "Close. That is one catch, but who is in the 95% to begin with?"
   },
   "hints": [
-    "Ask who exactly counts as 'our students'.",
-    "Ask how many students joined at the start of the year.",
-    "Ask what 'cleared' means here."
+    {
+      "text": "Ask who exactly counts as 'our students'.",
+      "factId": "counted"
+    },
+    {
+      "text": "Ask how many students joined at the start of the year.",
+      "factId": "enrolled"
+    },
+    {
+      "text": "Ask what 'cleared' means here.",
+      "factId": "cleared"
+    }
   ],
   "idealPath": [
     "Who counts as 'our students' in the 95%?",

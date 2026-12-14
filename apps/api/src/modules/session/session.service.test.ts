@@ -30,7 +30,12 @@ class FakeSessionService extends SessionService {
     id: SESSION_ID, user_id: 'u', case_id: 'bus', status: SessionStatusTypes.Active, hints_used: 0, wrong_answers: 0,
     close_answers: 0, score: null, title: 'Bus', kind: CaseKindTypes.Mystery, par: 2, observation: 'The bus is late.', hidden_cause: 'A market on the road.',
     rubric: { solve: [['market'], ['road']], partial: [['road']], partialMessage: 'Close. Why Mondays?' },
-    hints: ['a', 'b', 'c'], ideal_path: [],
+    hints: [
+      { text: 'Ask about the road.', factId: 'market' },
+      { text: 'Ask about the route.', factId: 'route' },
+      { text: 'Ask about Mondays.', factId: 'when' },
+    ],
+    ideal_path: [],
   };
   questions: ISessionQuestionRow[] = [];
   hunches: IHunchRow[] = [];
@@ -68,10 +73,16 @@ class FakeSessionService extends SessionService {
   protected async fetchSessionDbById() {
     return { ...this.row };
   }
+  hintsShown: number[] = [];
   protected async lockSessionDbById() {
     const { status, hints_used, wrong_answers, close_answers } = this.row;
-    return { status, hints_used, wrong_answers, close_answers };
+    return { status, hints_used, hints_shown: [...this.hintsShown], wrong_answers, close_answers };
   }
+  protected async updateHintsDbShown({ hintIndex }: { hintIndex: number }) {
+    this.row.hints_used += 1;
+    this.hintsShown.push(hintIndex);
+  }
+  takeHint = () => this.takeHintService({ sessionId: SESSION_ID });
   protected async fetchQuestionsDbBySessionId() {
     return this.questions;
   }
@@ -213,5 +224,34 @@ describe('question limits', () => {
     service.questions = Array.from({ length: MAX_ATTEMPTS }, () => ask(null, AnswerStateTypes.TooBroad));
     await expect(service.askQuestion('Why?')).rejects.toMatchObject({ code: ErrorCodeTypes.QuestionCap });
     expect(service.classifierCalls).toBe(0);
+  });
+});
+
+describe('hints', () => {
+  const found = (factId: string): ISessionQuestionRow => ({ ...ask(1, AnswerStateTypes.Useful), fact_id: factId });
+
+  it('skips a hint whose fact the player already found', async () => {
+    service.questions = [found('market')];
+    const hint = await service.takeHint();
+    expect(hint).toEqual({ hintNo: 1, hint: 'Ask about the route.', hintsLeft: 1 });
+    expect(service.row.hints_used).toBe(1);
+  });
+
+  it('gives hints in order otherwise, without repeating one', async () => {
+    expect((await service.takeHint()).hint).toBe('Ask about the road.');
+    expect((await service.takeHint()).hint).toBe('Ask about the route.');
+  });
+
+  it('charges nothing when every hint left points at something found', async () => {
+    service.questions = [found('market'), found('route'), found('when')];
+    await expect(service.takeHint()).rejects.toMatchObject({ code: ErrorCodeTypes.NoHintNeeded });
+    expect(service.row.hints_used).toBe(0);
+  });
+
+  it('says no hints left once all are shown', async () => {
+    await service.takeHint();
+    await service.takeHint();
+    await service.takeHint();
+    await expect(service.takeHint()).rejects.toMatchObject({ code: ErrorCodeTypes.NoHintsLeft });
   });
 });

@@ -34,9 +34,18 @@
     "partialMessage": "Close. The deadline isn't real, but what did the client actually say?"
   },
   "hints": [
-    "Ask who said what on the call.",
-    "Ask which parts of the deck were mentioned.",
-    "Ask who set the Friday deadline."
+    {
+      "text": "Ask who said what on the call.",
+      "factId": "who"
+    },
+    {
+      "text": "Ask which parts of the deck were mentioned.",
+      "factId": "what"
+    },
+    {
+      "text": "Ask who set the Friday deadline.",
+      "factId": "deadline"
+    }
   ],
   "idealPath": [
     "Who on the client's side didn't like it?",

@@ -36,9 +36,18 @@
     "partialMessage": "Close. You found where and when it dropped. What else changed at that time?"
   },
   "hints": [
-    "Ask how productivity is being measured.",
-    "Ask when the drop started, and compare it with when hybrid began.",
-    "Ask what else changed in that team around the time of the drop."
+    {
+      "text": "Ask how productivity is being measured.",
+      "factId": "metric"
+    },
+    {
+      "text": "Ask when the drop started, and compare it with when hybrid began.",
+      "factId": "when"
+    },
+    {
+      "text": "Ask what else changed in that team around the time of the drop.",
+      "factId": "headcount"
+    }
   ],
   "idealPath": [
     "How is productivity measured here?",

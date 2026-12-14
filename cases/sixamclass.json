@@ -40,9 +40,18 @@
     "partialMessage": "Close. Drivers are the ones missing. What changed for drivers at 6 AM?"
   },
   "hints": [
-    "Find out which members stopped coming.",
-    "Look at how those members get to the gym.",
-    "Ask what changed about parking near the gym."
+    {
+      "text": "Find out which members stopped coming.",
+      "factId": "who"
+    },
+    {
+      "text": "Look at how those members get to the gym.",
+      "factId": "commute"
+    },
+    {
+      "text": "Ask what changed about parking near the gym.",
+      "factId": "parking"
+    }
   ],
   "idealPath": [
     "Which members stopped coming?",

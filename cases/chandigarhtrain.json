@@ -44,9 +44,18 @@
     "partialMessage": "Close. You agree it is faster, but why, when the flight is only an hour?"
   },
   "hints": [
-    "Don't compare only the time in the air or on the track.",
-    "Ask how far the stations and airports are from where you start and end.",
-    "Add up the whole trip, door to door, for both."
+    {
+      "text": "Don't compare only the time in the air or on the track.",
+      "factId": "stations"
+    },
+    {
+      "text": "Ask how far the stations and airports are from where you start and end.",
+      "factId": "airports"
+    },
+    {
+      "text": "Add up the whole trip, door to door, for both.",
+      "factId": "total"
+    }
   ],
   "idealPath": [
     "How long does the train take, station to station?",

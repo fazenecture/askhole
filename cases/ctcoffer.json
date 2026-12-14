@@ -40,9 +40,18 @@
     "partialMessage": "Close. Something is smaller than it looks, but which parts of the 12 make it smaller?"
   },
   "hints": [
-    "Ask what the 12 is made of.",
-    "Some parts of a CTC are only paid if something happens.",
-    "Ask how much of it is fixed, and compare that with what you earn now."
+    {
+      "text": "Ask what the 12 is made of.",
+      "factId": "breakup"
+    },
+    {
+      "text": "Some parts of a CTC are only paid if something happens.",
+      "factId": "variable"
+    },
+    {
+      "text": "Ask how much of it is fixed, and compare that with what you earn now.",
+      "factId": "current"
+    }
   ],
   "idealPath": [
     "What is the fixed part of the 12 LPA?",

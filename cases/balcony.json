@@ -40,9 +40,18 @@
     "partialMessage": "Close. That side is hot and dry. What is making it so?"
   },
   "hints": [
-    "Compare the wilting side with the healthy side.",
-    "Find out what feels different on the left side.",
-    "Ask whether anything new appeared near that wall."
+    {
+      "text": "Compare the wilting side with the healthy side.",
+      "factId": "where"
+    },
+    {
+      "text": "Find out what feels different on the left side.",
+      "factId": "air"
+    },
+    {
+      "text": "Ask whether anything new appeared near that wall.",
+      "factId": "ac"
+    }
   ],
   "idealPath": [
     "Since when have the plants been wilting?",

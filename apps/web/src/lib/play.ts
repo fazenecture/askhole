@@ -21,6 +21,8 @@ export interface IPlay {
   sessionId: string | null;
   answers: IAnswer[];
   hints: string[];
+  /** From the last hint taken: hints still useful. Before any hint, every hint is. */
+  hintsLeft?: number;
   hunches: IHunch[];
   flaggedSeqs: number[];
   /** The counted question the next one branches from. */

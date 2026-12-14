@@ -39,9 +39,18 @@
     "partialMessage": "Close. You found the stock move. What does a shopper actually see because of it?"
   },
   "hints": [
-    "Find out exactly where shoppers give up.",
-    "Look at everything a shopper sees on the product page, not just the price and photos.",
-    "Ask what delivery time the product page promises."
+    {
+      "text": "Find out exactly where shoppers give up.",
+      "factId": "funnel"
+    },
+    {
+      "text": "Look at everything a shopper sees on the product page, not just the price and photos.",
+      "factId": "delivery"
+    },
+    {
+      "text": "Ask what delivery time the product page promises.",
+      "factId": "delivery"
+    }
   ],
   "idealPath": [
     "Has conversion always been this low, or did it drop?",

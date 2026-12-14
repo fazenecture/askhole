@@ -39,9 +39,18 @@
     "partialMessage": "Close. Commuters stopped walking past. Why did their path change?"
   },
   "hints": [
-    "Find out which customers stopped coming.",
-    "Check how many people walk past the stall in the morning.",
-    "Ask whether anything changed at the metro station."
+    {
+      "text": "Find out which customers stopped coming.",
+      "factId": "who"
+    },
+    {
+      "text": "Check how many people walk past the stall in the morning.",
+      "factId": "footfall"
+    },
+    {
+      "text": "Ask whether anything changed at the metro station.",
+      "factId": "gate"
+    }
   ],
   "idealPath": [
     "Which customers stopped coming?",

@@ -33,9 +33,18 @@
     "partialMessage": "Close. That is a catch when you leave. What about every month?"
   },
   "hints": [
-    "Ask exactly what 'all inclusive' covers.",
-    "Ask how electricity is billed and at what rate.",
-    "Read what the agreement says about the deposit."
+    {
+      "text": "Ask exactly what 'all inclusive' covers.",
+      "factId": "covers"
+    },
+    {
+      "text": "Ask how electricity is billed and at what rate.",
+      "factId": "electricity"
+    },
+    {
+      "text": "Read what the agreement says about the deposit.",
+      "factId": "deposit"
+    }
   ],
   "idealPath": [
     "What exactly does 'all inclusive' cover?",

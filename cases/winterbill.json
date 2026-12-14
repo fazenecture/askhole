@@ -39,9 +39,18 @@
     "partialMessage": "Close. The geyser is involved, but it's used the same hours as last year. What changed about it?"
   },
   "hints": [
-    "Check whether the rate changed or you used more units.",
-    "Find out what time of day the extra use happens.",
-    "Ask whether the geyser switches itself off when the water is hot."
+    {
+      "text": "Check whether the rate changed or you used more units.",
+      "factId": "rate"
+    },
+    {
+      "text": "Find out what time of day the extra use happens.",
+      "factId": "timeOfDay"
+    },
+    {
+      "text": "Ask whether the geyser switches itself off when the water is hot.",
+      "factId": "geyser"
+    }
   ],
   "idealPath": [
     "Did the rate per unit go up, or did we use more units?",

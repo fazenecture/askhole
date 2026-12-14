@@ -35,9 +35,18 @@
     "partialMessage": "Close. That explains why it's pushed. But is the camera actually the best?"
   },
   "hints": [
-    "Ask what resolution the photos are actually saved at.",
-    "Ask about the sensor size, not just the megapixels.",
-    "Compare low light sample photos with a rival phone."
+    {
+      "text": "Ask what resolution the photos are actually saved at.",
+      "factId": "output"
+    },
+    {
+      "text": "Ask about the sensor size, not just the megapixels.",
+      "factId": "sensor"
+    },
+    {
+      "text": "Compare low light sample photos with a rival phone.",
+      "factId": "lowlight"
+    }
   ],
   "idealPath": [
     "What resolution are photos saved at by default?",

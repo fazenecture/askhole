@@ -58,10 +58,16 @@ export interface ICaseFile {
   shortLabel: string;
   hiddenCause: string;
   rubric: IRubric;
-  hints: string[];
+  hints: ICaseHint[];
   idealPath: string[];
   published: boolean;
   facts: ICaseFactFile[];
+}
+
+/** A nudge toward one fact. It is skipped once the player has found that fact. */
+export interface ICaseHint {
+  text: string;
+  factId: string;
 }
 
 export interface ICaseRow {
@@ -76,7 +82,7 @@ export interface ICaseRow {
   short_label: string;
   hidden_cause: string;
   rubric: IRubric;
-  hints: string[];
+  hints: ICaseHint[];
   ideal_path: string[];
   is_published: boolean;
 }

@@ -36,9 +36,18 @@
     "partialMessage": "Close. The route change explains when it started, not why only Mondays."
   },
   "hints": [
-    "Find out where on the route the time is lost.",
-    "Something about the route changed recently.",
-    "Ask what happens on that stretch of road on Mondays."
+    {
+      "text": "Find out where on the route the time is lost.",
+      "factId": "where"
+    },
+    {
+      "text": "Something about the route changed recently.",
+      "factId": "route"
+    },
+    {
+      "text": "Ask what happens on that stretch of road on Mondays.",
+      "factId": "market"
+    }
   ],
   "idealPath": [
     "Does the bus leave the depot on time?",

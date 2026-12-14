@@ -1,5 +1,5 @@
 import { normaliseText } from '../../lib/text.js';
-import { AnswerStateTypes, CaseKindTypes } from '../../types/case.types.js';
+import { AnswerStateTypes, CaseKindTypes, type ICaseHint } from '../../types/case.types.js';
 import {
   GradeTypes,
   QuestionMarkTypes,
@@ -8,6 +8,7 @@ import {
   type IFeedbackReqObj,
   type IFindCheckedHunchesReqObj,
   type IGrade,
+  type IPickHintReqObj,
   type IGradeByRubricReqObj,
   type IGraderPromptReqObj,
   type IHasKeywordReqObj,
@@ -42,6 +43,25 @@ const plural = ({ count, one, many }: { count: number; one: string; many: string
   `${count} ${count === 1 ? one : many}`;
 
 export class SessionHelper extends SessionDb {
+  /**
+   * The first hint not shown yet whose fact the player hasn't found, or null when none is left.
+   * Older rows may still hold plain strings; those are never skipped.
+   */
+  protected pickNextHint({ hints, shown, foundFactIds }: IPickHintReqObj): number | null {
+    const index = hints.findIndex(
+      (hint, i) => !shown.includes(i) && !(typeof hint === 'object' && foundFactIds.includes(hint.factId)),
+    );
+    return index === -1 ? null : index;
+  }
+
+  protected countHintsLeft({ hints, shown, foundFactIds }: IPickHintReqObj): number {
+    return hints.filter((hint, i) => !shown.includes(i) && !(typeof hint === 'object' && foundFactIds.includes(hint.factId))).length;
+  }
+
+  protected hintText({ hint }: { hint: ICaseHint | string }): string {
+    return typeof hint === 'string' ? hint : hint.text;
+  }
+
   protected isCounted({ state }: IStateReqObj): boolean {
     return COUNTED_STATES.includes(state);
   }

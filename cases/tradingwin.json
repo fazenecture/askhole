@@ -37,9 +37,18 @@
     "partialMessage": "Close. It is risky, but what does the screenshot leave out?"
   },
   "hints": [
-    "Ask what the screenshot doesn't show.",
-    "Ask about the whole month, not just this week.",
-    "Ask what your friend gets if you join."
+    {
+      "text": "Ask what the screenshot doesn't show.",
+      "factId": "what"
+    },
+    {
+      "text": "Ask about the whole month, not just this week.",
+      "factId": "month"
+    },
+    {
+      "text": "Ask what your friend gets if you join.",
+      "factId": "referral"
+    }
   ],
   "idealPath": [
     "How did the rest of the month go?",

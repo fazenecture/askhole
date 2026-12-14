@@ -41,9 +41,18 @@
     "partialMessage": "Close. You've found what changed, but not why it hits Delhi hardest."
   },
   "hints": [
-    "Think about who exactly is affected. Split the users before you guess.",
-    "Look at how people in Delhi pay, and at the newest version of the app.",
-    "Ask what happens on the new Android payment screen for someone who pays cash."
+    {
+      "text": "Think about who exactly is affected. Split the users before you guess.",
+      "factId": "platform"
+    },
+    {
+      "text": "Look at how people in Delhi pay, and at the newest version of the app.",
+      "factId": "payMix"
+    },
+    {
+      "text": "Ask what happens on the new Android payment screen for someone who pays cash.",
+      "factId": "cashUi"
+    }
   ],
   "idealPath": [
     "Did fewer people open the app, or did the same people order less?",

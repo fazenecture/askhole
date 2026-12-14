@@ -35,9 +35,18 @@
     "partialMessage": "Close. The saving may be real, but is this model the reason for it?"
   },
   "hints": [
-    "Ask what the 60% is measured against.",
-    "Think about what you have at home right now.",
-    "Ask how a cheaper inverter model compares."
+    {
+      "text": "Ask what the 60% is measured against.",
+      "factId": "baseline"
+    },
+    {
+      "text": "Think about what you have at home right now.",
+      "factId": "yourac"
+    },
+    {
+      "text": "Ask how a cheaper inverter model compares.",
+      "factId": "cheaper"
+    }
   ],
   "idealPath": [
     "What is the 60% saving compared with?",

@@ -45,7 +45,7 @@ describe('public case view', () => {
     };
     const view = JSON.stringify(helper.publicView(row));
     expect(view).not.toContain(c.hiddenCause);
-    expect(view).not.toContain(c.hints[0]);
+    expect(view).not.toContain(c.hints[0].text);
     expect(view).not.toContain(c.idealPath[0]);
     expect(view).not.toContain('rubric');
   });

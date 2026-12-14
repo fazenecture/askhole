@@ -36,9 +36,18 @@
     "partialMessage": "Close. It does cost more, but where does the extra money come from?"
   },
   "hints": [
-    "Look at every line of the bill, not just delivery.",
-    "Compare the menu prices with the restaurant's own menu.",
-    "Add it all up and compare it with ordering directly."
+    {
+      "text": "Look at every line of the bill, not just delivery.",
+      "factId": "fees"
+    },
+    {
+      "text": "Compare the menu prices with the restaurant's own menu.",
+      "factId": "menuprice"
+    },
+    {
+      "text": "Add it all up and compare it with ordering directly.",
+      "factId": "total"
+    }
   ],
   "idealPath": [
     "What other charges are on the bill?",

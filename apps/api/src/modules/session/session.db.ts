@@ -19,6 +19,7 @@ import {
   type ISessionQuestionRow,
   type ISessionReqObj,
   type ISessionRow,
+  type IShowHintReqObj,
   type IUserReqObj,
 } from '../../types/session.types.js';
 
@@ -70,7 +71,7 @@ export class SessionDb extends Db {
   /** Only useful inside a transaction: makes other writers to this session wait for it to finish. */
   protected async lockSessionDbById({ sessionId }: ISessionReqObj): Promise<ISessionLockRow | null> {
     const sql = this.format({
-      sql: 'SELECT status, hints_used, wrong_answers, close_answers FROM case_sessions WHERE id = %L FOR UPDATE',
+      sql: 'SELECT status, hints_used, hints_shown, wrong_answers, close_answers FROM case_sessions WHERE id = %L FOR UPDATE',
       values: [sessionId],
     });
     const rows = await this.query<ISessionLockRow>({ sql });
@@ -144,16 +145,14 @@ export class SessionDb extends Db {
     await this.query({ sql });
   }
 
-  /** Returns the new number of hints used, or null when none are left or the case is over. */
-  protected async updateHintsDbUsed({ sessionId }: ISessionReqObj): Promise<number | null> {
+  /** Records a hint as shown and charges for it. Run under lockSessionDbById. */
+  protected async updateHintsDbShown({ sessionId, hintIndex }: IShowHintReqObj): Promise<void> {
     const sql = this.format({
-      sql: `UPDATE case_sessions s SET hints_used = s.hints_used + 1 FROM cases c
-            WHERE s.id = %L AND c.id = s.case_id AND s.status = %L AND s.hints_used < jsonb_array_length(c.hints)
-            RETURNING s.hints_used`,
-      values: [sessionId, SessionStatusTypes.Active],
+      sql: `UPDATE case_sessions SET hints_used = hints_used + 1, hints_shown = array_append(hints_shown, %L::int)
+            WHERE id = %L`,
+      values: [hintIndex, sessionId],
     });
-    const rows = await this.query<{ hints_used: number }>({ sql });
-    return rows[0]?.hints_used ?? null;
+    await this.query({ sql });
   }
 
   /** Returns the new number of wrong answers, or null when the case is over. */

@@ -14,7 +14,7 @@ Read `BUILD_SPEC.md` first. It holds every product decision, the code convention
 ## Environment
 
 - Node 22.12 or newer (`.nvmrc`). Monorepo with npm workspaces; the API lives in `apps/api`.
-- Database: Supabase project `askhole`, id `kleefkillwxzqruruxlz`, region ap-south-1. Migrations `init`, `close_answers` and `case_kind` are applied. RLS is on for every table with no policies on purpose: only our server connects, as the `postgres` role through the Session pooler.
+- Database: Supabase project `askhole`, id `kleefkillwxzqruruxlz`, region ap-south-1. Migrations `init`, `close_answers`, `case_kind` and `hints_shown` are applied. RLS is on for every table with no policies on purpose: only our server connects, as the `postgres` role through the Session pooler.
 - `.env` sits at the repo root and is loaded by the npm scripts with `--env-file-if-exists`. Never commit it and never ask for its values.
 - LLM: Anthropic Claude behind an adapter (`ANTHROPIC_API_KEY`). Hosting: Vercel (not set up yet).
 

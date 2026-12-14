@@ -9,6 +9,7 @@ export enum ApiErrorTypes {
   CaseOver = 'caseOver',
   NotOver = 'notOver',
   NoHintsLeft = 'noHintsLeft',
+  NoHintNeeded = 'noHintNeeded',
   ModelUnavailable = 'modelUnavailable',
   NotFound = 'notFound',
   BadInput = 'badInput',
@@ -58,6 +59,7 @@ const FRIENDLY: Record<ApiErrorTypes, string> = {
   [ApiErrorTypes.CaseOver]: 'This case is already finished. Your debrief is ready.',
   [ApiErrorTypes.NotOver]: "This case isn't finished yet. Solve it or give up to see the debrief.",
   [ApiErrorTypes.NoHintsLeft]: "You've used every hint for this case.",
+  [ApiErrorTypes.NoHintNeeded]: "You've already found what the hints point to. No points taken. Try writing your conclusion.",
   [ApiErrorTypes.ModelUnavailable]:
     "We couldn't check that just now. It wasn't counted and cost you nothing. Try again in a moment.",
   [ApiErrorTypes.NotFound]: "We couldn't find that. It may have been removed.",
@@ -73,6 +75,7 @@ const CODE_TYPES: Partial<Record<ErrorCode, ApiErrorTypes>> = {
   caseOver: ApiErrorTypes.CaseOver,
   questionCap: ApiErrorTypes.QuestionCap,
   noHintsLeft: ApiErrorTypes.NoHintsLeft,
+  noHintNeeded: ApiErrorTypes.NoHintNeeded,
   notOver: ApiErrorTypes.NotOver,
 };
 
@@ -172,6 +175,7 @@ export const api = {
     return (await request<{ message: string }>({ method: 'POST', path })).message;
   },
 
+  /** Never repeats something the player already found; the server skips those hints. */
   async takeHint({ sessionId }: ISessionReqObj): Promise<IHint> {
     return (await request<{ hint: IHint }>({ method: 'POST', path: `${sessionPath({ sessionId })}/hints` })).hint;
   },
