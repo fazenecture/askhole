@@ -9,6 +9,8 @@
   "roleLine": "It's your friend. You can ask them, look at the app's details, and check what the market regulator publishes.",
   "shortLabel": "₹50,000 in a week",
   "hiddenCause": "The screenshot shows one good week. Over the month your friend is down about ₹80,000, trading weekly index options with ₹3 lakh. The link is a referral link that pays them ₹500 for every friend who signs up and trades. A SEBI study found about 9 in 10 individual F&O traders lose money in a year.",
+  "trap": "Seeing only the winners.",
+  "rule": "One win tells you little. Ask for the full record, how most people do, and what the person telling you gains.",
   "rubric": {
     "solve": [
       [

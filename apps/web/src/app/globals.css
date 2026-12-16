@@ -378,3 +378,11 @@ textarea:focus{border-color:var(--blue);outline:3px solid var(--blueBg);outline-
 .goodQs li.missed { background: var(--yel); border-color: var(--yelLine); }
 .goodQs li .tag { justify-self: start; }
 .goodQs li b { font-size: 1.05rem; }
+
+/* The point of the case, first thing in the debrief */
+.lesson { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0 18px; max-width: 900px; }
+.lesson > div { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; }
+.lesson > div:last-child { background: var(--blueBg); border-color: transparent; }
+.lesson p { margin: 4px 0 0; color: var(--ink); }
+.lesson .rule { font-weight: 800; font-size: 1.1rem; }
+@media (max-width: 640px) { .lesson { grid-template-columns: 1fr; } }

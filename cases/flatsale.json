@@ -9,6 +9,8 @@
   "roleLine": "You're shopping. You can ask the staff, look at price tags and bills, and check the brand's website.",
   "shortLabel": "Flat 70% off, today only",
   "hiddenCause": "It isn't flat 70%. Only one rack of about 40 items is at 70%, and the rest of the store is at 20 to 30%. The MRP on that rack was raised last month, so the real discount is closer to 55%, and the same shirts sell for ₹899 on the brand's website every day. The 'today only' banner has been up every weekend for two months.",
+  "trap": "A discount off an inflated price, with urgency that isn't real.",
+  "rule": "Judge the price you pay, not the discount. Check what it costs on a normal day.",
   "rubric": {
     "solve": [
       [

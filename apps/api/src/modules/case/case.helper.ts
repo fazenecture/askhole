@@ -38,6 +38,8 @@ const caseSchema = z
     roleLine: z.string().min(10),
     shortLabel: z.string().min(3).max(30),
     hiddenCause: z.string().min(20),
+    trap: z.string().min(10).optional(),
+    rule: z.string().min(10).optional(),
     rubric: z.object({ solve: keywordGroups, partial: keywordGroups, partialMessage: z.string().min(5) }),
     hints: z.array(z.object({ text: z.string().min(10), factId: z.string() })).length(3),
     idealPath: z.array(z.string().min(5)).min(2),
@@ -53,6 +55,9 @@ const caseSchema = z
     }
     if (c.hints.some((h) => !ids.includes(h.factId))) {
       ctx.addIssue({ code: 'custom', message: 'Every hint must point at a fact id in this case' });
+    }
+    if (c.kind === CaseKindTypes.Statement && (!c.trap || !c.rule)) {
+      ctx.addIssue({ code: 'custom', message: 'A statement case needs a trap and a rule' });
     }
     if (c.kind === CaseKindTypes.Statement && c.facts.some((f) => f.isLead && (!f.goodQuestion || !f.why))) {
       ctx.addIssue({ code: 'custom', message: 'Every lead fact in a statement case needs goodQuestion and why' });

@@ -110,6 +110,18 @@ const DebriefView = ({ debrief, cases }: { debrief: IDebrief; cases: ICase[] }) 
             ? `You asked ${debrief.stats.goodFound} of the ${debrief.stats.goodTotal} questions that matter.`
             : solved ? `You found it in ${plural({ count: questions, one: 'question', many: 'questions' })}.` : kindCopy(debrief).reveal}
         </h1>
+        {debrief.lesson && (
+          <div className="lesson">
+            <div>
+              <div className="label">THE TRAP</div>
+              <p>{debrief.lesson.trap}</p>
+            </div>
+            <div>
+              <div className="label">THE RULE TO KEEP</div>
+              <p className="rule">{debrief.lesson.rule}</p>
+            </div>
+          </div>
+        )}
         {isStatement && <div className="label">THE REAL PICTURE</div>}
         <p>{debrief.cause}</p>
         <p className="verdict">{verdictLine({ debrief })}</p>

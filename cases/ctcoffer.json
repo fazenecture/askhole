@@ -9,6 +9,8 @@
   "roleLine": "You're the candidate. You can ask the recruiter, read the offer letter and talk to a friend who works there.",
   "shortLabel": "12 LPA CTC offer",
   "hiddenCause": "The 12 LPA is not what you would earn. Only 8.9 lakh of it is fixed salary. The rest is 1.8 lakh of variable pay, of which the company paid only 60% last year, a 1 lakh joining bonus you must return if you leave within a year, and employer PF and insurance. Against your current 8 LPA, which is all fixed, the real hike is about 11 to 15%, not 50%.",
+  "trap": "A big number padded with money that never reaches your account.",
+  "rule": "Compare fixed pay with fixed pay, and ask what actually lands in your bank each month.",
   "rubric": {
     "solve": [
       [

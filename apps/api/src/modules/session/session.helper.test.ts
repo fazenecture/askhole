@@ -151,7 +151,7 @@ describe('debrief', () => {
   const session: ISessionRow = {
     id: 's', user_id: 'u', case_id: bus.id, status: SessionStatusTypes.Solved, hints_used: 1, wrong_answers: 0, close_answers: 2,
     score: 92, title: bus.title, kind: bus.kind, par: bus.par, observation: bus.observation, hidden_cause: bus.hiddenCause,
-    rubric: bus.rubric, hints: bus.hints, ideal_path: bus.idealPath, good_total: 5,
+    rubric: bus.rubric, hints: bus.hints, ideal_path: bus.idealPath, good_total: 5, trap: null, rule: null,
   };
   const questions = [
     question({ seq: 1, question_no: 1, state: AnswerStateTypes.NoLead }),
@@ -207,7 +207,7 @@ describe('statement cases', () => {
     const session: ISessionRow = {
       id: 's', user_id: 'u', case_id: 'flatsale', status: SessionStatusTypes.Solved, hints_used: 0, wrong_answers: 0,
       close_answers: 0, score: 86, title: 'Sale', kind: CaseKindTypes.Statement, par: 4, observation: 'Flat 70% off.',
-      hidden_cause: 'One rack.', rubric: bus.rubric, hints: [], ideal_path: [], good_total: 2,
+      hidden_cause: 'One rack.', rubric: bus.rubric, hints: [], ideal_path: [], good_total: 2, trap: 'A banner true for one rack.', rule: 'Judge the price you pay.',
     };
     const rows = [
       { fact_id: 'coverage', good_question: 'Is everything at 70%?', why: 'A banner can be true for one rack.', answer_text: 'One rack.' },
@@ -221,5 +221,6 @@ describe('statement cases', () => {
     ]);
     expect(debrief.stats).toMatchObject({ goodFound: 1, goodTotal: 2 });
     expect(debrief.didWell[0]).toBe('You asked 1 of the 2 questions that matter.');
+    expect(debrief.lesson).toEqual({ trap: 'A banner true for one rack.', rule: 'Judge the price you pay.' });
   });
 });

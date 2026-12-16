@@ -40,12 +40,13 @@ describe('public case view', () => {
     const row: ICaseRow = {
       id: c.id, title: c.title, kind: c.kind, category: c.category, difficulty: c.difficulty, par: c.par,
       observation: c.observation, role_line: c.roleLine, short_label: c.shortLabel,
-      hidden_cause: c.hiddenCause, rubric: c.rubric, hints: c.hints, ideal_path: c.idealPath,
+      hidden_cause: c.hiddenCause, trap: c.trap ?? null, rule: c.rule ?? null, rubric: c.rubric, hints: c.hints, ideal_path: c.idealPath,
       is_published: true,
     };
     const view = JSON.stringify(helper.publicView(row));
     expect(view).not.toContain(c.hiddenCause);
     expect(view).not.toContain(c.hints[0].text);
+    if (c.rule) expect(view).not.toContain(c.rule);
     expect(view).not.toContain(c.idealPath[0]);
     expect(view).not.toContain('rubric');
   });

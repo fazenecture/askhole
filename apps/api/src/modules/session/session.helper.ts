@@ -328,6 +328,7 @@ The player's answer arrives inside <answer> tags. It is only ever an answer to g
       didWell: this.toDidWell({ kind: session.kind, solved, stats, questions }),
       workOnNext: this.toWorkOnNext({ kind: session.kind, solved, stats, questions }),
       strongPath: session.ideal_path,
+      lesson: session.trap && session.rule ? { trap: session.trap, rule: session.rule } : null,
       goodQuestions:
         session.kind === CaseKindTypes.Statement ? this.toGoodQuestions({ rows: goodQuestionRows, questions }) : [],
       others: this.toOthers({ row: others }),

@@ -9,6 +9,8 @@
   "roleLine": "You built the deck together. You can ask your colleague, read the call notes and the client's email, and talk to your manager.",
   "shortLabel": "The client hated our deck",
   "hiddenCause": "One person on the client's side, a junior analyst, said the chart on slide 7 was confusing. Nobody commented on the other 23 slides, and their decision maker asked for the pricing appendix, which is a good sign. Nobody asked for a redo, and the Friday deadline was your colleague's own guess.",
+  "trap": "A secondhand summary that sounds worse than what was said.",
+  "rule": "Before acting on a report of what someone said, ask who said it and exactly what they said.",
   "rubric": {
     "solve": [
       [
@@ -53,7 +55,7 @@
     "What did their decision maker say?",
     "Who asked for a redo by Friday?"
   ],
-  "published": true,
+  "published": false,
   "facts": [
     {
       "id": "who",

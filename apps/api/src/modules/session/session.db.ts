@@ -62,7 +62,7 @@ export class SessionDb extends Db {
   protected async fetchSessionDbById({ sessionId }: ISessionReqObj): Promise<ISessionRow | null> {
     const sql = this.format({
       sql: `SELECT s.id, s.user_id, s.case_id, s.status, s.hints_used, s.wrong_answers, s.close_answers, s.score,
-              c.title, c.kind, c.par, c.observation, c.hidden_cause, c.rubric, c.hints, c.ideal_path,
+              c.title, c.kind, c.par, c.observation, c.hidden_cause, c.rubric, c.hints, c.ideal_path, c.trap, c.rule,
               (SELECT count(*)::int FROM case_facts f WHERE f.case_id = c.id AND f.is_lead) AS good_total
             FROM case_sessions s JOIN cases c ON c.id = s.case_id WHERE s.id = %L`,
       values: [sessionId],

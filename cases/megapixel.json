@@ -9,6 +9,8 @@
   "roleLine": "You want a phone with a good camera. You can ask the salesperson, read the spec sheet, and look at sample photos and reviews.",
   "shortLabel": "200 MP, best under ₹25,000",
   "hiddenCause": "Megapixels don't make it the best camera. The 200 MP sensor combines 16 pixels into one and saves photos at 12.5 MP by default, and its sensor is smaller than the one in a rival 50 MP phone at the same price. The rival also has optical stabilisation and takes better low light photos in side by side reviews. The shop gets a ₹600 incentive on every unit of this model this month.",
+  "trap": "One impressive number standing in for quality.",
+  "rule": "Ask whether the number changes what you will actually experience, then compare real results.",
   "rubric": {
     "solve": [
       [

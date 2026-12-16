@@ -60,6 +60,9 @@ export interface ICaseFile {
   observation: string;
   roleLine: string;
   shortLabel: string;
+  /** Statement cases: the trap the claim sets, and a rule to reuse. Shown first in the debrief. */
+  trap?: string;
+  rule?: string;
   hiddenCause: string;
   rubric: IRubric;
   hints: ICaseHint[];
@@ -85,6 +88,8 @@ export interface ICaseRow {
   role_line: string;
   short_label: string;
   hidden_cause: string;
+  trap: string | null;
+  rule: string | null;
   rubric: IRubric;
   hints: ICaseHint[];
   ideal_path: string[];

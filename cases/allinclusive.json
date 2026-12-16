@@ -9,6 +9,8 @@
   "roleLine": "You're looking for a flat. You can ask the landlord, read the draft rent agreement, and talk to the current tenant and the society office.",
   "shortLabel": "₹18,000 all inclusive",
   "hiddenCause": "'All inclusive' covers only rent and water. Electricity comes from the landlord's sub meter at ₹10 a unit, well above the government rate of about ₹7, and society maintenance of ₹2,500 a month is added from the second month. One month of the deposit is kept as painting charges when you leave. The current tenant pays about ₹23,000 a month in all.",
+  "trap": "A vague promise with no list behind it.",
+  "rule": "When one word like 'all inclusive' does all the work, ask for the list in writing.",
   "rubric": {
     "solve": [
       [

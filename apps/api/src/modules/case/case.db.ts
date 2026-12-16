@@ -27,17 +27,18 @@ export class CaseDb extends Db {
     const c = caseFile;
     const sql = this.format({
       sql: `INSERT INTO cases (id, title, kind, category, difficulty, par, observation, role_line, short_label,
-              hidden_cause, rubric, hints, ideal_path, is_published)
-            VALUES (%L, %L, %L, %L, %L, %L, %L, %L, %L, %L, %L::jsonb, %L::jsonb, %L::jsonb, %L)
+              hidden_cause, trap, rule, rubric, hints, ideal_path, is_published)
+            VALUES (%L, %L, %L, %L, %L, %L, %L, %L, %L, %L, %L, %L, %L::jsonb, %L::jsonb, %L::jsonb, %L)
             ON CONFLICT (id) DO UPDATE SET
               title = EXCLUDED.title, kind = EXCLUDED.kind, category = EXCLUDED.category, difficulty = EXCLUDED.difficulty,
               par = EXCLUDED.par, observation = EXCLUDED.observation, role_line = EXCLUDED.role_line,
               short_label = EXCLUDED.short_label, hidden_cause = EXCLUDED.hidden_cause,
+              trap = EXCLUDED.trap, rule = EXCLUDED.rule,
               rubric = EXCLUDED.rubric, hints = EXCLUDED.hints, ideal_path = EXCLUDED.ideal_path,
               is_published = EXCLUDED.is_published, updated_at = now()`,
       values: [
         c.id, c.title, c.kind, c.category, c.difficulty, c.par, c.observation, c.roleLine, c.shortLabel,
-        c.hiddenCause, JSON.stringify(c.rubric), JSON.stringify(c.hints), JSON.stringify(c.idealPath),
+        c.hiddenCause, c.trap ?? null, c.rule ?? null, JSON.stringify(c.rubric), JSON.stringify(c.hints), JSON.stringify(c.idealPath),
         c.published,
       ],
     });

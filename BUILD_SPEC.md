@@ -104,4 +104,6 @@ Each case has a `kind`:
 
 In a statement case every lead fact is one of the good questions that define the case, and carries `goodQuestion` (the question a sharp person would ask) and `why` (one line on why it matters). The debrief lists them all, missed ones first, with the player's own wording for those they found. Aim for 4 to 8 per case.
 
+Every statement case also states its point: `trap` (what the claim gets you to believe) and `rule` (a reusable rule, such as "When someone says X% less, ask: less than what?"). The debrief opens with them. A case must pass three tests before it ships: the claim sounds true, the catch is not obvious and changes the decision, and the rule works far beyond the case. The client deck case failed the last two and is unpublished.
+
 The classifier and grader prompts change their framing by kind. The web app labels a statement "What they said" and asks "What's the real picture?" at the end.

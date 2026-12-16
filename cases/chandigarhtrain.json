@@ -9,6 +9,8 @@
   "roleLine": "You're the one travelling. You can ask your manager, check train and flight timings, and look up how far the stations and airports are.",
   "shortLabel": "Shatabdi faster than flying",
   "hiddenCause": "It's true, door to door. The Shatabdi takes about 3 hours 20 minutes, but New Delhi station is 20 minutes from your office and Chandigarh station is 10 minutes from the client, so the whole trip is about 4 hours. The flight is only an hour in the air, but Delhi airport is 70 minutes away, you must arrive an hour early, and Chandigarh airport is 45 minutes from the client, so it adds up to about 4 hours 20 minutes. The train is also about ₹1,700 cheaper.",
+  "trap": "Dismissing a claim because it sounds wrong. Flights feel faster, but this time the train really is.",
+  "rule": "Some claims hold up. Check the whole picture before you dismiss one, not just before you believe it.",
   "rubric": {
     "solve": [
       [

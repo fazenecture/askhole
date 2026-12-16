@@ -54,6 +54,8 @@ export interface ISessionRow {
   rubric: IRubric;
   hints: ICaseHint[];
   ideal_path: string[];
+  trap: string | null;
+  rule: string | null;
   /** Lead facts in the case. For statements, the good questions to find. */
   good_total: number;
 }
@@ -382,6 +384,8 @@ export interface IDebrief {
   didWell: string[];
   workOnNext: string[];
   strongPath: string[];
+  /** The point of the case, stated plainly. Null when the case has none (most mysteries). */
+  lesson: { trap: string; rule: string } | null;
   /** Statement cases only: every good question, found or missed. Empty for mysteries. */
   goodQuestions: IGoodQuestion[];
   /** Null until enough people have solved the case. */

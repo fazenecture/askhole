@@ -9,6 +9,8 @@
   "roleLine": "You're buying an AC. You can ask the salesman, read the energy label and spec sheet, and check your own bills.",
   "shortLabel": "AC that saves 60%",
   "hiddenCause": "For you, the claim mostly holds, but not because of this model. The 60% is measured against a 10 year old non inverter AC, and yours is a 2013 non inverter, so switching will cut your cooling bill by roughly half or more. But the 3 star inverter at ₹38,000 saves about 50% against the same old AC. Most of the saving comes from switching to any inverter AC, and the extra ₹14,000 for 5 stars takes about 8 years to recover.",
+  "trap": "A percentage with no baseline.",
+  "rule": "When someone says X% less, ask: less than what?",
   "rubric": {
     "solve": [
       [

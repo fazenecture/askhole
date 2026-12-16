@@ -9,6 +9,8 @@
   "roleLine": "You're ordering dinner. You can look at the bill details, compare menu prices, and check the app's terms.",
   "shortLabel": "Free delivery on ₹340",
   "hiddenCause": "The delivery is free but the order isn't cheap. A ₹15 platform fee and a ₹40 packaging charge are added at checkout, and the app's menu prices are about 20% higher than the restaurant's own menu. You pay ₹409 on the app for food that costs about ₹300 ordered directly, delivery included. Free delivery is also standard on every order above ₹199 this month.",
+  "trap": "A cost that moved somewhere else, not one that disappeared.",
+  "rule": "When something is free, compare the final total with the alternative.",
   "rubric": {
     "solve": [
       [

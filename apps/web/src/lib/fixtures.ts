@@ -19,5 +19,5 @@ export const debriefOf = (over: Partial<IDebrief>): IDebrief => ({
     hintsTotal: 3, wrongAnswers: 0, closeAnswers: 0, goodFound: 0, goodTotal: 0, score: 100,
   },
   path: [], hunches: [], shareSquares: ['noLead', 'lead', 'key'], shape: { branches: 2, depth: 2, note: 'Good.' },
-  didWell: [], workOnNext: [], strongPath: [], goodQuestions: [], others: null, ...over,
+  didWell: [], workOnNext: [], strongPath: [], lesson: null, goodQuestions: [], others: null, ...over,
 });

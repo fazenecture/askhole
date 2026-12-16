@@ -36,6 +36,8 @@ class FakeSessionService extends SessionService {
       { text: 'Ask about Mondays.', factId: 'when' },
     ],
     ideal_path: [],
+    trap: null,
+    rule: null,
     good_total: 3,
   };
   questions: ISessionQuestionRow[] = [];

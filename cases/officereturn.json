@@ -9,6 +9,8 @@
   "roleLine": "You're on the team. You can ask your boss, check the team dashboards, and talk to HR and other teams.",
   "shortLabel": "Productivity drop, 5 days back",
   "hiddenCause": "The drop is real but hybrid didn't cause it. Productivity here means tickets closed per week, and only the support team's number fell. It fell in August, when two senior support people left and were not replaced, five months after hybrid began in March. People close the same number of tickets on office days and home days.",
+  "trap": "Blaming the most visible change.",
+  "rule": "Check the timing. If the problem started long before or after the change, look for another cause.",
   "rubric": {
     "solve": [
       [

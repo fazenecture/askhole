@@ -9,6 +9,8 @@
   "roleLine": "You're thinking of buying. You can ask the agent, check government and metro announcements, and talk to people who live in the area.",
   "shortLabel": "Metro is coming, prices double",
   "hiddenCause": "The metro line is approved but has no tender and no construction date, and the nearest planned station is about 4 km away. The same metro was promised here in 2019, and prices since then have risen about 4% a year, not doubled. With 3,000 new flats being built nearby, a doubling in 3 years has little to stand on.",
+  "trap": "A prediction from someone who gains if you believe it.",
+  "rule": "Ask what the speaker gains, and check what happened the last time the same promise was made.",
   "rubric": {
     "solve": [
       [

@@ -9,6 +9,8 @@
   "roleLine": "You're choosing a coaching centre for your younger brother. You can ask the institute, talk to past students, and check the exam's official results.",
   "shortLabel": "95% of students cleared",
   "hiddenCause": "The 95% only counts the 120 students who finished the institute's final test series, out of about 1,000 who enrolled. Students who score low in monthly tests are moved to a 'foundation' batch and left out of the results. Of everyone who enrolled, about 11% cleared, close to the national rate of about 9%. 'Cleared' also means passing the qualifying cut off, and only about 30 got a seat in a top college.",
+  "trap": "Choosing who gets counted.",
+  "rule": "Before trusting a success rate, ask who is in the count and who was left out.",
   "rubric": {
     "solve": [
       [
